@@ -18,12 +18,12 @@ sources:
   - title: "Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10^14"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/sophie-germain-primes-sieve"
+    id: "https://doi.org/10.5281/zenodo.24741874"
     type: paper
-    location: "https://mathdiscoveries.org/results/sophie-germain-primes-sieve"
+    location: "https://doi.org/10.5281/zenodo.24741874"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion paper. All 9 compared theorems formalize the paper's fixed-point enclosure lemma, partial sum to 10^14, series convergence, landed/Shift-1/stacked tail bounds, and strict enclosures of S_{2,1} in pure-kernel Lean 4 with Mathlib from three explicit atomic external hypotheses (CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and conditional PlattTrudgianHypH for the stacked bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion paper. All 9 compared theorems formalize the paper's fixed-point enclosure lemma, partial sum to 10^14, series convergence, landed/Shift-1/stacked tail bounds, and strict enclosures of S_{2,1} in pure-kernel Lean 4 with Mathlib from three explicit atomic external hypotheses (CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and conditional PlattTrudgianHypH for the stacked bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sophie-germain-primes-sieve."
   - title: "Sum of reciprocals of Germain primes"
     authors:
       - "Samuel S. Wagstaff Jr."
