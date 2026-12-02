@@ -1,0 +1,46 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10^14",
+  "description": "Let S_{2,1} = sum 1/p be the Brun-type reciprocal sum over Sophie Germain primes (primes p with 2p+1 prime). Given the exact 2^96-scaled floor and ceiling sums of 1/p over p <= 10^14 reported by an external bulk sieve, Lean 4 derives the exact count pi_{2,1}(10^14) = 132,822,315,652, proves in-kernel via Pratt certificates and gap witnesses that 99,999,999,999,821 is the largest Sophie Germain prime up to 10^14, and establishes a 22-decimal enclosure of S(10^14). Combined with Riesel and Vaughan's interval sieve inequality, kernel-checked rational Abel-summation certificates prove series convergence, 10-decimal tail bounds (0.2919024432 landed, 0.2855498448 Shift-1), and strict enclosures 1.4929175 < S_{2,1} < 1.7784675 (narrowing Wagstaff's [1.4898, 1.8027]). Under a conditional shifted-interval Platt-Trudgian hypothesis H, S_{2,1} - S(10^14) <= 0.2838126177 and S_{2,1} < 1.7767303. All 9 compared statements are verified in pure-kernel Lean 4 with Mathlib under standard axioms from these three explicit external hypotheses. Companion result page: https://mathdiscoveries.org/results/sophie-germain-primes-sieve",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "number theory",
+    "Sophie Germain primes",
+    "Brun constant",
+    "sieve methods"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/sophie-germain-primes-sieve",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1007/BF02384300",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1803.01925",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1349/ddlp.153",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

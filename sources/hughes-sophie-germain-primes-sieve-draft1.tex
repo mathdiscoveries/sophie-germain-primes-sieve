@@ -1,0 +1,656 @@
+% Governed hughes-article.cls v2.0 manuscript (sophie-germain-primes-sieve, draft 1).
+% Regenerate Section 5: ourotrix paper trust -p . -g
+% Full fail-closed gate: ourotrix paper check -p . -b -x -B -o receipt.json
+\documentclass{hughes-article}
+
+\newcommand{\pisg}{\pi_{2,1}}
+\newcommand{\Ssg}{S_{2,1}}
+% Lean identifiers: typewriter, with a line break allowed after an underscore.
+\newcommand{\lean}[1]{\path{#1}}
+
+\seriesaccent{MATHDISCOVERIES}
+\seriesmain{Number Theory Preprint}
+\articletype{Working Draft}
+\draftnotice{%
+  AI-assisted working draft directed by Tyler B.\ Hughes. Not for submission as is.
+  No human mathematician has yet refereed the proof.%
+}
+
+\title{Bounds on the Sum of Reciprocals of Sophie Germain Primes from a
+  Partial Sum to \texorpdfstring{$10^{14}$}{10\textasciicircum 14}}
+\pdftitletext{Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10\textasciicircum 14}
+
+\author{Tyler B.\ Hughes}
+\affiliations{Independent Researcher, United States}
+
+\graphicalabstract{%
+  \includegraphics[width=0.958\linewidth]{figures/hero_graphic.png}%
+}
+
+\abstracttext{%
+  A Sophie Germain prime is a prime $p$ for which $2p+1$ is also prime.
+  The sum $\Ssg$ of their reciprocals converges, and Wagstaff proved
+  $1.4898<\Ssg<1.8027$ from the partial sum up to $10^{13}$ and an
+  explicit sieve bound of Riesel and Vaughan. We compute the partial sum
+  up to $10^{14}$ with two independent programs in exact integer
+  arithmetic: up to $10^{14}$ there are $132{,}822{,}315{,}652$ Sophie
+  Germain primes, the largest is $99{,}999{,}999{,}999{,}821$, and the sum
+  of their reciprocals lies between $1.4929175838939786984992$ and
+  $1.4929175838939787001757$. With the bound of Riesel and Vaughan, applied
+  to the primes up to $t$ and to those between $10^{14}$ and $t$, this gives
+  $1.4929175<\Ssg<1.7785$. If an inequality that Platt and Trudgian state
+  for twin primes holds for the pairs $(p,2p+1)$ in every interval of length
+  at least $e^{24}$, then $\Ssg<1.7768$. Main results: $0$ of $3$ in Lean, $1$ by Lean
+  with a certificate, $2$ by written proof. AI research agents built and
+  directed by Tyler B.\ Hughes produced and checked this work. No human
+  mathematician has yet refereed the proof.
+}
+
+\input{trust-boundary.gen.tex}
+\verificationscope{\tbVerificationScope}
+
+\msccodes{11N36, 11N05, 11Y35, 11Y60}
+\keywords{Sophie Germain primes, Brun's sieve, reciprocal sums, explicit
+  sieve bounds, prime counting, interval arithmetic, Lean 4}
+\footerleft{AI-agent draft $\cdot$ Not yet journal-refereed}
+\footerright{Tyler B.\ Hughes $\cdot$ mathdiscoveries.org (2026)}
+
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\maketitle
+
+% =============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% =============================================================================
+
+Some primes $p$ have the property that $2p+1$ is prime as well, such as
+$2$, $3$, $5$, $11$ and $23$. Nobody knows whether there are infinitely
+many of them, but they are rare enough that the sum of their reciprocals
+is finite. This paper pins that sum down more closely than before, by
+adding up the reciprocals of all such primes below one hundred trillion
+and bounding what is left with an explicit sieve inequality.
+
+A prime $p$ is a \emph{Sophie Germain prime} if $2p+1$ is prime. Write
+$\pisg(x)$ for the number of Sophie Germain primes $p\le x$, write
+$S(x)=\sum 1/p$ over them, and write $\Ssg=\lim_{x\to\infty}S(x)$.
+Brun's sieve gives $\pisg(x)\ll x/(\log x)^2$, so the limit exists; the
+notation $\Ssg$ is Wagstaff's~\cite{wagstaff2021}, who studies the sums
+$S_{a,b}$ over primes $p$ with $ap+b$ prime. Wagstaff computed $S(x)$ up
+to $x=10^{13}$, bounded the tail with an explicit inequality of Riesel
+and Vaughan~\cite{rv1983}, and proved
+$1.4898<\Ssg<1.8027$~\cite[Theorem~4]{wagstaff2021}. We extend the partial
+sum to $10^{14}$ and bound the tail more closely.
+
+\paragraph{Main results.}
+The three statements below are proved in Section~\ref{sec:proofs}.
+Proposition~\ref{prop:partial} is checked by the Lean~4 kernel from the
+two sums that the sieve computes; Theorem~\ref{thm:main} and
+Proposition~\ref{prop:cond} have written proofs, which use the inequality
+of Riesel and Vaughan (cited, not reproved) and a numerical evaluation of
+the tail with directed rounding. Proposition~\ref{prop:cond} assumes a
+hypothesis, H, that we state in Section~\ref{sec:setup} and do not prove.
+
+\begin{theorem}[Enclosure of the sum; written proof]\label{thm:main}
+$1.4929175<\Ssg<1.7784675$. In particular $1.4929<\Ssg<1.7785$.
+\end{theorem}
+
+\begin{proposition}[The partial sum to $10^{14}$; Lean with a certificate]\label{prop:partial}
+There are exactly $132{,}822{,}315{,}652$ Sophie Germain primes
+$p\le 10^{14}$, the largest of them is $99{,}999{,}999{,}999{,}821$, and
+\[
+  \begin{aligned}
+    S(10^{14}) &\ge 1.4929175838939786984992,\\
+    S(10^{14}) &\le 1.4929175838939787001757 .
+  \end{aligned}
+\]
+\end{proposition}
+
+\begin{proposition}[Under hypothesis H; written proof]\label{prop:cond}
+If hypothesis H of Section~\ref{sec:setup} holds, then
+$\Ssg<1.7767303$, and so $\Ssg<1.7768$.
+\end{proposition}
+
+The count in Proposition~\ref{prop:partial} agrees with the value of
+$\pisg(10^{14})$ in the OEIS~\cite{oeisA092816}. The lower bound of
+Theorem~\ref{thm:main} is $S(10^{14})$ rounded down; the upper bound
+narrows Wagstaff's interval, of width $0.3129$ at $4$ places, to width
+$0.2856$, and Proposition~\ref{prop:cond} narrows it to width $0.2839$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/discovery_architecture.png}
+  \caption{Discovery and proof architecture. Column (i) lists the
+    results, column (ii) how they were found, column (iii) the proof
+    tier of each result. The tiers and counts are those of the claim
+    ledger of Section~\ref{sec:trust-boundary}; the count of public
+    theorems is read from the axiom receipt of the Lean library.}
+  \label{fig:architecture}
+\end{figure*}
+
+\paragraph{Method.}
+Partial summation writes the tail $\Ssg-S(x_0)$ as the integral of
+$(\pisg(t)-\pisg(x_0))/t^2$ over $t>x_0$, so a bound on the tail needs an
+upper bound for the number of Sophie Germain primes in $(x_0,t]$. Riesel
+and Vaughan's inequality bounds the number of primes $p$ with $2p+1$
+prime in any interval of length $x\ge e^{24}$, with a constant $B(L)$
+that grows with $\log x\ge L$. Wagstaff applied it to the primes up to
+$t$ and subtracted $\pisg(x_0)$. For $t$ near $x_0$ it is better to apply
+it to the interval $(x_0,t]$ itself, which is short; we take, at each $t$,
+the smaller of the two bounds (Lemma~\ref{lem:tail}). The tail integral is
+then bounded by an upper sum on a geometric grid, with every operation
+rounded in the safe direction.
+
+\paragraph{An illustration.}
+The box computes the Sophie Germain primes up to $10^{5}$ with a sieve
+and encloses $S(10^{5})$ between two integers divided by $2^{96}$, as the
+programs of Section~\ref{sec:computation} do for the whole range. It prints
+the count $1171$, then \texttt{True}, since the two integers differ by
+the count minus $1$ (Lemma~\ref{lem:fixed}), and then
+$\lfloor 10^{10}S(10^{5})\rfloor=14222430215$.
+
+\begin{pythonbox}{Concept in Action: an exact enclosure of S(x)}
+\begin{Verbatim}[fontsize=\scriptsize]
+N = 10**5
+s = bytearray([0, 0] + [1] * (2 * N))
+for i in range(2, int((2 * N + 1) ** 0.5) + 1):
+    if s[i]:
+        s[i * i::i] = bytes(len(s[i * i::i]))
+P = [p for p in range(2, N + 1) if s[p] and s[2 * p + 1]]
+W = 2 ** 96
+lo, hi = sum(W // p for p in P), sum(-(-W // p) for p in P)
+print(len(P), hi - lo == len(P) - 1, lo * 10 ** 10 // W)
+\end{Verbatim}
+\end{pythonbox}
+
+\paragraph{Roadmap.}
+Section~\ref{sec:setup} fixes notation and states the cited inequality and
+hypothesis H. Section~\ref{sec:proofs} proves the results;
+Figure~\ref{fig:architecture} summarizes them.
+Section~\ref{sec:computation} describes the two sieves and the tail
+computation, Section~\ref{sec:trust-boundary} the trust boundary, and
+Section~\ref{sec:prior} prior work and open questions.
+
+% =============================================================================
+\section{Definitions, Notation, and Setup}\label{sec:setup}
+% =============================================================================
+
+\paragraph{Notation.}
+Throughout, $p$ denotes a prime. A \emph{Sophie Germain prime} is a prime
+$p$ such that $2p+1$ is prime. For real $x\ge 1$ let $\pisg(x)$ be the
+number of Sophie Germain primes $p\le x$ and $S(x)=\sum_{p\le x}1/p$ over
+them; $S(x)=0$ for $x<2$. Let $\Ssg=\lim_{x\to\infty}S(x)$; that the limit
+is finite follows from Lemma~\ref{lem:abel}. We fix $x_0=10^{14}$ and
+write $N(t)=\pisg(t)-\pisg(x_0)$ for $t\ge x_0$. Logarithms are natural.
+Let $c_2=\prod_{p>2}p(p-2)/(p-1)^2=0.66016181584686957392\ldots$ be the
+twin prime constant~\cite{oeisA005597}; Riesel and Vaughan's constant is
+$C=2c_2$, and they state $1.320323<C<1.320324$~\cite[(2.4)]{rv1983}.
+
+\paragraph{Lean counterparts.}
+In the Lean library of the finding (Section~\ref{sec:data}),
+\lean{IsSophieGermain}~$p$ holds when \lean{Nat.Prime}~$p$ and
+\lean{Nat.Prime}~$(2p+1)$ both hold, \lean{sgFinset}~$N$ is the finite set
+of Sophie Germain primes in $\{1,\dots,N\}$, \lean{sgCount}~$N$ is its
+size $\pisg(N)$, \lean{sgSumR}~$N$ is $S(N)$ as a real number,
+\lean{sgTerm}~$p$ is $1/p$ for a Sophie Germain
+prime $p$ and $0$ otherwise, and \lean{S21} is the sum of the series of
+\lean{sgTerm}, which is $\Ssg$ when the series converges. With $W=2^{96}$,
+\lean{sumFloor} and \lean{sumCeil} are the sums of $\lfloor W/p\rfloor$
+and $\lceil W/p\rceil$ over a finite set.
+
+\paragraph{The sieve inequality.}
+For coprime positive integers $a,b$ and $x>0$, Riesel and Vaughan write
+$R(x,a,b)$ for the largest number of primes $p$ with $ap+b$ prime in an
+interval of length $x$~\cite[(3.17)]{rv1983}. We use their inequality
+(3.20), restated by Wagstaff as his Theorem~2~\cite{wagstaff2021}, for
+$(a,b)=(2,1)$. Here $ab=2$ is even and the product
+$\prod_{p\mid ab,\,p>2}(p-1)/(p-2)$ in their statement is empty.
+
+\paragraph{Theorem RV (Riesel and Vaughan~{\cite[Lemma~5, (3.20)]{rv1983}}).}
+\emph{Let $(L,B)$ be a row of the table on page 54 of~\cite{rv1983}. For
+every $x\ge e^{L}$ and every interval $I$ of length $x$, the number of
+primes $p\in I$ with $2p+1$ prime is less than
+$8Cx/\bigl((\log x)(B+\log x)\bigr)+2x^{1/2}$.}
+
+The table has $22$ rows, from $(L,B)=(24,0.97)$ to $(690,8.45001)$.
+Wagstaff's Table~5 gives, for the same values of $L$, a number $D(L)<B(L)$
+such that the term $2x^{1/2}$ can be dropped when $B$ is replaced by
+$D$~\cite[Theorem~3]{wagstaff2021}; Lemma~\ref{lem:absorb} proves this
+for each row from Theorem RV. We write
+\[
+  U_L(x)=\frac{16c_2\,x}{(\log x)(D(L)+\log x)}
+\]
+for the resulting bound, valid for $x\ge e^{L}$.
+
+\paragraph{Hypothesis H.}
+Platt and Trudgian state, for the number $\pi_2(x)$ of primes $p\le x$
+with $p+2$ prime, the bound
+$\pi_2(x)<8Cx/\bigl((\log x)(\log x+F(x))\bigr)+2x^{1/2}$, where
+$F(x)=\max\{0,\,A_6+A_7/\log x-A_8/(x^{\alpha/2}\log x)-A_9/(x^{1/2}\log x)\}$,
+and refer to equation (3.20) of~\cite{rv1983} for the
+proof~\cite[Lemma~2]{pt2018}. With $\alpha=2/5$ they obtain
+$A_6>8.72606$, $A_7>-8.13199$, $A_8<22267.54$ and
+$A_9<27.63359$~\cite[Section~4.2]{pt2018}. \emph{Hypothesis H} is the
+statement: \emph{for every $x\ge e^{24}$ and every interval $I$ of length
+$x$, the number of primes $p\in I$ with $2p+1$ prime is less than
+$8Cx/\bigl((\log x)(\log x+F(x))\bigr)+2x^{1/2}$, with $\alpha=2/5$,
+$A_6=8.72606$, $A_7=-8.13199$, $A_8=22267.54$ and $A_9=27.6336$.} We take
+$A_9=27.6336$, slightly above the printed bound, because the formula
+of~\cite{pt2018} for $A_9$ evaluates to a little more than
+$27.63359$. Hypothesis H differs from the statement of~\cite{pt2018} in
+two ways: the pair $(p,2p+1)$ in place of $(p,p+2)$, and intervals of
+length $x$ in place of $[1,x]$; the constants are those of their Lemma~2,
+with $A_9$ rounded up as above. Their derivation starts
+from~\cite[(3.20)]{rv1983} with the improvement of the sieve constant
+that they take from Preissmann~\cite{pt2018}. We have not checked that
+this derivation carries over to the pair and to intervals, and we do not use H outside Proposition~\ref{prop:cond}.
+
+% =============================================================================
+\section{Proofs of the Main Results}\label{sec:proofs}
+% =============================================================================
+
+\subsection{The partial sum}
+Two integer sums enclose $S(N)$, and their difference is the count minus one.
+
+\begin{lemma}\label{lem:fixed}
+Let $N$ be a natural number with $N\ge 2$, let $W=2^{96}$, and let $F_N$ and $C_N$ be the sums of
+$\lfloor W/p\rfloor$ and of $\lceil W/p\rceil$ over the Sophie Germain
+primes $p\le N$. Then $F_N/W\le S(N)\le C_N/W$ and
+$C_N-F_N=\pisg(N)-1$.
+\end{lemma}
+
+\begin{proof}
+Termwise $\lfloor W/p\rfloor\le W/p\le\lceil W/p\rceil$. The two roundings
+differ by $1$ unless $p$ divides $W$, that is unless $p=2$, and $2$ is a
+Sophie Germain prime $\le N$. The Lean statement is
+\lean{paper_fixed_point}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:partial}]
+Two programs, described in Section~\ref{sec:computation}, compute
+$\pisg(x)$, the largest Sophie Germain prime $p\le x$ and an enclosure of
+$S(x)$ by integers at checkpoints up to $x=10^{14}$. The first reports,
+in the notation of Lemma~\ref{lem:fixed},
+\[
+  \begin{aligned}
+    F_{x_0} &= 118281116957155007512238473743,\\
+    C_{x_0} &= 118281116957155007645060789394 .
+  \end{aligned}
+\]
+From these two values the Lean theorem
+\lean{paper_partial_sum} derives the three assertions: the count, from
+$C_{x_0}-F_{x_0}=\pisg(x_0)-1$; the decimal bounds, from
+Lemma~\ref{lem:fixed}; and the largest prime, from Pratt certificates for
+$99{,}999{,}999{,}999{,}821$ and $199{,}999{,}999{,}999{,}643$ and a
+divisor of $n$ or of $2n+1$ for each $n\equiv 5\pmod 6$ in
+$(99{,}999{,}999{,}999{,}821,\,10^{14}]$ (every Sophie Germain prime
+$p>3$ is $\equiv 5\pmod 6$). The two values of $F_{x_0}$ and $C_{x_0}$ are
+the certificate: Lean checks what follows from them, not the sieve. The
+second program, which marks primes by a different method and uses a
+different scale, gives the same count and largest prime and the narrower enclosure
+\[
+  \begin{aligned}
+    S(x_0) &\ge 1.4929175838939786992710,\\
+    S(x_0) &\le 1.4929175838939786994039,
+  \end{aligned}
+\]
+inside the first.
+\end{proof}
+
+\subsection{The sieve bound for intervals}
+Wagstaff's constants $D(L)$ absorb the square-root term of Theorem RV.
+
+\begin{lemma}\label{lem:absorb}
+For each of the $22$ rows $(L,B(L))$ of Theorem RV, with $D(L)$ from
+Wagstaff's Table~5, and every $x\ge e^{L}$,
+\[
+  \frac{16c_2\,x}{(\log x)(B+\log x)}+2x^{1/2}
+  \le\frac{16c_2\,x}{(\log x)(D+\log x)} .
+\]
+Hence every interval of length $x\ge e^{L}$ contains fewer than
+$U_L(x)$ primes $p$ with $2p+1$ prime.
+\end{lemma}
+
+\begin{proof}
+Write $s=\log x$. As $B>D>0$, the inequality is equivalent to
+$2s(B+s)(D+s)\le 16c_2(B-D)e^{s/2}$, that is to $\psi(s)\ge 0$ with
+$\psi(s)=\log\bigl(16c_2(B-D)/2\bigr)+s/2-\log s-\log(B+s)-\log(D+s)$.
+For $s\ge 6$ we have $\psi'(s)=1/2-1/s-1/(B+s)-1/(D+s)>1/2-3/s\ge 0$, so
+$\psi$ increases on $[L,\infty)$, since $L\ge 24$, and it suffices to check
+$2L(B+L)(D+L)\le 16c_2(B-D)e^{L/2}$ for each row. The program
+\texttt{cert/tail.py} checks this with directed rounding; the smallest
+ratio of the right side to the left over the $22$ rows is more than
+$1.0400$. The
+second assertion follows from Theorem RV, since $8C=16c_2$.
+\end{proof}
+
+This is the step that Riesel and Vaughan take from (3.20) to their
+Lemma~5 with the smaller constants $A(L)$~\cite[(3.21)]{rv1983}; for
+$(a,b)=(2,1)$ it reproves Wagstaff's Theorem~3 with his values $D(L)$.
+
+\subsection{The tail}
+Partial summation turns a bound for the count into a bound for the tail.
+
+\begin{lemma}\label{lem:abel}
+The series $\sum 1/p$ over the Sophie Germain primes converges, and
+\[
+  \Ssg-S(x_0)=\int_{x_0}^{\infty}\frac{N(t)}{t^{2}}\,dt .
+\]
+If $x_0=b_0<b_1<\dots<b_m=T$ and $N(t)\le g_i$ for $b_{i-1}<t\le b_i$,
+and $N(t)\le G(t)$ for $t\ge T$ with $G$ integrable against $t^{-2}$, then
+\[
+  \Ssg-S(x_0)\le\sum_{i=1}^{m}g_i\Bigl(\frac{1}{b_{i-1}}-\frac{1}{b_i}\Bigr)
+  +\int_{T}^{\infty}\frac{G(t)}{t^{2}}\,dt .
+\]
+\end{lemma}
+
+\begin{proof}
+For $Y>x_0$, partial summation gives
+$S(Y)-S(x_0)=N(Y)/Y+\int_{x_0}^{Y}N(t)t^{-2}\,dt$. By
+Lemma~\ref{lem:absorb} with $L=24$, applied to $[0,t]$,
+$0\le N(t)\le\pisg(t)<U_{24}(t)$ for $t\ge x_0>e^{24}$, so $N(Y)/Y\to 0$
+and the integral converges as $Y\to\infty$; hence $S(Y)$ converges, to the
+stated value. The integrand is nonnegative, and
+$\int_{b_{i-1}}^{b_i}t^{-2}\,dt=1/b_{i-1}-1/b_i$, which gives the
+inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+$\Ssg-S(x_0)\le 0.2855498448$. If hypothesis H holds, then
+$\Ssg-S(x_0)\le 0.2838126177$.
+\end{lemma}
+
+\begin{proof}
+For $t>x_0$ we use the following upper bounds for $N(t)$, where $L$ is
+the largest row with $L\le\log t$.
+\begin{enumerate}
+\item[(a)] $N(t)<U_L(t)-\pisg(x_0)$, by Lemma~\ref{lem:absorb} for the
+  interval $[0,t]$.
+\item[(b)] The integers in $(x_0,t]$ lie in an interval of length
+  $y=t-x_0+1$. If $y\ge e^{24}$, then $N(t)<U_{L'}(y)$ with $L'$ the
+  largest row with $L'\le\log y$, by Lemma~\ref{lem:absorb}. Otherwise
+  $N(t)\le y/2+1$, the number of odd integers there bounding the number
+  of primes.
+\item[(c)] Under hypothesis H, the bound of H for $[0,t]$, minus
+  $\pisg(x_0)$, and the bound of H for the interval of length $y$ when
+  $y\ge e^{24}$.
+\end{enumerate}
+The function $F$ of hypothesis H increases with $x$, since $A_7<0$ and
+each of $A_8e^{-s/5}/s$ and $A_9e^{-s/2}/s$ decreases in $s=\log x$, so
+the value of $F$ at the left end of a piece is a lower value on the
+piece; similarly the row chosen at the left end of a piece is valid on
+the whole piece, and each bound increases with $t$.
+
+We apply Lemma~\ref{lem:abel} on the grid $b_i=x_0+(1+h)^{i-1}$ while this
+is below $2x_0$, then $b_i=2x_0(1+h)^{k}$, with $h=10^{-4}$, up to the
+last such point $T$ below $e^{80}$, and take as $g_i$ the bound (a) or (b) at $b_i$, whichever
+is smaller, with the row of the left end $b_{i-1}$. For $t\ge T$ we take
+$G(t)=U_L(t)-\pisg(x_0)$ from (a) and integrate in closed form: with
+$s=\log t$, $\int 16c_2\,ds/\bigl(s(s+D)\bigr)$ over each range of $s$
+with constant $D$ is $(16c_2/D)\log\bigl(s_2(s_1+D)/(s_1(s_2+D))\bigr)$,
+and $\int_T^\infty\pisg(x_0)t^{-2}\,dt=\pisg(x_0)/T$. The grid has
+$793{,}110$ pieces. The program \texttt{cert/tail.py} evaluates the sum
+with $c_2$ rounded up, $\pisg(x_0)$ from Proposition~\ref{prop:partial},
+and every operation rounded outward, in the direction that keeps the
+result an upper bound (a denominator is rounded down, a term of the upper
+sum up; the logarithms, exponentials and square roots are computed to
+nearest at $50$ digits and moved one unit of the last place outward); it prints the first bound. Under hypothesis H it
+takes the least of the four bounds (a), (b) and (c) on each piece, and
+beyond $T$ the smaller of the closed form above and the integral of the
+bound of H, in which $F$ is replaced by its value at the left end of steps
+in $s$ and the term $2t^{1/2}$ contributes $4T^{-1/2}$; it prints the
+second bound.
+\end{proof}
+
+\subsection{Proofs of the main results}
+The last lemma joins the partial sum and the tail.
+
+\begin{lemma}\label{lem:assembly}
+Let $t$ be a real number. Suppose that the series $\sum 1/p$ over the
+Sophie Germain primes converges, that $\Ssg-S(10^{14})\le t$, and that, in
+the notation of Lemma~\ref{lem:fixed} with $x_0=10^{14}$,
+\[
+  \begin{aligned}
+    F_{x_0} &= 118281116957155007512238473743,\\
+    C_{x_0} &= 118281116957155007645060789394 .
+  \end{aligned}
+\]
+Then
+\[
+  \begin{aligned}
+    \Ssg &\ge 1.4929175838939786984992,\\
+    \Ssg &\le 1.4929175838939787001757+t .
+  \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+$S(10^{14})\le\Ssg$ since the terms are positive, and
+Proposition~\ref{prop:partial} gives both bounds for $S(10^{14})$. The
+Lean statement is \lean{paper_assembly}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The series converges by Lemma~\ref{lem:abel}, and
+Lemma~\ref{lem:assembly}, with the first bound of Lemma~\ref{lem:tail}
+as~$t$, gives
+\[
+  \begin{aligned}
+    \Ssg &\le 1.4929175838939787001757+0.2855498448\\
+         &<1.7784675,\\
+    \Ssg &\ge 1.4929175838939786984992>1.4929175 .
+  \end{aligned}
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cond}]
+As for Theorem~\ref{thm:main}, with the second bound of
+Lemma~\ref{lem:tail} as~$t$:
+\[
+  \begin{aligned}
+    \Ssg &\le 1.4929175838939787001757+0.2838126177\\
+         &<1.7767303 .
+  \end{aligned}
+\]
+\end{proof}
+
+% =============================================================================
+\section{Computational Verification}\label{sec:computation}
+% =============================================================================
+
+\paragraph{The two sieves.}
+The first program, \texttt{cert/data/sieve\_a.c}, keeps only the integers
+$n\equiv 5\pmod 6$ (and adds $2$ and $3$ apart). For each prime
+$q\ge 5$ with $q^2\le 2X+1$ it removes the $n>q$ with $q\mid n$ and the
+$n>(q-1)/2$ with $q\mid 2n+1$; the survivors are the Sophie Germain primes.
+It adds $\lfloor 2^{96}/p\rfloor$ and $\lceil 2^{96}/p\rceil$ into two
+$128$-bit integers. The second program, \texttt{cert/data/sieve\_b.c},
+uses no residue classes: on each segment it runs one
+sieve of Eratosthenes on the odd numbers of the range of $p$ and another on
+the range of $2p+1$, and it encloses $S(x)$ between two integers divided
+by $10^{30}$. Both programs use integer arithmetic only. Their sources share three
+small routines, word for word: printing a 128-bit integer in decimal,
+reading the clock, and comparing two integers for sorting the
+checkpoints. The first ran to
+$10^{14}$ in $6168.414$ seconds, the second in $21405.549$ seconds, each on
+a rented cloud machine with $32$ virtual processors.
+
+\paragraph{The checks.}
+The script \texttt{cert/tables.py} reads both tables with exact fractions
+and checks that at each of the $16$ common checkpoints the counts and the
+largest primes agree and the two enclosures meet, that in the first table
+the two sums differ by the count minus $1$ (Lemma~\ref{lem:fixed}), and
+that local reruns of the first program to $10^{12}$ and of the second to
+$10^{10}$, on a different machine with one thread, reproduce the tables
+row by row. It checks the Pratt certificates of the largest Sophie
+Germain prime at every checkpoint and the divisors that rule out the
+integers above it. It ends with \texttt{TABLES CHECK: PASS}; its output is
+\texttt{cert/tables.out}. Table~\ref{tab:checkpoints} shows some rows.
+
+\begin{table}[!htb]
+\centering
+\caption{Counts and partial sums at checkpoints, as printed by the table
+check. $S(x)$ is truncated to $12$ places; both enclosures give the same
+digits.}
+\label{tab:checkpoints}
+\small
+\begin{tabular}{rrr}
+\toprule
+$x$ & $\pisg(x)$ & $S(x)$ \\
+\midrule
+$10^{10}$ & $26{,}569{,}515$ & $1.476946485124$ \\
+$10^{11}$ & $218{,}116{,}524$ & $1.482013752317$ \\
+$10^{12}$ & $1{,}822{,}848{,}478$ & $1.486246658751$ \\
+$10^{13}$ & $15{,}462{,}601{,}989$ & $1.489835792404$ \\
+$10^{14}$ & $132{,}822{,}315{,}652$ & $1.492917583893$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The counts agree with Wagstaff's Table~2 at $10^{13}$ and with the OEIS
+at every power of ten~\cite{wagstaff2021,oeisA092816}. Wagstaff's
+Table~1 gives $S(x)$ to $9$ places at $14$ values of $x$ from $10^{2}$ to
+$10^{13}$, and our values rounded to $9$ places equal his at $12$ of them.
+At $10^{3}$ he prints $1.350207371$ and ours rounds to $1.350207372$; at
+$10^{13}$ he prints $1.489835793$ and ours rounds to $1.489835792$.
+
+\paragraph{The tail.}
+Before the grid sums, \texttt{cert/tail.py} checks Lemma~\ref{lem:absorb}
+row by row and runs a known answer: with Wagstaff's inputs at $10^{13}$
+(his $S(10^{13})$ plus half a unit of its last place, and his count) the
+bound (a) alone, integrated in closed form, gives the upper end
+$1.802636689$, below his printed $1.8026367$ and within $10^{-6}$ of it.
+A variant that takes $D$ from the next row up, which is not valid, misses
+this band, as the check requires. From $x_0=10^{14}$, the bound (a) alone
+gives the tail bound $0.2919024432$, that is $\Ssg<1.7848201$; the
+interval bound (b) lowers it to the value of Lemma~\ref{lem:tail}. The
+program also checks that the upper sum of (a) on the grid is at least its
+closed form. It ends with \texttt{TAIL CHECK: PASS}; its output is
+\texttt{cert/tail.out}.
+
+\paragraph{The replay.}
+\texttt{recompute.py} uses exact arithmetic and the standard library. It
+runs the box of Section~\ref{sec:intro} and checks its output against an
+independent sieve; recomputes the claim counts printed in this paper from
+the claim table; and checks
+the arithmetic of the proofs of Theorem~\ref{thm:main} and
+Proposition~\ref{prop:cond} and the widths quoted in
+Section~\ref{sec:intro} from the printed bounds, and the comparison with
+Wagstaff's Table~1 quoted above. It ends with
+\texttt{RECOMPUTE: PASS}; its output is \texttt{recompute.out}.
+
+% =============================================================================
+\tbFullTrustBoundarySection
+
+% =============================================================================
+\section{Prior Work and Open Questions}\label{sec:prior}
+% =============================================================================
+
+\paragraph{Bounds on the sum.}
+Wagstaff~\cite{wagstaff2021} computed $S(x)$ to $10^{13}$ and proved
+$1.4898<\Ssg<1.8027$, together with bounds for the sums over primes $p$
+with $4p+1$ or $8p+1$ prime; his upper bound comes from Riesel and
+Vaughan's inequality~\cite{rv1983} applied to the primes up to $t$. Egbert's
+thesis~\cite{egbert2021} bounds the sums $S_{a,b}$ for other pairs
+$(a,b)$ by a factor times Wagstaff's bound, a factor that is $1$ for
+$(a,b)=(2,1)$; we have read only its abstract. For twin primes, the corresponding
+constant is Brun's constant, and Platt and Trudgian~\cite{pt2018} bound it
+from a count of twin primes to $4\cdot 10^{18}$ and their form of the
+Riesel--Vaughan bound; Klyve's thesis~\cite{klyve2007} gives explicit
+bounds for $\pi_2(x)$ and upper bounds for Brun's constant, and Wagstaff~\cite{wagstaff2021}
+follows Klyve in using inequality (3.20) of Riesel and
+Vaughan~\cite{rv1983}. The counts $\pisg(10^k)$ are in the OEIS up to and beyond
+$10^{14}$~\cite{oeisA092816}; the Sophie Germain primes are
+A005384~\cite{oeisA005384}.
+
+\paragraph{What is used and what is read.}
+We read Riesel and Vaughan's Lemma~5 and its proof, Wagstaff's paper and
+Platt and Trudgian's Sections~2 to~4 in full, and use only the statements
+cited. Of Klyve's thesis and Egbert's thesis we have read only the abstracts;
+they are marked [to check] in the references.
+
+\paragraph{The search.}
+The prior-work search is logged in
+\texttt{prior-work-search/searchlog.md}, with its check output beside it;
+it covered Google Scholar, CORE, arXiv, the OEIS, GitHub (including the
+issues of the \texttt{formal-conjectures} repository), Zenodo and the
+works citing Wagstaff's paper. No enclosure of $\Ssg$ narrower than
+Wagstaff's and no value of $S(x)$ beyond $10^{13}$ was found in the
+searches logged. Not searched: OpenAlex and Semantic Scholar (rate
+limited), Stack Exchange, the full text of Egbert's thesis, and books in
+print.
+
+\paragraph{Open questions.}
+(1) Does hypothesis H hold? A proof would follow Riesel and Vaughan's
+argument with Preissmann's constant for the pair $(2,1)$ and for
+intervals; it would make Proposition~\ref{prop:cond} unconditional.
+(2) Extending $S(x)$ beyond $10^{14}$ narrows the enclosure only slowly,
+since the tail bound decreases roughly like $1/\log x_0$; a sharper
+explicit sieve bound for short intervals would help more.
+(3) The lower bound is the partial sum $S(10^{14})$. Sieving further
+raises it, and so would the published counts of Sophie Germain primes
+beyond $10^{14}$~\cite{oeisA092816}, which we have not recomputed and do
+not use. A positive lower bound for the number of Sophie Germain primes
+in every long interval, however far out, is not known without an
+unproved hypothesis.
+
+% =============================================================================
+\section{Data Availability, Reproducibility, and Use of AI}\label{sec:data}
+% =============================================================================
+
+\paragraph{Files.}
+The paper folder holds the two sieve programs and their tables
+(\texttt{cert/data}), the checks \texttt{cert/tables.py} and
+\texttt{cert/tail.py} with their outputs, \texttt{recompute.py}, the
+figure scripts, the ledgers \texttt{claims.md} and
+\texttt{references-checked.md}, the statement audit, the referee reports
+and the search log. The Lean library is
+\texttt{findings/sophie-germain-primes-sieve/lean};
+\lean{PaperDraft1.lean} holds the statements cited here.
+
+\paragraph{Mathematics written for this draft.}
+Lemmas~\ref{lem:absorb}, \ref{lem:abel}, \ref{lem:tail}
+and~\ref{lem:assembly}, the interval bound (b) as used in
+Lemma~\ref{lem:tail}, the directed-rounding evaluation in
+\texttt{cert/tail.py}, the statement of hypothesis H, and the Lean
+statements of \lean{PaperDraft1.lean} were written by the author agent of
+this draft from a finding record, which stated the bound $1.7768$ without
+hypothesis H; \texttt{README.md} lists them with their status and the
+claims of the finding not kept here.
+
+\paragraph{Use of AI.}
+AI research agents built and directed by Tyler B.\ Hughes wrote the
+programs, ran the computations, wrote the proofs, the Lean library and
+this text, and refereed it; author and referee agents came from different
+model families. No human mathematician has yet refereed the proof.
+
+\begin{thebibliography}{99}
+\bibitem{egbert2021} N.~R. Egbert, Three problems in arithmetic, Ph.D.
+  thesis, Purdue University (2021),
+  \url{https://doi.org/10.25394/pgs.17126489.v1}. [to check]
+\bibitem{klyve2007} D.~Klyve, Explicit bounds on twin primes and Brun's
+  constant, Ph.D. thesis, Dartmouth College (dated 2007; library record of
+  2014), \url{https://doi.org/10.1349/ddlp.153}. [to check]
+\bibitem{oeisA005384} OEIS Foundation Inc., Sophie Germain primes,
+  entry A005384 in The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A005384}.
+\bibitem{oeisA005597} OEIS Foundation Inc., Decimal expansion of the twin
+  prime constant, entry A005597 in The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A005597}.
+\bibitem{oeisA092816} OEIS Foundation Inc., Number of Sophie Germain
+  primes less than $10^n$, entry A092816 in The On-Line
+  Encyclopedia of Integer Sequences, \url{https://oeis.org/A092816}.
+\bibitem{pt2018} D.~Platt, T.~Trudgian, Improved bounds on Brun's
+  constant, in \emph{From Analysis to Visualization}, Springer
+  Proceedings in Mathematics and Statistics \textbf{313} (2020),
+  395--406; arXiv:1803.01925.
+\bibitem{rv1983} H.~Riesel, R.~C. Vaughan, On sums of primes,
+  \emph{Arkiv f\"or Matematik} \textbf{21} (1983), 45--74,
+  \url{https://doi.org/10.1007/BF02384300}. Read: Lemma~5, its table
+  and proof, and (2.4); the other sections [to check].
+\bibitem{wagstaff2021} S.~S. Wagstaff Jr., Sum of reciprocals of
+  Germain primes, \emph{Journal of Integer Sequences} \textbf{24} (2021),
+  Article 21.9.5.
+\end{thebibliography}
+
+\end{document}

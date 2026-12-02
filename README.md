@@ -1,0 +1,49 @@
+# Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10^14
+
+Pure-kernel Lean 4 (`v4.35.0`, with Mathlib `v4.35.0`) formalization packaged for the Palomar Registry.
+
+- **Author / Maintainer:** Tyler B. Hughes
+- **Companion page:** https://mathdiscoveries.org/results/sophie-germain-primes-sieve
+- **Repository:** https://github.com/mathdiscoveries/sophie-germain-primes-sieve
+- **License:** Apache-2.0
+
+## Scope and Coverage
+
+This package formalizes the exact `2^96` fixed-point rounding enclosure for the partial reciprocal sum `S(N) = sum_{p <= N, p and 2p+1 prime} 1/p`, derives the exact count `pi_{2,1}(10^14) = 132,822,315,652`, kernel-verified Pratt primality and maximality of `99,999,999,999,821` up to `10^14`, and 22-decimal enclosure of `S(10^14)` from the two bulk-sieve totals at `10^14`, and proves series convergence, 10-decimal tail bounds, and strict enclosures of the Sophie Germain Brun constant `S_{2,1}` (`1.4929175 < S_{2,1} < 1.7784675`, and `< 1.7767303` under Hypothesis H) via kernel-checked rational Abel-summation certificates (`zero sorry` outside `Challenge.lean`, `zero native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
+
+- **Compared statements:** 9 of 9 compared at exact statement fidelity in pure-kernel Lean 4 + Mathlib (1 unconditional fixed-point enclosure lemma + 8 parameterized explicitly over up to three irreducible atomic external hypotheses: `CertifiedSieveSums14Hyp`, `KlyveSieveSegmentsHyp`, and conditional `PlattTrudgianHypH` for the stacked bound).
+- **Library audit:** 209 library declarations audited in `SophieGermainBrun/Verify.lean` (including all 9 compared statements in `SophieGermainBrun.Compared`) plus 49 ground-truth, mutant, and non-vacuity witnesses in `SophieGermainBrun/Sanity.lean`.
+
+### Compared Theorems (`comparator.json` / `Challenge.lean` / `Solution.lean`)
+
+1. `SophieGermainBrunChallenge.fixed_point_enclosure` (Lemma 1, unconditional, exact)
+2. `SophieGermainBrunChallenge.partial_sum_10_14` (Proposition 1, given `CertifiedSieveSums14Hyp`, exact)
+3. `SophieGermainBrunChallenge.summable_sgTerm` (Lemma 3 convergence, given `KlyveSieveSegmentsHyp`, exact)
+4. `SophieGermainBrunChallenge.tail_landed` (Section 4 bound (a) tail `<= 0.2919024432`, given `CertifiedSieveSums14Hyp` + `KlyveSieveSegmentsHyp`, exact)
+5. `SophieGermainBrunChallenge.tail_shift1` (Lemma 4 Shift-1 tail `<= 0.2855498448`, given `CertifiedSieveSums14Hyp` + `KlyveSieveSegmentsHyp`, exact)
+6. `SophieGermainBrunChallenge.tail_stacked` (Lemma 4 stacked tail `<= 0.2838126177`, given `CertifiedSieveSums14Hyp` + `KlyveSieveSegmentsHyp` + `PlattTrudgianHypH`, exact)
+7. `SophieGermainBrunChallenge.enclosure_landed` (Section 4 bound (a) enclosure `1.4929175 < S_{2,1} < 1.7848201`, given `CertifiedSieveSums14Hyp` + `KlyveSieveSegmentsHyp`, exact)
+8. `SophieGermainBrunChallenge.enclosure_shift1` (Theorem 1 Shift-1 enclosure `1.4929175 < S_{2,1} < 1.7784675`, given `CertifiedSieveSums14Hyp` + `KlyveSieveSegmentsHyp`, exact)
+9. `SophieGermainBrunChallenge.enclosure_stacked` (Proposition 2 conditional stacked enclosure `1.4929175 < S_{2,1} < 1.7767303`, given `CertifiedSieveSums14Hyp` + `KlyveSieveSegmentsHyp` + `PlattTrudgianHypH`, exact)
+
+## External Hypothesis Trust Boundary
+
+No custom `axiom` is declared anywhere. The three external inputs are explicit `Prop`-valued definitions passed as arguments to the theorems that rely on them (see `BARRIERS.md` and `SophieGermainBrun/Hypotheses.lean`):
+
+1. `CertifiedSieveSums14Hyp` (`external_compute_scale`): the two `2^96`-scaled floor and ceiling accumulator sums over Sophie Germain primes `p <= 10^14` computed by two independent exact-integer C sieves.
+2. `KlyveSieveSegmentsHyp` (`external_literature_not_in_mathlib`): Riesel and Vaughan's (1983, Lemma 5, eq. (3.20), table p. 54; restated in Wagstaff 2021, Theorem 2) interval sieve upper bound for `(p, 2p + 1)` across all 22 table rows.
+3. `PlattTrudgianHypH` (`external_literature_not_in_mathlib`, conditional): Hypothesis H transferring Platt and Trudgian's (2018, Lemmas 1, 2, 4) denominator function `F(y)` — with outward-rounded constants `A_6 = 8.72606`, `A_7 = -8.13199`, `A_8 = 22267.55 >= 22267.5413` (rather than §4.2's inward-rounded `22267.54`), and `A_9 = 27.6336` — to `(p, 2p + 1)` on intervals of length `y >= e^24` (used only in `tail_stacked` and `enclosure_stacked`).
+
+## Build and Verification
+
+```bash
+lake exe cache get
+lake build
+lake build SophieGermainBrun.Sanity
+lake env lean SophieGermainBrun/Verify.lean
+lake comparator --inadvisably-no-sandbox --config comparator.json
+```
+
+## Provenance and Review Status
+
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.

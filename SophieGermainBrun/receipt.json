@@ -1,0 +1,4775 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "SophieGermainBrun/Verify.lean",
+  "declarations_verified": 209,
+  "axioms_stdout_sha256": "0ed9b4da6a85c4b826fbce221fc37df836429ca051bf28632ea32453854df2c6",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 132,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "snippet": "(cRV : ℝ) * y / (Real.log y * ((B : ℝ) + Real.log y)) + 2 * Real.sqrt y",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 130,
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "api": "Real.log",
+      "snippet": "(L : ℝ) ≤ Real.log y →",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "snippet": "(sgCount (M + y) : ℝ) - (sgCount M : ℝ) ≤",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 140,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "snippet": "(cRV : ℝ) * y / (Real.log y * (ptF y + Real.log y)) + 2 * Real.sqrt y",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 138,
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "api": "Real.log",
+      "snippet": "∀ M y : ℕ, (24 : ℝ) ≤ Real.log y →",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 139,
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "snippet": "(sgCount (M + y) : ℝ) - (sgCount M : ℝ) ≤",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 71,
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.S21",
+      "api": "∑'",
+      "snippet": "∑' p : ℕ, sgTerm p",
+      "details": [
+        "∑'",
+        "tsum"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 90,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.cRV",
+      "snippet": "def cRV : ℚ := 16 * (66016181584686957393 / 10 ^ 20)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 180,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.enclosure_landed",
+      "snippet": "((14929175 : ℝ) / 10 ^ 7 < S21 ∧ S21 < (17848201 : ℝ) / 10 ^ 7) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 186,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.enclosure_shift1",
+      "snippet": "((14929175 : ℝ) / 10 ^ 7 < S21 ∧ S21 < (17784675 : ℝ) / 10 ^ 7) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 193,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.enclosure_stacked",
+      "snippet": "((14929175 : ℝ) / 10 ^ 7 < S21 ∧ S21 < (17767303 : ℝ) / 10 ^ 7) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 144,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "snippet": "(sumFloor (sgFinset N) : ℝ) / (W : ℝ) ≤ sgSumR N ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 146,
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "snippet": "sumCeil (sgFinset N) - sumFloor (sgFinset N) = sgCount N - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 154,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "snippet": "(14929175838939786984992 : ℝ) / 10 ^ 22 ≤ sgSumR (10 ^ 14) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 102,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA6",
+      "snippet": "def ptA6 : ℚ := 872606 / 100000",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 105,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA7",
+      "snippet": "def ptA7 : ℚ := -813199 / 100000",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 109,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA8",
+      "snippet": "def ptA8 : ℚ := 2226755 / 100",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 112,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA9",
+      "snippet": "def ptA9 : ℚ := 276336 / 10000",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 117,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptF",
+      "snippet": "max 0 ((ptA6 : ℝ) + (ptA7 : ℝ) / Real.log x -",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 117,
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.ptF",
+      "api": "Real.log",
+      "snippet": "max 0 ((ptA6 : ℝ) + (ptA7 : ℝ) / Real.log x -",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 94,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.rvRowsQ",
+      "snippet": "[(24, 97 / 100), (25, 231 / 100), (26, 340 / 100), (27, 428 / 100), (28, 500 / 100),",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 63,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sgSumR",
+      "snippet": "∑ p ∈ sgFinset N, (1 : ℝ) / p",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 67,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sgTerm",
+      "snippet": "if IsSophieGermain p then (1 : ℝ) / (p : ℝ) else 0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 80,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sumCeil",
+      "snippet": "def sumCeil (S : Finset ℕ) : ℕ := ∑ p ∈ S, (W + p - 1) / p",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 80,
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.sumCeil",
+      "snippet": "def sumCeil (S : Finset ℕ) : ℕ := ∑ p ∈ S, (W + p - 1) / p",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 77,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sumFloor",
+      "snippet": "def sumFloor (S : Finset ℕ) : ℕ := ∑ p ∈ S, W / p",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 164,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.tail_landed",
+      "snippet": "S21 - sgSumR (10 ^ 14) ≤ (2919024432 : ℝ) / 10 ^ 10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 169,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.tail_shift1",
+      "snippet": "S21 - sgSumR (10 ^ 14) ≤ (2855498448 : ℝ) / 10 ^ 10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 175,
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.tail_stacked",
+      "snippet": "S21 - sgSumR (10 ^ 14) ≤ (2838126177 : ℝ) / 10 ^ 10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 9,
+    "exact_lean_claims": 9,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 9,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "9 of 9 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "d76d96c99e7cf3cf0618d467c3f7d940cea63b246c14eba4c25f2745bb124b8f",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "SophieGermainBrun.record14_diff_eq": "Eq (instHSub.hSub SophieGermainBrun.SC14 SophieGermainBrun.SF14) (instHSub.hSub SophieGermainBrun.COUNT14 1)",
+      "SophieGermainBrun.TailCert.shift_first": "Eq (SophieGermainBrun.TailCert.nextYa SophieGermainBrun.TailCert.piecesShift SophieGermainBrun.TailCert.yEndShift) 0",
+      "SophieGermainBrun.TailCert.stack_first": "Eq (SophieGermainBrun.TailCert.nextYa SophieGermainBrun.TailCert.piecesStack SophieGermainBrun.TailCert.yEndStack) 0",
+      "SophieGermainBrun.isSafePrime_iff": "∀ (p : Nat),   Iff (SophieGermainBrun.IsSafePrime (instHAdd.hAdd (instHMul.hMul 2 p) 1)) (SophieGermainBrun.IsSophieGermain p)",
+      "SophieGermainBrun.sg_ge_two": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → instLENat.le 2 p",
+      "SophieGermainBrun.sg_pos": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → instLTNat.lt 0 p",
+      "SophieGermainBrun.sg_odd_of_gt_two": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → instLTNat.lt 2 p → Eq (instHMod.hMod p 2) 1",
+      "SophieGermainBrun.sg_mod_three": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → instLTNat.lt 3 p → Eq (instHMod.hMod p 3) 2",
+      "SophieGermainBrun.sg_mod_six": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → instLTNat.lt 3 p → Eq (instHMod.hMod p 6) 5",
+      "SophieGermainBrun.safe_mod_twelve": "∀ {p : Nat},   SophieGermainBrun.IsSophieGermain p →     instLTNat.lt 3 p → Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul 2 p) 1) 12) 11",
+      "SophieGermainBrun.isSafePrime_mod_twelve": "∀ {q : Nat}, SophieGermainBrun.IsSafePrime q → instLTNat.lt 7 q → Eq (instHMod.hMod q 12) 11",
+      "SophieGermainBrun.sg_general_mod": "∀ {p q : Nat},   SophieGermainBrun.IsSophieGermain p →     Nat.Prime q →       Ne q 2 → Eq (instHMod.hMod p q) (instHDiv.hDiv (instHSub.hSub q 1) 2) → Eq (instHAdd.hAdd (instHMul.hMul 2 p) 1) q",
+      "SophieGermainBrun.sg_mod_five_eq_two": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → Eq (instHMod.hMod p 5) 2 → Eq p 2",
+      "SophieGermainBrun.sg_mod_ten_ne_seven": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → Ne (instHMod.hMod p 10) 7",
+      "SophieGermainBrun.sg_mod_ten": "∀ {p : Nat},   SophieGermainBrun.IsSophieGermain p →     instLTNat.lt 5 p → Or (Eq (instHMod.hMod p 10) 1) (Or (Eq (instHMod.hMod p 10) 3) (Eq (instHMod.hMod p 10) 9))",
+      "SophieGermainBrun.cunningham_succ_eq": "∀ (p k : Nat),   Eq (instHAdd.hAdd (SophieGermainBrun.cunningham p k) 1) (instHMul.hMul (instHPow.hPow 2 k) (instHAdd.hAdd p 1))",
+      "SophieGermainBrun.cunningham_gt_self": "∀ (p k : Nat), instLTNat.lt 0 p → instLTNat.lt 0 k → instLTNat.lt p (SophieGermainBrun.cunningham p k)",
+      "SophieGermainBrun.cunningham_dvd_at_pred": "∀ (p : Nat), Nat.Prime p → Ne p 2 → Nat.instDvd.dvd p (SophieGermainBrun.cunningham p (instHSub.hSub p 1))",
+      "SophieGermainBrun.cunningham_not_prime_at_pred": "∀ (p : Nat), Nat.Prime p → Ne p 2 → Not (Nat.Prime (SophieGermainBrun.cunningham p (instHSub.hSub p 1)))",
+      "SophieGermainBrun.cunningham_chain_bounded": "∀ (p : Nat), Nat.Prime p → Ne p 2 → Not (∀ (k : Nat), instLTNat.lt k p → Nat.Prime (SophieGermainBrun.cunningham p k))",
+      "SophieGermainBrun.cunningham_chain_two_not_prime_five": "Not (Nat.Prime (SophieGermainBrun.cunningham 2 5))",
+      "SophieGermainBrun.cunningham_chain_finite": "∀ (p : Nat), Nat.Prime p → Exists fun k => Not (Nat.Prime (SophieGermainBrun.cunningham p k))",
+      "SophieGermainBrun.mem_sgFinset": "∀ {N p : Nat},   Iff (SetLike.instMembership.mem (SophieGermainBrun.sgFinset N) p)     (And (instLENat.le p N) (SophieGermainBrun.IsSophieGermain p))",
+      "SophieGermainBrun.sgFinset_mono": "∀ {M N : Nat},   instLENat.le M N → Finset.instPartialOrder.le (SophieGermainBrun.sgFinset M) (SophieGermainBrun.sgFinset N)",
+      "SophieGermainBrun.sgCount_mono": "∀ {M N : Nat}, instLENat.le M N → instLENat.le (SophieGermainBrun.sgCount M) (SophieGermainBrun.sgCount N)",
+      "SophieGermainBrun.sgFinset_succ": "∀ (n : Nat),   Eq (SophieGermainBrun.sgFinset (instHAdd.hAdd n 1))     (ite (SophieGermainBrun.IsSophieGermain (instHAdd.hAdd n 1))       (Finset.instInsert.insert (instHAdd.hAdd n 1) (SophieGermainBrun.sgFinset n)) (SophieGermainBrun.sgFinset n))",
+      "SophieGermainBrun.sgCount_succ": "∀ (n : Nat),   Eq (SophieGermainBrun.sgCount (instHAdd.hAdd n 1))     (instHAdd.hAdd (SophieGermainBrun.sgCount n) (ite (SophieGermainBrun.IsSophieGermain (instHAdd.hAdd n 1)) 1 0))",
+      "SophieGermainBrun.sgSumR_succ": "∀ (n : Nat),   Eq (SophieGermainBrun.sgSumR (instHAdd.hAdd n 1))     (instHAdd.hAdd (SophieGermainBrun.sgSumR n)       (ite (SophieGermainBrun.IsSophieGermain (instHAdd.hAdd n 1)) (instHDiv.hDiv 1 (instHAdd.hAdd n 1).cast) 0))",
+      "SophieGermainBrun.sgSumR_eq_cast_sgSumQ": "∀ (N : Nat), Eq (SophieGermainBrun.sgSumR N) (SophieGermainBrun.sgSumQ N).cast",
+      "SophieGermainBrun.isSG_2": "SophieGermainBrun.IsSophieGermain 2",
+      "SophieGermainBrun.isSG_11": "SophieGermainBrun.IsSophieGermain 11",
+      "SophieGermainBrun.not_sg_7": "Not (SophieGermainBrun.IsSophieGermain 7)",
+      "SophieGermainBrun.not_sg_13": "Not (SophieGermainBrun.IsSophieGermain 13)",
+      "SophieGermainBrun.two_mem_sgFinset": "∀ {N : Nat}, instLENat.le 2 N → SetLike.instMembership.mem (SophieGermainBrun.sgFinset N) 2",
+      "SophieGermainBrun.sgCount_pos_of_ge_two": "∀ {N : Nat}, instLENat.le 2 N → instLENat.le 1 (SophieGermainBrun.sgCount N)",
+      "SophieGermainBrun.noOddDivAux_eq_true_iff": "∀ (fuel n d : Nat),   Eq (instHMod.hMod d 2) 1 →     instLENat.le 3 d →       instLTNat.lt n.sqrt (instHAdd.hAdd d (instHMul.hMul 2 fuel)) →         Iff (Eq (SophieGermainBrun.noOddDivAux fuel n d) Bool.true)           (∀ (m : Nat),             instLENat.le d m →               instLENat.le (instHMul.hMul m m) n → Eq (instHMod.hMod m 2) 1 → Not (Nat.instDvd.dvd m n))",
+      "SophieGermainBrun.isPrimeFast_iff": "∀ (n : Nat), Iff (Eq (SophieGermainBrun.isPrimeFast n) Bool.true) (Nat.Prime n)",
+      "SophieGermainBrun.isSGFast_iff": "∀ (p : Nat), Iff (Eq (SophieGermainBrun.isSGFast p) Bool.true) (SophieGermainBrun.IsSophieGermain p)",
+      "SophieGermainBrun.sgCountPow2Le_eq": "∀ (N k lo : Nat),   Eq (SophieGermainBrun.sgCountPow2Le N k lo)     (Finset.filter (fun p => And (instLENat.le 1 p) (And (instLENat.le p N) (SophieGermainBrun.IsSophieGermain p)))         (Finset.Ico lo (instHAdd.hAdd lo (instHPow.hPow 2 k)))).card",
+      "SophieGermainBrun.sgCountPow2Le_eq_sgCount": "∀ {N k : Nat},   instLTNat.lt N (instHPow.hPow 2 k) → Eq (SophieGermainBrun.sgCountPow2Le N k 0) (SophieGermainBrun.sgCount N)",
+      "SophieGermainBrun.mem_sgListFast": "∀ {N p : Nat},   Iff (List.instMembership.mem (SophieGermainBrun.sgListFast N) p)     (SetLike.instMembership.mem (SophieGermainBrun.sgFinset N) p)",
+      "SophieGermainBrun.sgFinset_eq_toFinset_sgListFast": "∀ (N : Nat), Eq (SophieGermainBrun.sgFinset N) (SophieGermainBrun.sgListFast N).toFinset",
+      "SophieGermainBrun.sgFinset_10": "Eq (SophieGermainBrun.sgFinset 10)   (Finset.instInsert.insert 2 (Finset.instInsert.insert 3 (Finset.instSingleton.singleton 5)))",
+      "SophieGermainBrun.sgCount_10": "Eq (SophieGermainBrun.sgCount 10) 3",
+      "SophieGermainBrun.sgFinset_100": "Eq (SophieGermainBrun.sgFinset 100)   (Finset.instInsert.insert 2     (Finset.instInsert.insert 3       (Finset.instInsert.insert 5         (Finset.instInsert.insert 11           (Finset.instInsert.insert 23             (Finset.instInsert.insert 29               (Finset.instInsert.insert 41                 (Finset.instInsert.insert 53 (Finset.instInsert.insert 83 (Finset.instSingleton.singleton 89))))))))))",
+      "SophieGermainBrun.sgCount_100": "Eq (SophieGermainBrun.sgCount 100) 10",
+      "SophieGermainBrun.sgSumQ_100_enclosure": "And (Rat.instLT.lt (instHDiv.hDiv 126874575999 (instHPow.hPow 10 11)) (SophieGermainBrun.sgSumQ 100))   (Rat.instLT.lt (SophieGermainBrun.sgSumQ 100) (instHDiv.hDiv 126874576000 (instHPow.hPow 10 11)))",
+      "SophieGermainBrun.sgCount_1000": "Eq (SophieGermainBrun.sgCount 1000) 37",
+      "SophieGermainBrun.modPowAux_eq": "∀ (k acc base exp m : Nat),   instLTNat.lt exp (instHPow.hPow 2 k) →     Eq (SophieGermainBrun.modPowAux k (instHMod.hMod acc m) base exp m)       (instHMod.hMod (instHMul.hMul acc (instHPow.hPow base exp)) m)",
+      "SophieGermainBrun.modPowFuel_eq": "∀ (fuel a e m : Nat),   instLTNat.lt e (instHPow.hPow 2 fuel) →     Eq (SophieGermainBrun.modPowFuel fuel a e m) (instHMod.hMod (instHPow.hPow a e) m)",
+      "SophieGermainBrun.lt_two_pow_log2_succ": "∀ (e : Nat), instLTNat.lt e (instHPow.hPow 2 (instHAdd.hAdd e.log2 1))",
+      "SophieGermainBrun.modPow_eq": "∀ (a e m : Nat), Eq (SophieGermainBrun.modPow a e m) (instHMod.hMod (instHPow.hPow a e) m)",
+      "SophieGermainBrun.zmod_pow_eq_one_iff": "∀ {p a e : Nat}, instLTNat.lt 1 p → Iff (Eq (instHPow.hPow a.cast e) 1) (Eq (instHMod.hMod (instHPow.hPow a e) p) 1)",
+      "SophieGermainBrun.mem_of_prime_dvd_list_prod": "∀ {q : Nat} {fs : List Nat},   Nat.Prime q →     (∀ (r : Nat), List.instMembership.mem fs r → Nat.Prime r) → Nat.instDvd.dvd q fs.prod → List.instMembership.mem fs q",
+      "SophieGermainBrun.prime_of_pratt": "∀ (p a fuel : Nat) (fs : List Nat),   instLENat.le 2 p →     instLTNat.lt (instHSub.hSub p 1) (instHPow.hPow 2 fuel) →       Eq fs.prod (instHSub.hSub p 1) →         (∀ (q : Nat), List.instMembership.mem fs q → Nat.Prime q) →           Eq (SophieGermainBrun.modPowFuel fuel a (instHSub.hSub p 1) p) 1 →             (∀ (q : Nat),                 List.instMembership.mem fs q →                   Ne (SophieGermainBrun.modPowFuel fuel a (instHDiv.hDiv (instHSub.hSub p 1) q) p) 1) →               Nat.Prime p",
+      "SophieGermainBrun.prime_21529": "Nat.Prime 21529",
+      "SophieGermainBrun.prime_387721": "Nat.Prime 387721",
+      "SophieGermainBrun.prime_99999999999821": "Nat.Prime 99999999999821",
+      "SophieGermainBrun.prime_199999999999643": "Nat.Prime 199999999999643",
+      "SophieGermainBrun.isSophieGermain_99999999999821": "And (SophieGermainBrun.IsSophieGermain 99999999999821) (instLENat.le 99999999999821 (instHPow.hPow 10 14))",
+      "SophieGermainBrun.checkNotSGWitness_sound": "∀ {n : Nat} {onSafe : Bool} {d : Nat},   Eq (SophieGermainBrun.checkNotSGWitness n onSafe d) Bool.true → Not (SophieGermainBrun.IsSophieGermain n)",
+      "SophieGermainBrun.checkGapList_sound": "∀ (base i : Nat) (ws : List (Prod Bool Nat)),   Eq (SophieGermainBrun.checkGapList base i ws) Bool.true →     ∀ (j : Nat),       instLTNat.lt j ws.length →         Not           (SophieGermainBrun.IsSophieGermain             (instHAdd.hAdd base (instHMul.hMul 6 (instHAdd.hAdd (instHAdd.hAdd i j) 1))))",
+      "SophieGermainBrun.largest_sg_le_10_pow_14": "∀ (n : Nat),   instLTNat.lt 99999999999821 n → instLENat.le n (instHPow.hPow 10 14) → Not (SophieGermainBrun.IsSophieGermain n)",
+      "SophieGermainBrun.W_pos": "Real.instLT.lt 0 SophieGermainBrun.W.cast",
+      "SophieGermainBrun.floorTerm_mul_le": "∀ (p : Nat), instLENat.le (instHMul.hMul (SophieGermainBrun.floorTerm p) p) SophieGermainBrun.W",
+      "SophieGermainBrun.le_ceilTerm_mul": "∀ {p : Nat}, instLTNat.lt 0 p → instLENat.le SophieGermainBrun.W (instHMul.hMul (SophieGermainBrun.ceilTerm p) p)",
+      "SophieGermainBrun.floorTerm_le_inv_mul": "∀ {p : Nat},   instLTNat.lt 0 p →     Real.instLE.le (instHDiv.hDiv (SophieGermainBrun.floorTerm p).cast SophieGermainBrun.W.cast)       (instHDiv.hDiv 1 p.cast)",
+      "SophieGermainBrun.inv_mul_le_ceilTerm": "∀ {p : Nat},   instLTNat.lt 0 p →     Real.instLE.le (instHDiv.hDiv 1 p.cast) (instHDiv.hDiv (SophieGermainBrun.ceilTerm p).cast SophieGermainBrun.W.cast)",
+      "SophieGermainBrun.fixedPoint_enclosure": "∀ (S : Finset Nat),   (∀ (p : Nat), SetLike.instMembership.mem S p → instLTNat.lt 0 p) →     And       (Real.instLE.le (instHDiv.hDiv (SophieGermainBrun.sumFloor S).cast SophieGermainBrun.W.cast)         (S.sum fun p => instHDiv.hDiv 1 p.cast))       (Real.instLE.le (S.sum fun p => instHDiv.hDiv 1 p.cast)         (instHDiv.hDiv (SophieGermainBrun.sumCeil S).cast SophieGermainBrun.W.cast))",
+      "SophieGermainBrun.sg_fixedPoint_enclosure": "∀ (N : Nat),   And     (Real.instLE.le       (instHDiv.hDiv (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset N)).cast SophieGermainBrun.W.cast)       (SophieGermainBrun.sgSumR N))     (Real.instLE.le (SophieGermainBrun.sgSumR N)       (instHDiv.hDiv (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset N)).cast SophieGermainBrun.W.cast))",
+      "SophieGermainBrun.ceilTerm_sub_floorTerm": "∀ {p : Nat},   instLTNat.lt 0 p →     Eq (SophieGermainBrun.ceilTerm p)       (instHAdd.hAdd (SophieGermainBrun.floorTerm p) (ite (Nat.instDvd.dvd p SophieGermainBrun.W) 0 1))",
+      "SophieGermainBrun.sg_dvd_W_iff": "∀ {p : Nat}, SophieGermainBrun.IsSophieGermain p → Iff (Nat.instDvd.dvd p SophieGermainBrun.W) (Eq p 2)",
+      "SophieGermainBrun.sumCeil_eq_sumFloor_add_sg": "∀ {N : Nat},   instLENat.le 2 N →     Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset N))       (instHAdd.hAdd (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset N))         (instHSub.hSub (SophieGermainBrun.sgCount N) 1))",
+      "SophieGermainBrun.sumCeil_sub_sumFloor_sg": "∀ {N : Nat},   instLENat.le 2 N →     Eq       (instHSub.hSub (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset N))         (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset N)))       (instHSub.hSub (SophieGermainBrun.sgCount N) 1)",
+      "SophieGermainBrun.enclosure_width_bound": "∀ {N : Nat},   instLENat.le 2 N →     Eq       (instHDiv.hDiv         (instHSub.hSub (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset N)).cast           (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset N)).cast)         SophieGermainBrun.W.cast)       (instHDiv.hDiv (instHSub.hSub (SophieGermainBrun.sgCount N) 1).cast SophieGermainBrun.W.cast)",
+      "SophieGermainBrun.enclosure_width_nat_bound": "∀ {N : Nat},   instLENat.le 2 N →     Eq       (instHDiv.hDiv         (instHSub.hSub (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset N))             (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset N))).cast         SophieGermainBrun.W.cast)       (instHDiv.hDiv (instHSub.hSub (SophieGermainBrun.sgCount N) 1).cast SophieGermainBrun.W.cast)",
+      "SophieGermainBrun.sumFloor_sgFinset_10": "Eq (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset 10)) 81869101264739815513328748680",
+      "SophieGermainBrun.sumCeil_sgFinset_10": "Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset 10)) 81869101264739815513328748682",
+      "SophieGermainBrun.sumFloor_sgFinset_100": "Eq (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset 100)) 100520395261825739275979125783",
+      "SophieGermainBrun.sumCeil_sgFinset_100": "Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset 100)) 100520395261825739275979125792",
+      "SophieGermainBrun.record14_decimal_enclosure": "And   (Real.instLE.le (instHDiv.hDiv 14929175838939786984992 (instHPow.hPow 10 22))     (instHDiv.hDiv SophieGermainBrun.SF14.cast SophieGermainBrun.W.cast))   (Real.instLE.le (instHDiv.hDiv SophieGermainBrun.SC14.cast SophieGermainBrun.W.cast)     (instHDiv.hDiv 14929175838939787001757 (instHPow.hPow 10 22)))",
+      "SophieGermainBrun.record14_width_lt": "Real.instLT.lt   (instHDiv.hDiv (instHSub.hSub SophieGermainBrun.SC14.cast SophieGermainBrun.SF14.cast) SophieGermainBrun.W.cast)   (instHDiv.hDiv 17 (instHPow.hPow 10 19))",
+      "SophieGermainBrun.sgTerm_nonneg": "∀ (p : Nat), Real.instLE.le 0 (SophieGermainBrun.sgTerm p)",
+      "SophieGermainBrun.sgSumR_eq_sum_range": "∀ (N : Nat),   Eq (SophieGermainBrun.sgSumR N) ((Finset.range (instHAdd.hAdd N 1)).sum fun p => SophieGermainBrun.sgTerm p)",
+      "SophieGermainBrun.sgSumR_mono": "∀ {M N : Nat}, instLENat.le M N → Real.instLE.le (SophieGermainBrun.sgSumR M) (SophieGermainBrun.sgSumR N)",
+      "SophieGermainBrun.sgSumR_le_S21": "Summable SophieGermainBrun.sgTerm → ∀ (N : Nat), Real.instLE.le (SophieGermainBrun.sgSumR N) SophieGermainBrun.S21",
+      "SophieGermainBrun.sg_summable_of_bounded": "∀ (X : Nat) (U : Real),   (∀ (Y : Nat), instLENat.le X Y → Real.instLE.le (SophieGermainBrun.sgSumR Y) U) → Summable SophieGermainBrun.sgTerm",
+      "SophieGermainBrun.S21_le_of_partial_bound": "Summable SophieGermainBrun.sgTerm →   ∀ (X : Nat) (U : Real),     (∀ (Y : Nat), instLENat.le X Y → Real.instLE.le (SophieGermainBrun.sgSumR Y) U) →       Real.instLE.le SophieGermainBrun.S21 U",
+      "SophieGermainBrun.sgSumR_sub_eq_sum": "∀ (X Y : Nat),   instLENat.le X Y →     Eq (instHSub.hSub (SophieGermainBrun.sgSumR Y) (SophieGermainBrun.sgSumR X))       ((Finset.Ico X Y).sum fun k =>         instHDiv.hDiv           (instHSub.hSub (SophieGermainBrun.sgCount (instHAdd.hAdd k 1)).cast (SophieGermainBrun.sgCount k).cast)           (instHAdd.hAdd k 1).cast)",
+      "SophieGermainBrun.abel_reciprocal_sum_identity": "∀ {X Y : Nat},   instLENat.le X Y →     Eq (instHSub.hSub (SophieGermainBrun.sgSumR Y) (SophieGermainBrun.sgSumR X))       (instHAdd.hAdd         (instHSub.hSub (instHDiv.hDiv (SophieGermainBrun.sgCount Y).cast Y.cast)           (instHDiv.hDiv (SophieGermainBrun.sgCount X).cast X.cast))         ((Finset.Ico X Y).sum fun k =>           instHMul.hMul (SophieGermainBrun.sgCount k).cast             (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast))))",
+      "SophieGermainBrun.abel_shifted_reciprocal_sum_identity": "∀ {X Y : Nat},   instLENat.le X Y →     Eq (instHSub.hSub (SophieGermainBrun.sgSumR Y) (SophieGermainBrun.sgSumR X))       (instHAdd.hAdd         (instHDiv.hDiv (instHSub.hSub (SophieGermainBrun.sgCount Y).cast (SophieGermainBrun.sgCount X).cast) Y.cast)         ((Finset.Ico X Y).sum fun k =>           instHMul.hMul (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)             (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast))))",
+      "SophieGermainBrun.sum_Ico_inv_sub_inv": "∀ {a b : Nat},   instLENat.le a b →     Eq ((Finset.Ico a b).sum fun k => instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast))       (instHSub.hSub (instHDiv.hDiv 1 a.cast) (instHDiv.hDiv 1 b.cast))",
+      "SophieGermainBrun.inv_sub_inv_succ_nonneg": "∀ {k : Nat},   instLENat.le 1 k →     Real.instLE.le 0 (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast))",
+      "SophieGermainBrun.shift1_tail_le_of_pointwise_bound": "∀ {X Y : Nat},   instLENat.le 1 X →     instLENat.le X Y →       ∀ (g : Nat → Real),         (∀ (k : Nat),             instLENat.le X k →               instLTNat.lt k Y →                 Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)                   (g k)) →           Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgSumR Y) (SophieGermainBrun.sgSumR X))             (instHAdd.hAdd               (instHDiv.hDiv (instHSub.hSub (SophieGermainBrun.sgCount Y).cast (SophieGermainBrun.sgCount X).cast)                 Y.cast)               ((Finset.Ico X Y).sum fun k =>                 instHMul.hMul (g k)                   (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast))))",
+      "SophieGermainBrun.shift1_monotone_grid_step": "∀ {X a b : Nat},   instLENat.le 1 a →     instLENat.le a b →       ∀ (G : Real),         (∀ (k : Nat),             instLENat.le a k →               instLTNat.lt k b →                 Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)                   G) →           Real.instLE.le             ((Finset.Ico a b).sum fun k =>               instHMul.hMul (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)                 (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))             (instHMul.hMul G (instHSub.hSub (instHDiv.hDiv 1 a.cast) (instHDiv.hDiv 1 b.cast)))",
+      "SophieGermainBrun.shift1_min_bound_sound": "∀ {X k : Nat} {B U : Real},   Real.instLE.le (SophieGermainBrun.sgCount k).cast B →     Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast) U →       Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)         (Real.instMin.min (instHSub.hSub B (SophieGermainBrun.sgCount X).cast) U)",
+      "SophieGermainBrun.shift1_min_le_direct": "∀ (B piX U : Real), Real.instLE.le (Real.instMin.min (instHSub.hSub B piX) U) (instHSub.hSub B piX)",
+      "SophieGermainBrun.integral_inv_sq": "∀ {a b : Real},   Real.instLT.lt 0 a →     Real.instLE.le a b →       Eq (intervalIntegral (fun t => instHDiv.hDiv 1 (instHPow.hPow t 2)) a b Real.measureSpace.volume)         (instHSub.hSub (instHDiv.hDiv 1 a) (instHDiv.hDiv 1 b))",
+      "SophieGermainBrun.integral_inv_mul_log_sq": "∀ {a b : Real},   Real.instLT.lt 1 a →     Real.instLE.le a b →       Eq         (intervalIntegral (fun t => instHDiv.hDiv 1 (instHMul.hMul t (instHPow.hPow (Real.log t) 2))) a b           Real.measureSpace.volume)         (instHSub.hSub (instHDiv.hDiv 1 (Real.log a)) (instHDiv.hDiv 1 (Real.log b)))",
+      "SophieGermainBrun.integral_klyve_segment": "∀ {a b D : Real},   Real.instLT.lt 1 a →     Real.instLE.le a b →       Real.instLT.lt 0 D →         Eq           (intervalIntegral             (fun t => instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul t (Real.log t)) (instHAdd.hAdd D (Real.log t)))) a b             Real.measureSpace.volume)           (instHMul.hMul (instHDiv.hDiv 1 D)             (Real.log               (instHDiv.hDiv (instHMul.hMul (Real.log b) (instHAdd.hAdd (Real.log a) D))                 (instHMul.hMul (Real.log a) (instHAdd.hAdd (Real.log b) D)))))",
+      "SophieGermainBrun.klyve_segment_le_tail": "∀ {a b D : Real},   Real.instLT.lt 1 a →     Real.instLE.le a b →       Real.instLT.lt 0 D →         Real.instLE.le           (instHMul.hMul (instHDiv.hDiv 1 D)             (Real.log               (instHDiv.hDiv (instHMul.hMul (Real.log b) (instHAdd.hAdd (Real.log a) D))                 (instHMul.hMul (Real.log a) (instHAdd.hAdd (Real.log b) D)))))           (instHMul.hMul (instHDiv.hDiv 1 D) (Real.log (instHDiv.hDiv (instHAdd.hAdd (Real.log a) D) (Real.log a))))",
+      "SophieGermainBrun.integral_two_sqrt_div_sq": "∀ {a b : Real},   Real.instLT.lt 0 a →     Real.instLE.le a b →       Eq         (intervalIntegral (fun t => instHDiv.hDiv (instHMul.hMul 2 t.sqrt) (instHPow.hPow t 2)) a b           Real.measureSpace.volume)         (instHSub.hSub (instHDiv.hDiv 4 a.sqrt) (instHDiv.hDiv 4 b.sqrt))",
+      "SophieGermainBrun.two_lt_log_eight": "Real.instLT.lt 2 (Real.log 8)",
+      "SophieGermainBrun.div_log_mul_add_mono": "∀ {D : Real},   Real.instLE.le 0 D →     MonotoneOn (fun t => instHDiv.hDiv t (instHMul.hMul (Real.log t) (instHAdd.hAdd D (Real.log t)))) (Set.Ici 8)",
+      "SophieGermainBrun.klyve_discrete_sum_le_integral": "∀ {X Y : Nat} {C D : Real},   instLENat.le 8 X →     instLENat.le X Y →       Real.instLE.le 0 C →         Real.instLE.le 0 D →           Real.instLE.le             ((Finset.Ico X Y).sum fun k =>               instHMul.hMul                 (instHDiv.hDiv (instHMul.hMul C k.cast)                   (instHMul.hMul (Real.log k.cast) (instHAdd.hAdd D (Real.log k.cast))))                 (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))             (intervalIntegral               (fun t => instHDiv.hDiv C (instHMul.hMul (instHMul.hMul t (Real.log t)) (instHAdd.hAdd D (Real.log t))))               X.cast Y.cast Real.measureSpace.volume)",
+      "SophieGermainBrun.abel_sum_le_integral_klyve": "∀ {X Y : Nat} {C D : Real},   instLENat.le 8 X →     instLENat.le X Y →       Real.instLE.le 0 C →         Real.instLE.le 0 D →           (∀ (k : Nat),               instLENat.le X k →                 instLTNat.lt k Y →                   Real.instLE.le (SophieGermainBrun.sgCount k).cast                     (instHDiv.hDiv (instHMul.hMul C k.cast)                       (instHMul.hMul (Real.log k.cast) (instHAdd.hAdd D (Real.log k.cast))))) →             Real.instLE.le               ((Finset.Ico X Y).sum fun k =>                 instHMul.hMul (SophieGermainBrun.sgCount k).cast                   (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))               (intervalIntegral                 (fun t => instHDiv.hDiv C (instHMul.hMul (instHMul.hMul t (Real.log t)) (instHAdd.hAdd D (Real.log t))))                 X.cast Y.cast Real.measureSpace.volume)",
+      "SophieGermainBrun.direct_log_tail_bound": "∀ {X Y : Nat} {C : Real},   instLENat.le 8 X →     instLENat.le X Y →       Real.instLE.le 0 C →         (∀ (n : Nat),             instLENat.le X n →               Real.instLE.le (SophieGermainBrun.sgCount n).cast                 (instHDiv.hDiv (instHMul.hMul C n.cast) (instHPow.hPow (Real.log n.cast) 2))) →           Real.instLE.le (SophieGermainBrun.sgSumR Y)             (instHAdd.hAdd               (instHSub.hSub (SophieGermainBrun.sgSumR X) (instHDiv.hDiv (SophieGermainBrun.sgCount X).cast X.cast))               (instHDiv.hDiv C (Real.log X.cast)))",
+      "SophieGermainBrun.sg_summable_of_sieve_bound": "∀ {X : Nat} {C : Real},   instLENat.le 8 X →     Real.instLE.le 0 C →       (∀ (n : Nat),           instLENat.le X n →             Real.instLE.le (SophieGermainBrun.sgCount n).cast               (instHDiv.hDiv (instHMul.hMul C n.cast) (instHPow.hPow (Real.log n.cast) 2))) →         Summable SophieGermainBrun.sgTerm",
+      "SophieGermainBrun.sgBrun_le_of_direct_bound": "∀ {X : Nat} {C : Real},   instLENat.le 8 X →     Real.instLE.le 0 C →       (∀ (n : Nat),           instLENat.le X n →             Real.instLE.le (SophieGermainBrun.sgCount n).cast               (instHDiv.hDiv (instHMul.hMul C n.cast) (instHPow.hPow (Real.log n.cast) 2))) →         Real.instLE.le SophieGermainBrun.S21           (instHAdd.hAdd             (instHSub.hSub (SophieGermainBrun.sgSumR X) (instHDiv.hDiv (SophieGermainBrun.sgCount X).cast X.cast))             (instHDiv.hDiv C (Real.log X.cast)))",
+      "SophieGermainBrun.sgBrun_le_of_klyve_single_segment": "∀ {X : Nat} {C D : Real},   instLENat.le 8 X →     Real.instLE.le 0 C →       Real.instLT.lt 0 D →         (∀ (n : Nat),             instLENat.le X n →               Real.instLE.le (SophieGermainBrun.sgCount n).cast                 (instHDiv.hDiv (instHMul.hMul C n.cast)                   (instHMul.hMul (Real.log n.cast) (instHAdd.hAdd D (Real.log n.cast))))) →           And (Summable SophieGermainBrun.sgTerm)             (Real.instLE.le SophieGermainBrun.S21               (instHAdd.hAdd                 (instHSub.hSub (SophieGermainBrun.sgSumR X) (instHDiv.hDiv (SophieGermainBrun.sgCount X).cast X.cast))                 (instHMul.hMul (instHDiv.hDiv C D)                   (Real.log (instHDiv.hDiv (instHAdd.hAdd (Real.log X.cast) D) (Real.log X.cast))))))",
+      "SophieGermainBrun.fin_sum_sub_telescope": "∀ {m : Nat} (g : Fin (instHAdd.hAdd m 1) → Real),   Eq (Finset.univ.sum fun i => instHSub.hSub (g i.succ) (g i.castSucc)) (instHSub.hSub (g (Fin.last m)) (g 0))",
+      "SophieGermainBrun.sgBrun_le_of_klyve_segments": "∀ {m : Nat} (a : Fin (instHAdd.hAdd m 1) → Nat) (D : Fin (instHAdd.hAdd m 1) → Real) {C : Real},   Real.instLE.le 0 C →     instLENat.le 8 (a 0) →       (∀ (i : Fin m), instLENat.le (a i.castSucc) (a i.succ)) →         (∀ (i : Fin (instHAdd.hAdd m 1)), Real.instLT.lt 0 (D i)) →           (∀ (i : Fin m) (n : Nat),               instLENat.le (a i.castSucc) n →                 instLTNat.lt n (a i.succ) →                   Real.instLE.le (SophieGermainBrun.sgCount n).cast                     (instHDiv.hDiv (instHMul.hMul C n.cast)                       (instHMul.hMul (Real.log n.cast) (instHAdd.hAdd (D i.castSucc) (Real.log n.cast))))) →             (∀ (n : Nat),                 instLENat.le (a (Fin.last m)) n →                   Real.instLE.le (SophieGermainBrun.sgCount n).cast                     (instHDiv.hDiv (instHMul.hMul C n.cast)                       (instHMul.hMul (Real.log n.cast) (instHAdd.hAdd (D (Fin.last m)) (Real.log n.cast))))) →               And (Summable SophieGermainBrun.sgTerm)                 (Real.instLE.le SophieGermainBrun.S21                   (instHAdd.hAdd                     (instHAdd.hAdd                       (instHSub.hSub (SophieGermainBrun.sgSumR (a 0))                         (instHDiv.hDiv (SophieGermainBrun.sgCount (a 0)).cast (a 0).cast))                       (Finset.univ.sum fun i =>                         instHMul.hMul (instHDiv.hDiv C (D i.castSucc))                           (Real.log                             (instHDiv.hDiv                               (instHMul.hMul (Real.log (a i.succ).cast)                                 (instHAdd.hAdd (Real.log (a i.castSucc).cast) (D i.castSucc)))                               (instHMul.hMul (Real.log (a i.castSucc).cast)                                 (instHAdd.hAdd (Real.log (a i.succ).cast) (D i.castSucc)))))))                     (instHMul.hMul (instHDiv.hDiv C (D (Fin.last m)))                       (Real.log                         (instHDiv.hDiv (instHAdd.hAdd (Real.log (a (Fin.last m)).cast) (D (Fin.last m)))                           (Real.log (a (Fin.last m)).cast))))))",
+      "SophieGermainBrun.sgBrun_le_of_platt_trudgian_single_segment": "∀ {X : Nat} {C D : Real},   instLENat.le 8 X →     Real.instLE.le 0 C →       Real.instLT.lt 0 D →         (∀ (n : Nat),             instLENat.le X n →               Real.instLE.le (SophieGermainBrun.sgCount n).cast                 (instHAdd.hAdd                   (instHDiv.hDiv (instHMul.hMul C n.cast)                     (instHMul.hMul (Real.log n.cast) (instHAdd.hAdd D (Real.log n.cast))))                   (instHMul.hMul 2 n.cast.sqrt))) →           And (Summable SophieGermainBrun.sgTerm)             (Real.instLE.le SophieGermainBrun.S21               (instHAdd.hAdd                 (instHAdd.hAdd                   (instHSub.hSub (SophieGermainBrun.sgSumR X) (instHDiv.hDiv (SophieGermainBrun.sgCount X).cast X.cast))                   (instHMul.hMul (instHDiv.hDiv C D)                     (Real.log (instHDiv.hDiv (instHAdd.hAdd (Real.log X.cast) D) (Real.log X.cast)))))                 (instHDiv.hDiv 4 X.cast.sqrt)))",
+      "SophieGermainBrun.sophie_germain_enclosure_landed": "Summable SophieGermainBrun.sgTerm →   Eq (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SF14 →     Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SC14 →       Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))           (instHDiv.hDiv 2919025 (instHPow.hPow 10 7)) →         And           (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17848201 (instHPow.hPow 10 7))))           (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (17849 / 10000)))",
+      "SophieGermainBrun.sophie_germain_enclosure_pt_nonshifted": "Summable SophieGermainBrun.sgTerm →   Eq (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SF14 →     Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SC14 →       Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))           (instHDiv.hDiv 2899754 (instHPow.hPow 10 7)) →         And           (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17828930 (instHPow.hPow 10 7))))           (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (17829 / 10000)))",
+      "SophieGermainBrun.sophie_germain_enclosure_shift1": "Summable SophieGermainBrun.sgTerm →   Eq (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SF14 →     Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SC14 →       Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))           (instHDiv.hDiv 2855499 (instHPow.hPow 10 7)) →         And           (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17784675 (instHPow.hPow 10 7))))           (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (17785 / 10000)))",
+      "SophieGermainBrun.sophie_germain_enclosure_pt": "Summable SophieGermainBrun.sgTerm →   Eq (SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SF14 →     Eq (SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset (instHPow.hPow 10 14))) SophieGermainBrun.SC14 →       Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))           (instHDiv.hDiv 2838127 (instHPow.hPow 10 7)) →         And           (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17767303 (instHPow.hPow 10 7))))           (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)             (Real.instLT.lt SophieGermainBrun.S21 (17768 / 10000)))",
+      "SophieGermainBrun.gap_comparison_vs_wagstaff": "And (Eq (instHSub.hSub (17768 / 10000) (14929 / 10000)) (2839 / 10000))   (And (Eq (instHSub.hSub (18027 / 10000) (14898 / 10000)) (3129 / 10000))     (And       (And (Real.instLT.lt (2839 / 10000) (2856 / 10000))         (And (Real.instLT.lt (2856 / 10000) (2920 / 10000)) (Real.instLT.lt (2920 / 10000) (3129 / 10000))))       (And (GT.gt (instHDiv.hDiv (instHSub.hSub (3129 / 10000) (2839 / 10000)) (3129 / 10000)) (9268 / 100000))         (GT.gt (3129 / 2839) (1102 / 1000)))))",
+      "SophieGermainBrun.sgCount_sub_le": "∀ {X k : Nat},   instLENat.le X k →     Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)       (instHSub.hSub k.cast X.cast)",
+      "SophieGermainBrun.sgCount_zero": "Eq (SophieGermainBrun.sgCount 0) 0",
+      "SophieGermainBrun.logSer_cast": "∀ (u : Rat) (n : Nat),   Eq (SophieGermainBrun.TailCert.logSer u n).cast     (Real.instNeg.neg       ((Finset.range n).sum fun i =>         instHDiv.hDiv (instHPow.hPow (Real.instNeg.neg u.cast) (instHAdd.hAdd i 1)) (instHAdd.hAdd i.cast 1)))",
+      "SophieGermainBrun.abs_log_one_add_sub_logSer": "∀ {u : Real},   Real.instLE.le 0 u →     Real.instLT.lt u 1 →       ∀ (n : Nat),         Real.instLE.le           (abs             (instHSub.hSub (Real.log (instHAdd.hAdd 1 u))               (Real.instNeg.neg                 ((Finset.range n).sum fun i =>                   instHDiv.hDiv (instHPow.hPow (Real.instNeg.neg u) (instHAdd.hAdd i 1)) (instHAdd.hAdd i.cast 1)))))           (instHDiv.hDiv (instHPow.hPow u (instHAdd.hAdd n 1)) (instHSub.hSub 1 u))",
+      "SophieGermainBrun.logLo_le_log": "∀ {u : Rat},   Rat.instLE.le 0 u →     Rat.instLT.lt u 1 → Real.instLE.le (SophieGermainBrun.TailCert.logLo u).cast (Real.log (instHAdd.hAdd 1 u.cast))",
+      "SophieGermainBrun.log_le_logUp": "∀ {u : Rat},   Rat.instLE.le 0 u →     Rat.instLT.lt u 1 → Real.instLE.le (Real.log (instHAdd.hAdd 1 u.cast)) (SophieGermainBrun.TailCert.logUp u).cast",
+      "SophieGermainBrun.L2lo_le_log_two": "Real.instLE.le SophieGermainBrun.TailCert.L2lo.cast (Real.log 2)",
+      "SophieGermainBrun.L3lo_le_log_three": "Real.instLE.le SophieGermainBrun.TailCert.L3lo.cast (Real.log 3)",
+      "SophieGermainBrun.smoothLog_le_log": "∀ {v α β un : Nat},   Eq (SophieGermainBrun.TailCert.smoothOK v α β un) Bool.true →     Real.instLE.le (SophieGermainBrun.TailCert.smoothLog α β un).cast (Real.log v.cast)",
+      "SophieGermainBrun.eight_le_of_log": "∀ {n : Nat}, Real.instLE.le 24 (Real.log n.cast) → instLENat.le 8 n",
+      "SophieGermainBrun.FloQ_le_ptF": "∀ {s ℓ : Rat} {p5 p2 v : Nat} {x : Real},   instLTNat.lt 0 p5 →     instLENat.le (instHPow.hPow p5 5) (instHMul.hMul v (instHPow.hPow 2 100)) →       instLTNat.lt 0 p2 →         instLENat.le (instHPow.hPow p2 2) v →           Real.instLE.le v.cast x →             Rat.instLT.lt 0 s →               Rat.instLT.lt 0 ℓ →                 Real.instLE.le s.cast (Real.log x) →                   Real.instLE.le ℓ.cast (Real.log x) →                     Real.instLE.le (SophieGermainBrun.TailCert.FloQ s ℓ p5 p2).cast (SophieGermainBrun.ptF x)",
+      "SophieGermainBrun.Ahat_cast": "∀ (σ B : Rat), Eq (SophieGermainBrun.TailCert.Ahat σ B).cast (SophieGermainBrun.AhatR σ.cast B.cast)",
+      "SophieGermainBrun.Khat_cast": "∀ (σ B : Rat), Eq (SophieGermainBrun.TailCert.Khat σ B).cast (SophieGermainBrun.KhatR σ.cast B.cast)",
+      "SophieGermainBrun.AhatR_eq": "∀ {σ B : Real},   Real.instLT.lt 0 σ →     Real.instLE.le 0 B →       Eq (SophieGermainBrun.AhatR σ B)         (instHMul.hMul (instHMul.hMul (instHDiv.hDiv 1 σ) (instHDiv.hDiv 1 (instHAdd.hAdd σ B)))           (instHSub.hSub (instHSub.hSub 1 (instHDiv.hDiv 1 σ)) (instHDiv.hDiv 1 (instHAdd.hAdd σ B))))",
+      "SophieGermainBrun.uw_mono": "∀ {u1 u2 w1 w2 : Real},   Real.instLE.le u2 u1 →     Real.instLE.le w2 w1 →       Real.instLE.le 0 u2 →         Real.instLE.le 0 w2 →           Real.instLE.le u1 (1 / 24) →             Real.instLE.le w1 (1 / 24) →               Real.instLE.le (instHMul.hMul (instHMul.hMul u2 w2) (instHSub.hSub (instHSub.hSub 1 u2) w2))                 (instHMul.hMul (instHMul.hMul u1 w1) (instHSub.hSub (instHSub.hSub 1 u1) w1))",
+      "SophieGermainBrun.AhatR_anti": "∀ {σ₁ σ₂ B : Real},   Real.instLE.le 24 σ₁ →     Real.instLE.le σ₁ σ₂ →       Real.instLE.le 0 B → Real.instLE.le (SophieGermainBrun.AhatR σ₂ B) (SophieGermainBrun.AhatR σ₁ B)",
+      "SophieGermainBrun.hasDerivAt_phiB": "∀ {B t : Real},   Real.instLE.le 0 B →     Real.instLT.lt 1 t → HasDerivAt (SophieGermainBrun.phiB B) (SophieGermainBrun.AhatR (Real.log t) B) t",
+      "SophieGermainBrun.one_lt_of_log_ge": "∀ {t : Real}, Real.instLT.lt 0 t → Real.instLE.le 24 (Real.log t) → Real.instLT.lt 1 t",
+      "SophieGermainBrun.phiB_le_tangent": "∀ {B y m : Real},   Real.instLE.le 0 B →     Real.instLT.lt 0 y →       Real.instLT.lt 0 m →         Real.instLE.le 24 (Real.log y) →           Real.instLE.le 24 (Real.log m) →             Real.instLE.le (SophieGermainBrun.phiB B y)               (instHAdd.hAdd (SophieGermainBrun.phiB B m)                 (instHMul.hMul (SophieGermainBrun.AhatR (Real.log m) B) (instHSub.hSub y m)))",
+      "SophieGermainBrun.phiB_le_affine": "∀ {B y lam m : Real},   Real.instLE.le 0 B →     Real.instLE.le 24 lam →       Real.instLE.le lam (Real.log m) →         Real.instLT.lt 0 m →           Real.instLT.lt 0 y →             Real.instLE.le 24 (Real.log y) →               Real.instLE.le (SophieGermainBrun.phiB B y)                 (instHAdd.hAdd (instHMul.hMul (SophieGermainBrun.AhatR lam B) y)                   (instHMul.hMul m (SophieGermainBrun.KhatR lam B)))",
+      "SophieGermainBrun.phiB_anti_B": "∀ {B B' y : Real},   Real.instLE.le 0 B →     Real.instLE.le B B' →       Real.instLT.lt 0 (Real.log y) →         Real.instLE.le 0 y → Real.instLE.le (SophieGermainBrun.phiB B' y) (SophieGermainBrun.phiB B y)",
+      "SophieGermainBrun.two_sqrt_le": "∀ {y r : Real},   Real.instLE.le 0 y →     Real.instLT.lt 0 r → Real.instLE.le (instHMul.hMul 2 y.sqrt) (instHAdd.hAdd (instHDiv.hDiv y r) r)",
+      "SophieGermainBrun.sum_inv_succ_le_log": "∀ {a b : Nat},   instLENat.le 1 a →     instLENat.le a b →       Real.instLE.le ((Finset.Ico a b).sum fun k => instHDiv.hDiv 1 (instHAdd.hAdd k.cast 1))         (instHSub.hSub (Real.log b.cast) (Real.log a.cast))",
+      "SophieGermainBrun.piece_abel_le": "∀ {X a b : Nat},   instLENat.le 1 a →     instLENat.le a b →       ∀ {A K : Real},         Real.instLE.le 0 A →           (∀ (k : Nat),               instLENat.le a k →                 instLTNat.lt k b →                   Real.instLE.le (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)                     (instHAdd.hAdd (instHMul.hMul A (instHSub.hSub k.cast X.cast)) K)) →             Real.instLE.le               ((Finset.Ico a b).sum fun k =>                 instHMul.hMul (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)                   (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))               (instHAdd.hAdd                 (instHMul.hMul (instHSub.hSub K (instHMul.hMul A X.cast))                   (instHSub.hSub (instHDiv.hDiv 1 a.cast) (instHDiv.hDiv 1 b.cast)))                 (instHMul.hMul A (instHSub.hSub (Real.log b.cast) (Real.log a.cast))))",
+      "SophieGermainBrun.integral_klyve_const": "∀ {a b : Nat} {C D : Real},   instLENat.le 8 a →     instLENat.le a b →       Real.instLT.lt 0 D →         Eq           (intervalIntegral             (fun t => instHDiv.hDiv C (instHMul.hMul (instHMul.hMul t (Real.log t)) (instHAdd.hAdd D (Real.log t))))             a.cast b.cast Real.measureSpace.volume)           (instHMul.hMul (instHDiv.hDiv C D)             (Real.log               (instHDiv.hDiv (instHMul.hMul (Real.log b.cast) (instHAdd.hAdd (Real.log a.cast) D))                 (instHMul.hMul (Real.log a.cast) (instHAdd.hAdd (Real.log b.cast) D)))))",
+      "SophieGermainBrun.klyve_log_nonneg": "∀ {a b : Nat} {D : Real},   instLENat.le 8 a →     instLENat.le a b →       Real.instLT.lt 0 D →         Real.instLE.le 0           (Real.log             (instHDiv.hDiv (instHMul.hMul (Real.log b.cast) (instHAdd.hAdd (Real.log a.cast) D))               (instHMul.hMul (Real.log a.cast) (instHAdd.hAdd (Real.log b.cast) D))))",
+      "SophieGermainBrun.rvTailCF_nonneg": "∀ {C : Real},   Real.instLE.le 0 C →     ∀ (segs : List (Prod Nat Real)) (a : Nat) (D : Real),       SophieGermainBrun.RvTailValid C a D segs → Real.instLE.le 0 (SophieGermainBrun.rvTailCF C a D segs)",
+      "SophieGermainBrun.rvValid_point": "∀ {C : Real},   Real.instLE.le 0 C →     ∀ (segs : List (Prod Nat Real)) (a : Nat) (D : Real),       SophieGermainBrun.RvTailValid C a D segs →         ∀ (n : Nat),           instLENat.le a n →             Real.instLE.le (SophieGermainBrun.sgCount n).cast               (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul C n.cast) (instHPow.hPow (Real.log n.cast) 2))                 (instHMul.hMul 2 n.cast.sqrt))",
+      "SophieGermainBrun.rvTail_sum_le": "∀ {C : Real},   Real.instLE.le 0 C →     ∀ (segs : List (Prod Nat Real)) (a : Nat) (D : Real),       SophieGermainBrun.RvTailValid C a D segs →         ∀ (Y : Nat),           instLENat.le a Y →             Real.instLE.le               ((Finset.Ico a Y).sum fun k =>                 instHMul.hMul (instHSub.hSub (SophieGermainBrun.sgCount k).cast (instHMul.hMul 2 k.cast.sqrt))                   (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))               (SophieGermainBrun.rvTailCF C a D segs)",
+      "SophieGermainBrun.sqrt_abel_le": "∀ {a Y : Nat},   instLTNat.lt 0 a →     instLENat.le a Y →       Real.instLE.le         ((Finset.Ico a Y).sum fun k =>           instHMul.hMul (instHMul.hMul 2 k.cast.sqrt)             (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))         (instHSub.hSub (instHDiv.hDiv 4 a.cast.sqrt) (instHDiv.hDiv 4 Y.cast.sqrt))",
+      "SophieGermainBrun.summable_and_le_of_eventual": "∀ {X : Nat} {U C : Real},   instLENat.le 2 X →     Real.instLE.le 0 C →       (∀ (Y : Nat),           instLENat.le X Y →             Real.instLE.le (SophieGermainBrun.sgSumR Y)               (instHAdd.hAdd U (instHDiv.hDiv C (instHPow.hPow (Real.log Y.cast) 2)))) →         And (Summable SophieGermainBrun.sgTerm) (Real.instLE.le SophieGermainBrun.S21 U)",
+      "SophieGermainBrun.S21_sub_le_of_tail": "∀ {X T : Nat},   instLENat.le 1 X →     instLENat.le X T →       ∀ {C D Pv : Real} {segs : List (Prod Nat Real)},         Real.instLE.le 0 C →           SophieGermainBrun.RvTailValid C T D segs →             Real.instLE.le                 ((Finset.Ico X T).sum fun k =>                   instHMul.hMul (instHSub.hSub (SophieGermainBrun.sgCount k).cast (SophieGermainBrun.sgCount X).cast)                     (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))                 Pv →               And (Summable SophieGermainBrun.sgTerm)                 (Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR X))                   (instHAdd.hAdd                     (instHSub.hSub (instHAdd.hAdd Pv (SophieGermainBrun.rvTailCF C T D segs))                       (instHDiv.hDiv (SophieGermainBrun.sgCount X).cast T.cast))                     (instHDiv.hDiv 4 T.cast.sqrt)))",
+      "SophieGermainBrun.le_log_ceilExp": "∀ (s : Real), Real.instLE.le s (Real.log (SophieGermainBrun.ceilExp s).cast)",
+      "SophieGermainBrun.ceilExp_mono": "∀ {s t : Real}, Real.instLE.le s t → instLENat.le (SophieGermainBrun.ceilExp s) (SophieGermainBrun.ceilExp t)",
+      "SophieGermainBrun.ten_pow_ten_le_exp_24": "Real.instLE.le (instHPow.hPow 10 10) (Real.exp 24)",
+      "SophieGermainBrun.log_ceilExp_le": "∀ {s : Real},   Real.instLE.le 24 s →     Real.instLE.le (Real.log (SophieGermainBrun.ceilExp s).cast)       (instHAdd.hAdd s (instHDiv.hDiv 1 (instHPow.hPow 10 10)))",
+      "SophieGermainBrun.expLo_le_exp": "∀ {s : Rat}, Rat.instLE.le 0 s → Real.instLE.le (SophieGermainBrun.TailCert.expLo s).cast (Real.exp s.cast)",
+      "SophieGermainBrun.le_cil": "∀ (q : Rat) {d : Nat}, instLTNat.lt 0 d → Rat.instLE.le q (SophieGermainBrun.TailCert.cil q d)",
+      "SophieGermainBrun.one_le_of_smoothOK": "∀ {v α β un : Nat}, Eq (SophieGermainBrun.TailCert.smoothOK v α β un) Bool.true → instLENat.le 1 v",
+      "SophieGermainBrun.le_log_of_smooth": "∀ {v α β un : Nat} {lam : Rat},   Eq (SophieGermainBrun.TailCert.smoothOK v α β un) Bool.true →     Rat.instLE.le lam (SophieGermainBrun.TailCert.smoothLog α β un) → Real.instLE.le lam.cast (Real.log v.cast)",
+      "SophieGermainBrun.tangentOK_spec": "∀ {c : SophieGermainBrun.TailCert.PieceCert},   Eq (SophieGermainBrun.TailCert.tangentOK c) Bool.true →     And (Eq (SophieGermainBrun.TailCert.smoothOK c.ya c.aa c.ba c.ua) Bool.true)       (And (Rat.instLE.le (SophieGermainBrun.TailCert.lamA c) (SophieGermainBrun.TailCert.smoothLog c.aa c.ba c.ua))         (And (Eq (SophieGermainBrun.TailCert.smoothOK c.m c.am c.bm c.um) Bool.true)           (And (Rat.instLE.le (SophieGermainBrun.TailCert.lamM c) (SophieGermainBrun.TailCert.smoothLog c.am c.bm c.um))             (And (Rat.instLE.le 24 (SophieGermainBrun.TailCert.lamM c))               (And (instLENat.le 1 c.r)                 (And (Rat.instLE.le 0 (SophieGermainBrun.TailCert.Ap c))                   (And (Rat.instLE.le 24 (SophieGermainBrun.TailCert.lamA c))                     (And (Rat.instLE.le 0 (SophieGermainBrun.TailCert.Bval c))                       (Or (And (Eq c.mode 1) (Eq (SophieGermainBrun.TailCert.rowOK c) Bool.true))                         (And (Eq c.mode 2) (Eq (SophieGermainBrun.TailCert.hOK c) Bool.true)))))))))))",
+      "SophieGermainBrun.pieceOK_spec": "∀ {allowH : Bool} {c : SophieGermainBrun.TailCert.PieceCert} {yb : Nat},   Eq (SophieGermainBrun.TailCert.pieceOK allowH c yb) Bool.true →     And (instLTNat.lt c.ya yb)       (And (Rat.instLT.lt (SophieGermainBrun.TailCert.vUp c yb) (1 / 4))         (Or (And (Eq c.mode 0) (Eq c.ya 0))           (And (Eq (SophieGermainBrun.TailCert.tangentOK c) Bool.true) (Or (Eq allowH Bool.true) (Ne c.mode 2)))))",
+      "SophieGermainBrun.Ap_cast": "∀ {c : SophieGermainBrun.TailCert.PieceCert},   Ne c.mode 0 →     Eq (SophieGermainBrun.TailCert.Ap c).cast       (instHAdd.hAdd         (instHMul.hMul SophieGermainBrun.TailCert.cRV.cast           (SophieGermainBrun.AhatR (SophieGermainBrun.TailCert.lamM c).cast (SophieGermainBrun.TailCert.Bval c).cast))         (instHDiv.hDiv 1 c.r.cast))",
+      "SophieGermainBrun.Kp_cast": "∀ {c : SophieGermainBrun.TailCert.PieceCert},   Ne c.mode 0 →     Eq (SophieGermainBrun.TailCert.Kp c).cast       (instHAdd.hAdd         (instHMul.hMul (instHMul.hMul SophieGermainBrun.TailCert.cRV.cast c.m.cast)           (SophieGermainBrun.KhatR (SophieGermainBrun.TailCert.lamM c).cast (SophieGermainBrun.TailCert.Bval c).cast))         c.r.cast)",
+      "SophieGermainBrun.cRV_nonneg": "Real.instLE.le 0 SophieGermainBrun.TailCert.cRV.cast",
+      "SophieGermainBrun.tangent_count_le": "∀ {allowH : Bool} {c : SophieGermainBrun.TailCert.PieceCert},   SophieGermainBrun.KlyveSieveSegmentsHyp →     (Eq allowH Bool.true → SophieGermainBrun.PlattTrudgianHypH) →       Eq (SophieGermainBrun.TailCert.tangentOK c) Bool.true →         Or (Eq allowH Bool.true) (Ne c.mode 2) →           ∀ {y : Nat},             instLENat.le c.ya y →               Real.instLE.le                 (instHSub.hSub (SophieGermainBrun.sgCount (instHAdd.hAdd SophieGermainBrun.TailCert.X0 y)).cast                   (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)                 (instHAdd.hAdd (instHMul.hMul (SophieGermainBrun.TailCert.Ap c).cast y.cast)                   (SophieGermainBrun.TailCert.Kp c).cast)",
+      "SophieGermainBrun.piece_count_le": "∀ {allowH : Bool} {c : SophieGermainBrun.TailCert.PieceCert} {yb : Nat},   SophieGermainBrun.KlyveSieveSegmentsHyp →     (Eq allowH Bool.true → SophieGermainBrun.PlattTrudgianHypH) →       Eq (SophieGermainBrun.TailCert.pieceOK allowH c yb) Bool.true →         And (Real.instLE.le 0 (SophieGermainBrun.TailCert.Ap c).cast)           (∀ (y : Nat),             instLENat.le c.ya y →               Real.instLE.le                 (instHSub.hSub (SophieGermainBrun.sgCount (instHAdd.hAdd SophieGermainBrun.TailCert.X0 y)).cast                   (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)                 (instHAdd.hAdd (instHMul.hMul (SophieGermainBrun.TailCert.Ap c).cast y.cast)                   (SophieGermainBrun.TailCert.Kp c).cast))",
+      "SophieGermainBrun.piece_sound": "∀ {allowH : Bool} {c : SophieGermainBrun.TailCert.PieceCert} {yb : Nat},   SophieGermainBrun.KlyveSieveSegmentsHyp →     (Eq allowH Bool.true → SophieGermainBrun.PlattTrudgianHypH) →       Eq (SophieGermainBrun.TailCert.pieceOK allowH c yb) Bool.true →         Real.instLE.le           ((Finset.Ico (instHAdd.hAdd SophieGermainBrun.TailCert.X0 c.ya)                 (instHAdd.hAdd SophieGermainBrun.TailCert.X0 yb)).sum             fun k =>             instHMul.hMul               (instHSub.hSub (SophieGermainBrun.sgCount k).cast                 (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)               (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))           (SophieGermainBrun.TailCert.pieceVal c yb).cast",
+      "SophieGermainBrun.checkPieces_sound": "∀ {allowH : Bool},   SophieGermainBrun.KlyveSieveSegmentsHyp →     (Eq allowH Bool.true → SophieGermainBrun.PlattTrudgianHypH) →       ∀ (ps : List SophieGermainBrun.TailCert.PieceCert) (yEnd : Nat),         Eq (SophieGermainBrun.TailCert.checkPieces allowH ps yEnd) Bool.true →           And (instLENat.le (SophieGermainBrun.TailCert.nextYa ps yEnd) yEnd)             (Real.instLE.le               ((Finset.Ico (instHAdd.hAdd SophieGermainBrun.TailCert.X0 (SophieGermainBrun.TailCert.nextYa ps yEnd))                     (instHAdd.hAdd SophieGermainBrun.TailCert.X0 yEnd)).sum                 fun k =>                 instHMul.hMul                   (instHSub.hSub (SophieGermainBrun.sgCount k).cast                     (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)                   (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))               (SophieGermainBrun.TailCert.sumPieces ps yEnd).cast)",
+      "SophieGermainBrun.klyve_ratio_le": "∀ {lo x x' s D : Real},   Real.instLT.lt 0 lo →     Real.instLE.le lo x →       Real.instLT.lt 0 x' →         Real.instLE.le x' s →           Real.instLT.lt 0 D →             Real.instLE.le (instHDiv.hDiv (instHMul.hMul x' (instHAdd.hAdd x D)) (instHMul.hMul x (instHAdd.hAdd x' D)))               (instHDiv.hDiv (instHMul.hMul s (instHAdd.hAdd lo D)) (instHMul.hMul lo (instHAdd.hAdd s D)))",
+      "SophieGermainBrun.rvTailCF_le_Q": "∀ {C : Rat},   Rat.instLE.le 0 C →     ∀ (segs : List (Prod Rat Rat)) (lo D : Rat) (a : Nat),       Eq (SophieGermainBrun.TailCert.rvTailOK lo D segs) Bool.true →         Real.instLE.le lo.cast (Real.log a.cast) →           Real.instLE.le (SophieGermainBrun.rvTailCF C.cast a D.cast (SophieGermainBrun.cutSegs segs))             (SophieGermainBrun.TailCert.rvTailQ C lo D segs).cast",
+      "SophieGermainBrun.rvTailOK_lo": "∀ {lo D : Rat} {segs : List (Prod Rat Rat)},   Eq (SophieGermainBrun.TailCert.rvTailOK lo D segs) Bool.true → Rat.instLE.le 24 lo",
+      "SophieGermainBrun.rvTailOK_head": "∀ {lo D : Rat} {segs : List (Prod Rat Rat)},   Eq (SophieGermainBrun.TailCert.rvTailOK lo D segs) Bool.true →     ∀ (p : Prod Rat Rat), Option.instMembership.mem segs.head? p → Rat.instLE.le lo p.fst",
+      "SophieGermainBrun.rvTailValid_of_ok": "∀ {C : Real} {T : Nat} (good : Rat → Rat → Prop),   (∀ (s D : Rat),       good s D →         Rat.instLT.lt 0 D →           Rat.instLE.le 24 s →             ∀ (n : Nat),               instLENat.le T n →                 Real.instLE.le s.cast (Real.log n.cast) →                   Real.instLE.le (SophieGermainBrun.sgCount n).cast                     (instHAdd.hAdd                       (instHDiv.hDiv (instHMul.hMul C n.cast)                         (instHMul.hMul (Real.log n.cast) (instHAdd.hAdd D.cast (Real.log n.cast))))                       (instHMul.hMul 2 n.cast.sqrt))) →     ∀ (segs : List (Prod Rat Rat)) (lo D : Rat) (a : Nat),       Eq (SophieGermainBrun.TailCert.rvTailOK lo D segs) Bool.true →         good lo D →           (∀ (p : Prod Rat Rat), List.instMembership.mem segs p → good p.fst p.snd) →             instLENat.le T a →               Real.instLE.le lo.cast (Real.log a.cast) →                 (∀ (p : Prod Rat Rat),                     Option.instMembership.mem segs.head? p → instLENat.le a (SophieGermainBrun.ceilExp p.fst.cast)) →                   SophieGermainBrun.RvTailValid C a D.cast (SophieGermainBrun.cutSegs segs)",
+      "SophieGermainBrun.firstOK_sound": "∀ {T : Nat} {segs : List (Prod Rat Rat)},   Eq (SophieGermainBrun.TailCert.firstOK T segs) Bool.true →     ∀ (p : Prod Rat Rat), Option.instMembership.mem segs.head? p → instLENat.le T (SophieGermainBrun.ceilExp p.fst.cast)",
+      "SophieGermainBrun.four_div_sqrt_le": "∀ {T rT : Nat},   instLTNat.lt 0 rT →     instLENat.le (instHPow.hPow rT 2) T → Real.instLE.le (instHDiv.hDiv 4 T.cast.sqrt) (instHDiv.hDiv 4 rT.cast).cast",
+      "SophieGermainBrun.rvRegion_sound": "∀ {g : SophieGermainBrun.TailCert.RVRegion},   SophieGermainBrun.KlyveSieveSegmentsHyp →     Eq (SophieGermainBrun.TailCert.rvRegionOK g) Bool.true →       Exists fun D =>         Exists fun segs =>           And (SophieGermainBrun.RvTailValid SophieGermainBrun.TailCert.cRV.cast g.T D segs)             (Real.instLE.le               (instHAdd.hAdd (SophieGermainBrun.rvTailCF SophieGermainBrun.TailCert.cRV.cast g.T D segs)                 (instHDiv.hDiv 4 g.T.cast.sqrt))               (SophieGermainBrun.TailCert.rvRegionVal g).cast)",
+      "SophieGermainBrun.hRegion_sound": "∀ {g : SophieGermainBrun.TailCert.HRegion},   SophieGermainBrun.PlattTrudgianHypH →     Eq (SophieGermainBrun.TailCert.hRegionOK g) Bool.true →       Exists fun D =>         Exists fun segs =>           And (SophieGermainBrun.RvTailValid SophieGermainBrun.TailCert.cRV.cast g.T D segs)             (Real.instLE.le               (instHAdd.hAdd (SophieGermainBrun.rvTailCF SophieGermainBrun.TailCert.cRV.cast g.T D segs)                 (instHDiv.hDiv 4 g.T.cast.sqrt))               (SophieGermainBrun.TailCert.hRegionVal g).cast)",
+      "SophieGermainBrun.S21_sub_le_of_cert": "∀ {T : Nat} {Pv V : Rat},   instLENat.le SophieGermainBrun.TailCert.X0 T →     Eq (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0) SophieGermainBrun.TailCert.count14 →       Real.instLE.le           ((Finset.Ico SophieGermainBrun.TailCert.X0 T).sum fun k =>             instHMul.hMul               (instHSub.hSub (SophieGermainBrun.sgCount k).cast                 (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)               (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))           Pv.cast →         (Exists fun D =>             Exists fun segs =>               And (SophieGermainBrun.RvTailValid SophieGermainBrun.TailCert.cRV.cast T D segs)                 (Real.instLE.le                   (instHAdd.hAdd (SophieGermainBrun.rvTailCF SophieGermainBrun.TailCert.cRV.cast T D segs)                     (instHDiv.hDiv 4 T.cast.sqrt))                   V.cast)) →           And (Summable SophieGermainBrun.sgTerm)             (Real.instLE.le               (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR SophieGermainBrun.TailCert.X0))               (instHSub.hSub (instHAdd.hAdd Pv V) (instHDiv.hDiv SophieGermainBrun.TailCert.count14.cast T.cast)).cast)",
+      "SophieGermainBrun.TailCert.regLanded_ok": "Eq (SophieGermainBrun.TailCert.rvRegionOK SophieGermainBrun.TailCert.regLanded) Bool.true",
+      "SophieGermainBrun.TailCert.regLanded_T": "Eq SophieGermainBrun.TailCert.regLanded.T SophieGermainBrun.TailCert.X0",
+      "SophieGermainBrun.TailCert.landed_value": "Rat.instLE.le   (instHSub.hSub (instHAdd.hAdd 0 (SophieGermainBrun.TailCert.rvRegionVal SophieGermainBrun.TailCert.regLanded))     (instHDiv.hDiv SophieGermainBrun.TailCert.count14.cast SophieGermainBrun.TailCert.regLanded.T.cast))   (instHDiv.hDiv 2919024432 (instHPow.hPow 10 10))",
+      "SophieGermainBrun.TailCert.shift_pieces_ok": "Eq   (SophieGermainBrun.TailCert.certOK Bool.false SophieGermainBrun.TailCert.piecesShift     SophieGermainBrun.TailCert.yEndShift SophieGermainBrun.TailCert.totalShift)   Bool.true",
+      "SophieGermainBrun.TailCert.regShift_ok": "Eq (SophieGermainBrun.TailCert.rvRegionOK SophieGermainBrun.TailCert.regShift) Bool.true",
+      "SophieGermainBrun.TailCert.regShift_T": "Eq SophieGermainBrun.TailCert.regShift.T   (instHAdd.hAdd SophieGermainBrun.TailCert.X0 SophieGermainBrun.TailCert.yEndShift)",
+      "SophieGermainBrun.TailCert.shift_value": "Rat.instLE.le   (instHSub.hSub     (instHAdd.hAdd SophieGermainBrun.TailCert.totalShift       (SophieGermainBrun.TailCert.rvRegionVal SophieGermainBrun.TailCert.regShift))     (instHDiv.hDiv SophieGermainBrun.TailCert.count14.cast SophieGermainBrun.TailCert.regShift.T.cast))   (instHDiv.hDiv 2855498448 (instHPow.hPow 10 10))",
+      "SophieGermainBrun.TailCert.stack_pieces_ok": "Eq   (SophieGermainBrun.TailCert.certOK Bool.true SophieGermainBrun.TailCert.piecesStack     SophieGermainBrun.TailCert.yEndStack SophieGermainBrun.TailCert.totalStack)   Bool.true",
+      "SophieGermainBrun.TailCert.regStack_ok": "Eq (SophieGermainBrun.TailCert.hRegionOK SophieGermainBrun.TailCert.regStack) Bool.true",
+      "SophieGermainBrun.TailCert.regStack_T": "Eq SophieGermainBrun.TailCert.regStack.T   (instHAdd.hAdd SophieGermainBrun.TailCert.X0 SophieGermainBrun.TailCert.yEndStack)",
+      "SophieGermainBrun.TailCert.stack_value": "Rat.instLE.le   (instHSub.hSub     (instHAdd.hAdd SophieGermainBrun.TailCert.totalStack       (SophieGermainBrun.TailCert.hRegionVal SophieGermainBrun.TailCert.regStack))     (instHDiv.hDiv SophieGermainBrun.TailCert.count14.cast SophieGermainBrun.TailCert.regStack.T.cast))   (instHDiv.hDiv 2838126177 (instHPow.hPow 10 10))",
+      "SophieGermainBrun.sgCount_X0_of_sums": "SophieGermainBrun.CertifiedSieveSums14Hyp →   Eq (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0) SophieGermainBrun.TailCert.count14",
+      "SophieGermainBrun.partial_sum_of_sums": "SophieGermainBrun.CertifiedSieveSums14Hyp →   And (Eq (SophieGermainBrun.sgCount (instHPow.hPow 10 14)) 132822315652)     (And (And (Nat.Prime 99999999999821) (Nat.Prime (instHAdd.hAdd (instHMul.hMul 2 99999999999821) 1)))       (And         (∀ (n : Nat),           instLTNat.lt 99999999999821 n →             instLENat.le n (instHPow.hPow 10 14) → Not (SophieGermainBrun.IsSophieGermain n))         (And           (Real.instLE.le (instHDiv.hDiv 14929175838939786984992 (instHPow.hPow 10 22))             (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))           (Real.instLE.le (SophieGermainBrun.sgSumR (instHPow.hPow 10 14))             (instHDiv.hDiv 14929175838939787001757 (instHPow.hPow 10 22))))))",
+      "SophieGermainBrun.certOK_spec": "∀ {allowH : Bool} {ps : List SophieGermainBrun.TailCert.PieceCert} {yEnd : Nat} {total : Rat},   Eq (SophieGermainBrun.TailCert.certOK allowH ps yEnd total) Bool.true →     And (Eq (SophieGermainBrun.TailCert.checkPieces allowH ps yEnd) Bool.true)       (Rat.instLE.le (SophieGermainBrun.TailCert.sumPieces ps yEnd) total)",
+      "SophieGermainBrun.pieces_bound": "∀ {allowH : Bool},   SophieGermainBrun.KlyveSieveSegmentsHyp →     (Eq allowH Bool.true → SophieGermainBrun.PlattTrudgianHypH) →       ∀ {ps : List SophieGermainBrun.TailCert.PieceCert} {yEnd : Nat} {total : Rat},         Eq (SophieGermainBrun.TailCert.certOK allowH ps yEnd total) Bool.true →           Eq (SophieGermainBrun.TailCert.nextYa ps yEnd) 0 →             Real.instLE.le               ((Finset.Ico SophieGermainBrun.TailCert.X0 (instHAdd.hAdd SophieGermainBrun.TailCert.X0 yEnd)).sum                 fun k =>                 instHMul.hMul                   (instHSub.hSub (SophieGermainBrun.sgCount k).cast                     (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)                   (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))               total.cast",
+      "SophieGermainBrun.tail_of_value": "∀ {T : Nat} {Pv V t : Rat},   instLENat.le SophieGermainBrun.TailCert.X0 T →     Eq (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0) SophieGermainBrun.TailCert.count14 →       Real.instLE.le           ((Finset.Ico SophieGermainBrun.TailCert.X0 T).sum fun k =>             instHMul.hMul               (instHSub.hSub (SophieGermainBrun.sgCount k).cast                 (SophieGermainBrun.sgCount SophieGermainBrun.TailCert.X0).cast)               (instHSub.hSub (instHDiv.hDiv 1 k.cast) (instHDiv.hDiv 1 (instHAdd.hAdd k 1).cast)))           Pv.cast →         (Exists fun D =>             Exists fun segs =>               And (SophieGermainBrun.RvTailValid SophieGermainBrun.TailCert.cRV.cast T D segs)                 (Real.instLE.le                   (instHAdd.hAdd (SophieGermainBrun.rvTailCF SophieGermainBrun.TailCert.cRV.cast T D segs)                     (instHDiv.hDiv 4 T.cast.sqrt))                   V.cast)) →           Rat.instLE.le               (instHSub.hSub (instHAdd.hAdd Pv V) (instHDiv.hDiv SophieGermainBrun.TailCert.count14.cast T.cast)) t →             And (Summable SophieGermainBrun.sgTerm)               (Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))                 t.cast)",
+      "SophieGermainBrun.sgTerm_summable": "SophieGermainBrun.KlyveSieveSegmentsHyp → Summable SophieGermainBrun.sgTerm",
+      "SophieGermainBrun.tail_landed": "SophieGermainBrun.CertifiedSieveSums14Hyp →   SophieGermainBrun.KlyveSieveSegmentsHyp →     And (Summable SophieGermainBrun.sgTerm)       (Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))         (instHDiv.hDiv 2919024432 (instHPow.hPow 10 10)))",
+      "SophieGermainBrun.tail_shift1": "SophieGermainBrun.CertifiedSieveSums14Hyp →   SophieGermainBrun.KlyveSieveSegmentsHyp →     And (Summable SophieGermainBrun.sgTerm)       (Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))         (instHDiv.hDiv 2855498448 (instHPow.hPow 10 10)))",
+      "SophieGermainBrun.tail_stacked": "SophieGermainBrun.CertifiedSieveSums14Hyp →   SophieGermainBrun.KlyveSieveSegmentsHyp →     SophieGermainBrun.PlattTrudgianHypH →       And (Summable SophieGermainBrun.sgTerm)         (Real.instLE.le (instHSub.hSub SophieGermainBrun.S21 (SophieGermainBrun.sgSumR (instHPow.hPow 10 14)))           (instHDiv.hDiv 2838126177 (instHPow.hPow 10 10)))",
+      "SophieGermainBrun.sophie_germain_enclosure_landed_e2e": "SophieGermainBrun.CertifiedSieveSums14Hyp →   SophieGermainBrun.KlyveSieveSegmentsHyp →     And       (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)         (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17848201 (instHPow.hPow 10 7))))       (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)         (Real.instLT.lt SophieGermainBrun.S21 (17849 / 10000)))",
+      "SophieGermainBrun.sophie_germain_enclosure_shift1_e2e": "SophieGermainBrun.CertifiedSieveSums14Hyp →   SophieGermainBrun.KlyveSieveSegmentsHyp →     And       (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)         (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17784675 (instHPow.hPow 10 7))))       (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)         (Real.instLT.lt SophieGermainBrun.S21 (17785 / 10000)))",
+      "SophieGermainBrun.sophie_germain_enclosure_stacked_e2e": "SophieGermainBrun.CertifiedSieveSums14Hyp →   SophieGermainBrun.KlyveSieveSegmentsHyp →     SophieGermainBrun.PlattTrudgianHypH →       And         (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrun.S21)           (Real.instLT.lt SophieGermainBrun.S21 (instHDiv.hDiv 17767303 (instHPow.hPow 10 7))))         (And (Real.instLT.lt (14929 / 10000) SophieGermainBrun.S21)           (Real.instLT.lt SophieGermainBrun.S21 (17768 / 10000)))",
+      "SophieGermainBrunChallenge.fixed_point_enclosure": "∀ (N : Nat),   instLENat.le 2 N →     And       (Real.instLE.le         (instHDiv.hDiv (SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N)).cast           SophieGermainBrunChallenge.W.cast)         (SophieGermainBrunChallenge.sgSumR N))       (And         (Real.instLE.le (SophieGermainBrunChallenge.sgSumR N)           (instHDiv.hDiv (SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N)).cast             SophieGermainBrunChallenge.W.cast))         (Eq           (instHSub.hSub (SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N))             (SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N)))           (instHSub.hSub (SophieGermainBrunChallenge.sgCount N) 1)))",
+      "SophieGermainBrunChallenge.partial_sum_10_14": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   And (Eq (SophieGermainBrunChallenge.sgCount (instHPow.hPow 10 14)) 132822315652)     (And (And (Nat.Prime 99999999999821) (Nat.Prime (instHAdd.hAdd (instHMul.hMul 2 99999999999821) 1)))       (And         (∀ (n : Nat),           instLTNat.lt 99999999999821 n →             instLENat.le n (instHPow.hPow 10 14) → Not (SophieGermainBrunChallenge.IsSophieGermain n))         (And           (Real.instLE.le (instHDiv.hDiv 14929175838939786984992 (instHPow.hPow 10 22))             (SophieGermainBrunChallenge.sgSumR (instHPow.hPow 10 14)))           (Real.instLE.le (SophieGermainBrunChallenge.sgSumR (instHPow.hPow 10 14))             (instHDiv.hDiv 14929175838939787001757 (instHPow.hPow 10 22))))))",
+      "SophieGermainBrunChallenge.summable_sgTerm": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → Summable SophieGermainBrunChallenge.sgTerm",
+      "SophieGermainBrunChallenge.tail_landed": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   SophieGermainBrunChallenge.KlyveSieveSegmentsHyp →     Real.instLE.le       (instHSub.hSub SophieGermainBrunChallenge.S21 (SophieGermainBrunChallenge.sgSumR (instHPow.hPow 10 14)))       (instHDiv.hDiv 2919024432 (instHPow.hPow 10 10))",
+      "SophieGermainBrunChallenge.tail_shift1": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   SophieGermainBrunChallenge.KlyveSieveSegmentsHyp →     Real.instLE.le       (instHSub.hSub SophieGermainBrunChallenge.S21 (SophieGermainBrunChallenge.sgSumR (instHPow.hPow 10 14)))       (instHDiv.hDiv 2855498448 (instHPow.hPow 10 10))",
+      "SophieGermainBrunChallenge.tail_stacked": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   SophieGermainBrunChallenge.KlyveSieveSegmentsHyp →     SophieGermainBrunChallenge.PlattTrudgianHypH →       Real.instLE.le         (instHSub.hSub SophieGermainBrunChallenge.S21 (SophieGermainBrunChallenge.sgSumR (instHPow.hPow 10 14)))         (instHDiv.hDiv 2838126177 (instHPow.hPow 10 10))",
+      "SophieGermainBrunChallenge.enclosure_landed": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   SophieGermainBrunChallenge.KlyveSieveSegmentsHyp →     And       (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrunChallenge.S21)         (Real.instLT.lt SophieGermainBrunChallenge.S21 (instHDiv.hDiv 17848201 (instHPow.hPow 10 7))))       (And (Real.instLT.lt (14929 / 10000) SophieGermainBrunChallenge.S21)         (Real.instLT.lt SophieGermainBrunChallenge.S21 (17849 / 10000)))",
+      "SophieGermainBrunChallenge.enclosure_shift1": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   SophieGermainBrunChallenge.KlyveSieveSegmentsHyp →     And       (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrunChallenge.S21)         (Real.instLT.lt SophieGermainBrunChallenge.S21 (instHDiv.hDiv 17784675 (instHPow.hPow 10 7))))       (And (Real.instLT.lt (14929 / 10000) SophieGermainBrunChallenge.S21)         (Real.instLT.lt SophieGermainBrunChallenge.S21 (17785 / 10000)))",
+      "SophieGermainBrunChallenge.enclosure_stacked": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp →   SophieGermainBrunChallenge.KlyveSieveSegmentsHyp →     SophieGermainBrunChallenge.PlattTrudgianHypH →       And         (And (Real.instLT.lt (instHDiv.hDiv 14929175 (instHPow.hPow 10 7)) SophieGermainBrunChallenge.S21)           (Real.instLT.lt SophieGermainBrunChallenge.S21 (instHDiv.hDiv 17767303 (instHPow.hPow 10 7))))         (And (Real.instLT.lt (14929 / 10000) SophieGermainBrunChallenge.S21)           (Real.instLT.lt SophieGermainBrunChallenge.S21 (17768 / 10000)))"
+    },
+    "trusted_definition_surface": [
+      "SophieGermainBrun.AhatR (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.AhatR._proof_1 (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.COUNT14 (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.CertifiedSieveSums14Hyp (SophieGermainBrun.Hypotheses)",
+      "SophieGermainBrun.IsSafePrime (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.IsSophieGermain (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.KhatR (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.KlyveSieveSegmentsHyp (SophieGermainBrun.Hypotheses)",
+      "SophieGermainBrun.PlattTrudgianHypH (SophieGermainBrun.Hypotheses)",
+      "SophieGermainBrun.RvTailValid (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.RvTailValid._f (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.S21 (SophieGermainBrun.TailBounds)",
+      "SophieGermainBrun.SC14 (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.SF14 (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.TailCert.Ahat (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.Ap (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.Bval (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.FloQ (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.T (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.aT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.bT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.lam (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.lama (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.mk (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.p2 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.p5 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.rT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.ss (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.HRegion.uT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.Khat (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.Kp (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.L2lo (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.L3lo (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.aa (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.am (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.ba (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.bm (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.bn (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.lama (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.lamm (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.m (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.mk (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.mode (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.p2 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.p5 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.r (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.row (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.ua (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.um (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.PieceCert.ya (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.T (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.aT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.bT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.i0 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.lama (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.mk (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.rT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.RVRegion.uT (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.X0 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.c2Up (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.cRV (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.certOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.checkPieces (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.checkPieces._f (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.cil (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.count14 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.eLo (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.eps10 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.expLo (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.firstOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.firstOK.match_1 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.hOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.hRegionOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.hRegionVal (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.hSegs (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.lamA (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.lamM (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.logLo (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.logSer (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.logSer._f (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.logSer.match_1 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.logUp (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.nextYa (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.nextYa.match_1 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.pieceOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.pieceVal (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.piecesShift (SophieGermainBrun.TailCertShiftData)",
+      "SophieGermainBrun.TailCert.piecesShift0 (SophieGermainBrun.TailCertShiftData)",
+      "SophieGermainBrun.TailCert.piecesStack (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack0 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack1 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack2 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack3 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack4 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack5 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack6 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack7 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.piecesStack8 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.ptA6 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.ptA7 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.ptA8 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.ptA9 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.regLanded (SophieGermainBrun.TailCertShiftData)",
+      "SophieGermainBrun.TailCert.regShift (SophieGermainBrun.TailCertShiftData)",
+      "SophieGermainBrun.TailCert.regStack (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.regStackSs0 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.regStackSs1 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.regStackSs2 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.regStackSs3 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.regStackSs4 (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.rowB (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rowL (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rowOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvRegionOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvRegionVal (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvRowsQ (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvSegs (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvTailOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvTailOK._f (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvTailQ (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvTailQ._f (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.rvTailQ.match_1 (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.segU (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.smoothLog (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.smoothOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.sumPieces (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.sumPieces._f (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.tailU (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.tangentOK (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.totalShift (SophieGermainBrun.TailCertShiftData)",
+      "SophieGermainBrun.TailCert.totalStack (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.TailCert.vUp (SophieGermainBrun.TailCert)",
+      "SophieGermainBrun.TailCert.yEndShift (SophieGermainBrun.TailCertShiftData)",
+      "SophieGermainBrun.TailCert.yEndStack (SophieGermainBrun.TailCertStackData)",
+      "SophieGermainBrun.W (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.ceilExp (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.ceilTerm (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.checkGapList (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.checkGapList._f (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.checkGapList.match_1 (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.checkNotSGWitness (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.cunningham (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.cunningham._f (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.cunningham.match_1 (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.cutSegs (SophieGermainBrun.TailCertSound)",
+      "SophieGermainBrun.floorTerm (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.instDecidablePredNatIsSophieGermain (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.instDecidablePredNatIsSophieGermain._proof_1 (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.isPrimeFast (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.isSGFast (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.modPow (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.modPowAux (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.modPowAux._f (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.modPowAux.match_1 (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.modPowFuel (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.noOddDivAux (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.noOddDivAux._f (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.noOddDivAux.match_1 (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.phiB (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.ptF (SophieGermainBrun.Hypotheses)",
+      "SophieGermainBrun.ptF._proof_1 (SophieGermainBrun.Hypotheses)",
+      "SophieGermainBrun.rvTailCF (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.rvTailCF._f (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.rvTailCF.match_1 (SophieGermainBrun.TailAnalytic)",
+      "SophieGermainBrun.sgCount (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgCountPow2Le (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgCountPow2Le._f (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgCountPow2Le.match_1 (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgFinset (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgListFast (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgListFast._f (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgSumQ (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgSumR (SophieGermainBrun.Primes)",
+      "SophieGermainBrun.sgTerm (SophieGermainBrun.TailBounds)",
+      "SophieGermainBrun.sumCeil (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrun.sumFloor (SophieGermainBrun.FixedPoint)",
+      "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.IsSophieGermain (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp._proof_1 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.PlattTrudgianHypH (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.PlattTrudgianHypH._proof_1 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.S21 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.SC14 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.SF14 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.W (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.cRV (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain._proof_1 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.ptA6 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.ptA7 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.ptA8 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.ptA9 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.ptF (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.ptF._proof_1 (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.rvRowsQ (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.sgCount (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.sgFinset (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.sgSumR (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.sgTerm (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.sumCeil (SophieGermainBrun.Compared)",
+      "SophieGermainBrunChallenge.sumFloor (SophieGermainBrun.Compared)"
+    ],
+    "custom_definition_count": 205,
+    "spec_comparator_checked": 35,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "SophieGermainBrunChallenge.fixed_point_enclosure": "∀ (N : ℕ), 2 ≤ N → ↑(SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N)) / ↑SophieGermainBrunChallenge.W ≤ SophieGermainBrunChallenge.sgSumR N ∧ SophieGermainBrunChallenge.sgSumR N ≤ ↑(SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N)) / ↑SophieGermainBrunChallenge.W ∧ SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N) - SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N) = SophieGermainBrunChallenge.sgCount N - 1",
+      "SophieGermainBrunChallenge.partial_sum_10_14": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.sgCount (10 ^ 14) = 132822315652 ∧ (Nat.Prime 99999999999821 ∧ Nat.Prime (2 * 99999999999821 + 1)) ∧ (∀ (n : ℕ), 99999999999821 < n → n ≤ 10 ^ 14 → ¬SophieGermainBrunChallenge.IsSophieGermain n) ∧ 14929175838939786984992 / 10 ^ 22 ≤ SophieGermainBrunChallenge.sgSumR (10 ^ 14) ∧ SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 14929175838939787001757 / 10 ^ 22",
+      "SophieGermainBrunChallenge.summable_sgTerm": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → Summable SophieGermainBrunChallenge.sgTerm",
+      "SophieGermainBrunChallenge.tail_landed": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.S21 - SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 2919024432 / 10 ^ 10",
+      "SophieGermainBrunChallenge.tail_shift1": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.S21 - SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 2855498448 / 10 ^ 10",
+      "SophieGermainBrunChallenge.tail_stacked": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.PlattTrudgianHypH → SophieGermainBrunChallenge.S21 - SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 2838126177 / 10 ^ 10",
+      "SophieGermainBrunChallenge.enclosure_landed": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → (14929175 / 10 ^ 7 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17848201 / 10 ^ 7) ∧ 14929 / 10000 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17849 / 10000",
+      "SophieGermainBrunChallenge.enclosure_shift1": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → (14929175 / 10 ^ 7 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17784675 / 10 ^ 7) ∧ 14929 / 10000 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17785 / 10000",
+      "SophieGermainBrunChallenge.enclosure_stacked": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.PlattTrudgianHypH → (14929175 / 10 ^ 7 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17767303 / 10 ^ 7) ∧ 14929 / 10000 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17768 / 10000"
+    },
+    "statement_sha256": {
+      "SophieGermainBrunChallenge.fixed_point_enclosure": "efe97a006b4e900a791ffab95bc75152d72cd2e78e45ea0f2ae6475b36b42e92",
+      "SophieGermainBrunChallenge.partial_sum_10_14": "b7feaf0288e0eaeae93eb7c1c400605cf7b63d6af842114511b369010ace02b5",
+      "SophieGermainBrunChallenge.summable_sgTerm": "118d4195721c340a2070a77bc97ac58090683fe4adb8fd6c052675fbc8923238",
+      "SophieGermainBrunChallenge.tail_landed": "7a6428fc98e1f8becf29796af2e7e3fe5ffc4c1a4f8d682fdedd7bb8ded21932",
+      "SophieGermainBrunChallenge.tail_shift1": "79d6ad65f6293943cdbaa7ee0d15fc134102c38d2ef1fa7ad7f3de9607f4b91a",
+      "SophieGermainBrunChallenge.tail_stacked": "d89091917201e95bc12ed176841ea840bc9464a77331d521c2f089ffe0f96c1a",
+      "SophieGermainBrunChallenge.enclosure_landed": "f17ed386fd272afde053b5bc4c52a23ca6e04acb33aba43707de42fb2775e838",
+      "SophieGermainBrunChallenge.enclosure_shift1": "d80a07546d380f822f81fa769658dc5051a297dc33fad52ae97e65c3afe4abcb",
+      "SophieGermainBrunChallenge.enclosure_stacked": "b1263406fe2f949978a333ef6b7658629ccc8935b6911f0b9cb79a6760194aa3"
+    },
+    "binders": {
+      "SophieGermainBrunChallenge.fixed_point_enclosure": 2,
+      "SophieGermainBrunChallenge.partial_sum_10_14": 0,
+      "SophieGermainBrunChallenge.summable_sgTerm": 0,
+      "SophieGermainBrunChallenge.tail_landed": 0,
+      "SophieGermainBrunChallenge.tail_shift1": 0,
+      "SophieGermainBrunChallenge.tail_stacked": 0,
+      "SophieGermainBrunChallenge.enclosure_landed": 0,
+      "SophieGermainBrunChallenge.enclosure_shift1": 0,
+      "SophieGermainBrunChallenge.enclosure_stacked": 0
+    },
+    "nonvacuity": {
+      "SophieGermainBrunChallenge.fixed_point_enclosure": "∃ (N : ℕ) (_ : 2 ≤ N), True",
+      "SophieGermainBrunChallenge.partial_sum_10_14": "True",
+      "SophieGermainBrunChallenge.summable_sgTerm": "True",
+      "SophieGermainBrunChallenge.tail_landed": "True",
+      "SophieGermainBrunChallenge.tail_shift1": "True",
+      "SophieGermainBrunChallenge.tail_stacked": "True",
+      "SophieGermainBrunChallenge.enclosure_landed": "True",
+      "SophieGermainBrunChallenge.enclosure_shift1": "True",
+      "SophieGermainBrunChallenge.enclosure_stacked": "True"
+    },
+    "witnesses": {
+      "SophieGermainBrunChallenge.enclosure_landed": [],
+      "SophieGermainBrunChallenge.enclosure_shift1": [],
+      "SophieGermainBrunChallenge.enclosure_stacked": [],
+      "SophieGermainBrunChallenge.fixed_point_enclosure": [
+        "SophieGermainBrunChallenge.fixed_point_enclosure_nonvacuous"
+      ],
+      "SophieGermainBrunChallenge.partial_sum_10_14": [],
+      "SophieGermainBrunChallenge.summable_sgTerm": [],
+      "SophieGermainBrunChallenge.tail_landed": [],
+      "SophieGermainBrunChallenge.tail_shift1": [],
+      "SophieGermainBrunChallenge.tail_stacked": []
+    },
+    "surface": [
+      "SophieGermainBrunChallenge.sgCount",
+      "SophieGermainBrunChallenge.sgFinset",
+      "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain",
+      "SophieGermainBrunChallenge.IsSophieGermain",
+      "SophieGermainBrunChallenge.sumCeil",
+      "SophieGermainBrunChallenge.W",
+      "SophieGermainBrunChallenge.sgSumR",
+      "SophieGermainBrunChallenge.sumFloor",
+      "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "SophieGermainBrunChallenge.SC14",
+      "SophieGermainBrunChallenge.SF14",
+      "SophieGermainBrunChallenge.sgTerm",
+      "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "SophieGermainBrunChallenge.cRV",
+      "SophieGermainBrunChallenge.rvRowsQ",
+      "SophieGermainBrunChallenge.S21",
+      "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "SophieGermainBrunChallenge.ptF",
+      "SophieGermainBrunChallenge.ptA9",
+      "SophieGermainBrunChallenge.ptA8",
+      "SophieGermainBrunChallenge.ptA7",
+      "SophieGermainBrunChallenge.ptA6"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SophieGermainBrunChallenge.S21",
+        "details": [
+          "tsum"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.cRV",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.enclosure_landed",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.enclosure_shift1",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.enclosure_stacked",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.partial_sum_10_14",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.ptA6",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.ptA7",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.ptA8",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.ptA9",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.ptF",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SophieGermainBrunChallenge.ptF",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.rvRowsQ",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.sgSumR",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.sgTerm",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.sumCeil",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SophieGermainBrunChallenge.sumCeil",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.sumFloor",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.tail_landed",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.tail_shift1",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SophieGermainBrunChallenge.tail_stacked",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.sgCount"
+        ],
+        "name": "SophieGermainBrun.sgCount_ground_1000",
+        "statement": "SophieGermainBrun.sgCount 1000 = 37"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.IsSophieGermain"
+        ],
+        "name": "SophieGermainBrunChallenge.isSophieGermain_mutant",
+        "statement": "¬SophieGermainBrunChallenge.IsSophieGermain 7"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.W"
+        ],
+        "name": "SophieGermainBrun.W_ground",
+        "statement": "SophieGermainBrun.W = 79228162514264337593543950336"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sumFloor"
+        ],
+        "name": "SophieGermainBrunChallenge.sumFloor_ground",
+        "statement": "SophieGermainBrunChallenge.sumFloor {3} = 26409387504754779197847983445"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.rvRowsQ"
+        ],
+        "name": "SophieGermainBrunChallenge.rvRowsQ_mutant",
+        "statement": "SophieGermainBrunChallenge.rvRowsQ.head? ≠ some (24, 95 / 100)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgCount"
+        ],
+        "name": "SophieGermainBrunChallenge.sgCount_ground",
+        "statement": "SophieGermainBrunChallenge.sgCount 100 = 10"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.sumFloor",
+          "SophieGermainBrunChallenge.sumCeil"
+        ],
+        "name": "SophieGermainBrunChallenge.sumFloor_sumCeil_mutant",
+        "statement": "SophieGermainBrunChallenge.sumFloor {3} ≠ SophieGermainBrunChallenge.sumCeil {3}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgFinset"
+        ],
+        "name": "SophieGermainBrunChallenge.sgFinset_ground",
+        "statement": "SophieGermainBrunChallenge.sgFinset 10 = {2, 3, 5}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.rvRowsQ"
+        ],
+        "name": "SophieGermainBrunChallenge.rvRowsQ_ground",
+        "statement": "SophieGermainBrunChallenge.rvRowsQ.length = 22 ∧ SophieGermainBrunChallenge.rvRowsQ.head? = some (24, 97 / 100)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.sgCount"
+        ],
+        "name": "SophieGermainBrun.platt_trudgian_antecedent_nonvacuous",
+        "statement": "∃ (M : ℕ) (y : ℕ), 24 ≤ Real.log ↑y ∧ 1 ≤ SophieGermainBrun.sgCount (M + y) - SophieGermainBrun.sgCount M"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA8"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA8_ground",
+        "statement": "SophieGermainBrunChallenge.ptA8 = 2226755 / 100"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrun.IsSophieGermain"
+        ],
+        "name": "SophieGermainBrun.isSophieGermain_mutant",
+        "statement": "¬SophieGermainBrun.IsSophieGermain 7"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.TailCert.rvRowsQ"
+        ],
+        "name": "SophieGermainBrun.rvRowsQ_head",
+        "statement": "SophieGermainBrun.TailCert.rvRowsQ.head? = some (24, 97 / 100)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.S21"
+        ],
+        "name": "SophieGermainBrunChallenge.S21_nonneg",
+        "statement": "0 ≤ SophieGermainBrunChallenge.S21"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrun.sgCount"
+        ],
+        "name": "SophieGermainBrun.sgCount_mutant",
+        "statement": "SophieGermainBrun.sgCount 100 ≠ 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sumCeil",
+          "SophieGermainBrunChallenge.W"
+        ],
+        "name": "SophieGermainBrunChallenge.sumCeil.eq_1",
+        "statement": "∀ (S : Finset ℕ), SophieGermainBrunChallenge.sumCeil S = ∑ p ∈ S, (SophieGermainBrunChallenge.W + p - 1) / p"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA6"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA6_ground",
+        "statement": "SophieGermainBrunChallenge.ptA6 = 872606 / 100000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA6"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA6.eq_1",
+        "statement": "SophieGermainBrunChallenge.ptA6 = 872606 / 100000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgFinset"
+        ],
+        "name": "SophieGermainBrunChallenge.sgFinset_mutant",
+        "statement": "SophieGermainBrunChallenge.sgFinset 10 ≠ {2, 3, 5, 7}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA7"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA7_mutant",
+        "statement": "SophieGermainBrunChallenge.ptA7 ≠ -813198 / 100000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA8"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA8_mutant",
+        "statement": "SophieGermainBrunChallenge.ptA8 ≠ 2226754 / 100"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrun.sgCount"
+        ],
+        "name": "SophieGermainBrun.interval_shape_mutant",
+        "statement": "¬∀ (M y : ℕ), 24 ≤ Real.log ↑y → ↑(SophieGermainBrun.sgCount (M + y)) - ↑(SophieGermainBrun.sgCount M) ≤ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.cRV"
+        ],
+        "name": "SophieGermainBrunChallenge.cRV_ground",
+        "statement": "SophieGermainBrunChallenge.cRV = 1056258905354991318288 / 10 ^ 20"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptF"
+        ],
+        "name": "SophieGermainBrunChallenge.ptF_mutant",
+        "statement": "∀ (x : ℝ), SophieGermainBrunChallenge.ptF x ≠ -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgCount"
+        ],
+        "name": "SophieGermainBrunChallenge.sgCount_mutant",
+        "statement": "SophieGermainBrunChallenge.sgCount 100 ≠ 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sumFloor",
+          "SophieGermainBrunChallenge.W"
+        ],
+        "name": "SophieGermainBrunChallenge.sumFloor.eq_1",
+        "statement": "∀ (S : Finset ℕ), SophieGermainBrunChallenge.sumFloor S = ∑ p ∈ S, SophieGermainBrunChallenge.W / p"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA8"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA8.eq_1",
+        "statement": "SophieGermainBrunChallenge.ptA8 = 2226755 / 100"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.cRV"
+        ],
+        "name": "SophieGermainBrunChallenge.cRV.eq_1",
+        "statement": "SophieGermainBrunChallenge.cRV = 16 * (66016181584686957393 / 10 ^ 20)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA7"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA7_ground",
+        "statement": "SophieGermainBrunChallenge.ptA7 = -813199 / 100000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgSumR"
+        ],
+        "name": "SophieGermainBrunChallenge.sgSumR_ground",
+        "statement": "SophieGermainBrunChallenge.sgSumR 10 = 1 / 2 + 1 / 3 + 1 / 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.ptF"
+        ],
+        "name": "SophieGermainBrun.ptF_nonneg",
+        "statement": "∀ (x : ℝ), 0 ≤ SophieGermainBrun.ptF x"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.W"
+        ],
+        "name": "SophieGermainBrunChallenge.W_mutant",
+        "statement": "SophieGermainBrunChallenge.W ≠ 2 ^ 64"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.cRV"
+        ],
+        "name": "SophieGermainBrunChallenge.cRV_mutant",
+        "statement": "SophieGermainBrunChallenge.cRV ≠ 16 * (66016181584686957392 / 10 ^ 20)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SophieGermainBrunChallenge.fixed_point_enclosure_nonvacuous",
+        "statement": "∃ (N : ℕ) (_ : 2 ≤ N), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.SF14",
+          "SophieGermainBrunChallenge.SC14"
+        ],
+        "name": "SophieGermainBrunChallenge.SF14_SC14_mutant",
+        "statement": "SophieGermainBrunChallenge.SF14 ≠ SophieGermainBrunChallenge.SC14"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA9"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA9_ground",
+        "statement": "SophieGermainBrunChallenge.ptA9 = 276336 / 10000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.sgCount"
+        ],
+        "name": "SophieGermainBrun.sgCount_ground",
+        "statement": "SophieGermainBrun.sgCount 100 = 10"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.S21"
+        ],
+        "name": "SophieGermainBrunChallenge.S21_mutant",
+        "statement": "SophieGermainBrunChallenge.S21 ≠ -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.sumCeil",
+          "SophieGermainBrun.sgFinset",
+          "SophieGermainBrun.sumFloor"
+        ],
+        "name": "SophieGermainBrun.sumCeil_sub_sumFloor_ground",
+        "statement": "SophieGermainBrun.sumCeil (SophieGermainBrun.sgFinset 10) - SophieGermainBrun.sumFloor (SophieGermainBrun.sgFinset 10) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgSumR"
+        ],
+        "name": "SophieGermainBrunChallenge.sgSumR_mutant",
+        "statement": "SophieGermainBrunChallenge.sgSumR 10 ≠ 1 / 2 + 1 / 3 + 1 / 5 + 1 / 7"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.SF14"
+        ],
+        "name": "SophieGermainBrunChallenge.SF14.eq_1",
+        "statement": "SophieGermainBrunChallenge.SF14 = 118281116957155007512238473743"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA9"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA9.eq_1",
+        "statement": "SophieGermainBrunChallenge.ptA9 = 276336 / 10000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgTerm"
+        ],
+        "name": "SophieGermainBrunChallenge.sgTerm_mutant",
+        "statement": "SophieGermainBrunChallenge.sgTerm 7 ≠ 1 / 7"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.IsSophieGermain"
+        ],
+        "name": "SophieGermainBrunChallenge.isSophieGermain_ground",
+        "statement": "SophieGermainBrunChallenge.IsSophieGermain 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sumCeil"
+        ],
+        "name": "SophieGermainBrunChallenge.sumCeil_ground",
+        "statement": "SophieGermainBrunChallenge.sumCeil {3} = 26409387504754779197847983446"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.TailCert.rvRowsQ"
+        ],
+        "name": "SophieGermainBrun.rvRowsQ_length",
+        "statement": "SophieGermainBrun.TailCert.rvRowsQ.length = 22"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA6"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA6_mutant",
+        "statement": "SophieGermainBrunChallenge.ptA6 ≠ 872607 / 100000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.TailCert.cRV"
+        ],
+        "name": "SophieGermainBrun.cRV_ground",
+        "statement": "SophieGermainBrun.TailCert.cRV = 1056258905354991318288 / 10 ^ 20"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.SC14"
+        ],
+        "name": "SophieGermainBrunChallenge.SC14.eq_1",
+        "statement": "SophieGermainBrunChallenge.SC14 = 118281116957155007645060789394"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SophieGermainBrun.rvRows_antecedent_nonvacuous",
+        "statement": "∀ (L : ℕ) (B : ℚ), (L, B) ∈ SophieGermainBrun.TailCert.rvRowsQ → ∃ (y : ℕ), ↑L ≤ Real.log ↑y"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.W"
+        ],
+        "name": "SophieGermainBrunChallenge.W_ground",
+        "statement": "SophieGermainBrunChallenge.W = 79228162514264337593543950336"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.W"
+        ],
+        "name": "SophieGermainBrunChallenge.W.eq_1",
+        "statement": "SophieGermainBrunChallenge.W = 2 ^ 96"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.SC14",
+          "SophieGermainBrunChallenge.SF14"
+        ],
+        "name": "SophieGermainBrunChallenge.SC14_sub_SF14_ground",
+        "statement": "SophieGermainBrunChallenge.SC14 - SophieGermainBrunChallenge.SF14 = 132822315651"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.sgCount",
+          "SophieGermainBrun.ceilExp"
+        ],
+        "name": "SophieGermainBrun.sgCount_ceilExp_24_pos",
+        "statement": "1 ≤ SophieGermainBrun.sgCount (SophieGermainBrun.ceilExp 24)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA9"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA9_mutant",
+        "statement": "SophieGermainBrunChallenge.ptA9 ≠ 2763358 / 100000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.sgTerm"
+        ],
+        "name": "SophieGermainBrunChallenge.sgTerm_ground",
+        "statement": "SophieGermainBrunChallenge.sgTerm 11 = 1 / 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptF"
+        ],
+        "name": "SophieGermainBrunChallenge.ptF_nonneg",
+        "statement": "∀ (x : ℝ), 0 ≤ SophieGermainBrunChallenge.ptF x"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrun.IsSophieGermain"
+        ],
+        "name": "SophieGermainBrun.isSophieGermain_ground",
+        "statement": "SophieGermainBrun.IsSophieGermain 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SophieGermainBrunChallenge.ptA7"
+        ],
+        "name": "SophieGermainBrunChallenge.ptA7.eq_1",
+        "statement": "SophieGermainBrunChallenge.ptA7 = -813199 / 100000"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "034af4cc6256a5a1ad739f372f1759cfe75e25b6f8826435575a6e5c284faee0",
+    "cited_hypotheses": [
+      "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "SophieGermainBrunChallenge.PlattTrudgianHypH"
+    ],
+    "cited_binders": {
+      "SophieGermainBrunChallenge.enclosure_landed": [
+        "hC",
+        "hK"
+      ],
+      "SophieGermainBrunChallenge.enclosure_shift1": [
+        "hC",
+        "hK"
+      ],
+      "SophieGermainBrunChallenge.enclosure_stacked": [
+        "hC",
+        "hK",
+        "hH"
+      ],
+      "SophieGermainBrunChallenge.partial_sum_10_14": [
+        "hC"
+      ],
+      "SophieGermainBrunChallenge.summable_sgTerm": [
+        "hK"
+      ],
+      "SophieGermainBrunChallenge.tail_landed": [
+        "hC",
+        "hK"
+      ],
+      "SophieGermainBrunChallenge.tail_shift1": [
+        "hC",
+        "hK"
+      ],
+      "SophieGermainBrunChallenge.tail_stacked": [
+        "hC",
+        "hK",
+        "hH"
+      ]
+    }
+  },
+  "target": "SophieGermainBrun",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "SophieGermainBrun/Sanity.lean",
+  "source_doc": "/work/build/sophie-germain-primes-sieve/lean/sources/claims.md",
+  "source_files": 17,
+  "sources_sha256": "2c03e2b25d7a729cac886836eaf4b45d17a8b45c1c3d5bc63cadc43c9ebc9770",
+  "per_file_sha256": {
+    "SophieGermainBrun.lean": "2fee7a430a77d153ea49fe13417e7f4a2d33921ebc7e26016336255cca1eb81c",
+    "SophieGermainBrun/Compared.lean": "20e8322b131c8b72e91ee47e11a1a561413b4f0386dcb16476b44ef18e95d6cd",
+    "SophieGermainBrun/FixedPoint.lean": "d85f16246fc86801882c2349082282a288185e972ceb0779c4d2429f763dc185",
+    "SophieGermainBrun/Hypotheses.lean": "c514d8ee79184af1e3735fe8d37278633cf3790e049024cd8dbccb6cce114756",
+    "SophieGermainBrun/PaperDraft1.lean": "3977771d40cbda91a150d769b56d0eba00adf817b5b0c14873add0a19ce84adb",
+    "SophieGermainBrun/Primes.lean": "36cc87ef755e83aea5f317ab71697d6449fe84c4adf7d92042c15442227ea6e4",
+    "SophieGermainBrun/Sanity.lean": "8c87c37990cb6be25a2ade0fcfc2e429681d0fc5a076d5a1be896191bdc1c67a",
+    "SophieGermainBrun/TailAnalytic.lean": "fd959ff992a09b57eae02c928212a1de80299d97ed99f97ea22b55b951c99cdb",
+    "SophieGermainBrun/TailBounds.lean": "515726dc55142b9c850942649c31813b0b9733b4649cbf6aa228e6d72e4bf0aa",
+    "SophieGermainBrun/TailBoundsEndToEnd.lean": "2b9e56af2a56ceb994f3c063c2f451eb8fbdc656a9692e72dceb3803e59816b0",
+    "SophieGermainBrun/TailCert.lean": "e8b0b1ae2b0c56e2d2d0668bb7963a05a3b2169c1aff7674ceb7c622a81f5ee7",
+    "SophieGermainBrun/TailCertShiftData.lean": "3620655c7a79b25a86223b29ccedc2d87d6c1aca94a13cae392f023c343a1d59",
+    "SophieGermainBrun/TailCertSound.lean": "2d1b0b2f4e50f07db1ae8ce9df2ffafa777f09df86b8ae70828aa4a8a030f4b0",
+    "SophieGermainBrun/TailCertStackData.lean": "eb58f136e9394bc110845e75a4e3d803c862e789616deb4944c7d0d8ee2b35d0",
+    "SophieGermainBrun/TailDecide.lean": "80554186c0e2d9977cc1972ed24b66d28d68ffc25a671e86fbf8a4924a3f201f",
+    "SophieGermainBrun/Verify.lean": "90c6f741daff014e101edd17442d37e46767a766c74ce17e177db6d187771585",
+    "SophieGermainBrun/VerifyDraft1.lean": "d6dfded0a4ee4950cc635cb5c4cb3c2ec065a5c6396b8aef281839bf7180c314"
+  },
+  "inputs_sha256": {
+    "SophieGermainBrun/Verify.lean": "90c6f741daff014e101edd17442d37e46767a766c74ce17e177db6d187771585",
+    "SophieGermainBrun.lean": "2fee7a430a77d153ea49fe13417e7f4a2d33921ebc7e26016336255cca1eb81c",
+    "SophieGermainBrun/Compared.lean": "20e8322b131c8b72e91ee47e11a1a561413b4f0386dcb16476b44ef18e95d6cd",
+    "SophieGermainBrun/FixedPoint.lean": "d85f16246fc86801882c2349082282a288185e972ceb0779c4d2429f763dc185",
+    "SophieGermainBrun/Hypotheses.lean": "c514d8ee79184af1e3735fe8d37278633cf3790e049024cd8dbccb6cce114756",
+    "SophieGermainBrun/Primes.lean": "36cc87ef755e83aea5f317ab71697d6449fe84c4adf7d92042c15442227ea6e4",
+    "SophieGermainBrun/TailAnalytic.lean": "fd959ff992a09b57eae02c928212a1de80299d97ed99f97ea22b55b951c99cdb",
+    "SophieGermainBrun/TailBounds.lean": "515726dc55142b9c850942649c31813b0b9733b4649cbf6aa228e6d72e4bf0aa",
+    "SophieGermainBrun/TailBoundsEndToEnd.lean": "2b9e56af2a56ceb994f3c063c2f451eb8fbdc656a9692e72dceb3803e59816b0",
+    "SophieGermainBrun/TailCert.lean": "e8b0b1ae2b0c56e2d2d0668bb7963a05a3b2169c1aff7674ceb7c622a81f5ee7",
+    "SophieGermainBrun/TailCertShiftData.lean": "3620655c7a79b25a86223b29ccedc2d87d6c1aca94a13cae392f023c343a1d59",
+    "SophieGermainBrun/TailCertSound.lean": "2d1b0b2f4e50f07db1ae8ce9df2ffafa777f09df86b8ae70828aa4a8a030f4b0",
+    "SophieGermainBrun/TailCertStackData.lean": "eb58f136e9394bc110845e75a4e3d803c862e789616deb4944c7d0d8ee2b35d0",
+    "SophieGermainBrun/TailDecide.lean": "80554186c0e2d9977cc1972ed24b66d28d68ffc25a671e86fbf8a4924a3f201f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "SophieGermainBrun.lean": {
+      "code_sha256": "2f434735803e7d1f6beaf3d4c7f8a189070205e66ebee6b6163d1af1aafdd89a",
+      "code_lines": 13,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/Compared.lean": {
+      "code_sha256": "e51023b92587cacce2b10c7423a4a32e517abace2e2568405218087a3ad9ad6f",
+      "code_lines": 93,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/FixedPoint.lean": {
+      "code_sha256": "1ef1f7e31ed330e3ae6b21c875ad8be628e5d1ef0e0b53d356b0fec220a116e6",
+      "code_lines": 150,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "mod_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/Hypotheses.lean": {
+      "code_sha256": "599adcb879abd92bd71b4f1f4edeec8b3f07e00bc314dbaad096a270f3377795",
+      "code_lines": 23,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/PaperDraft1.lean": {
+      "code_sha256": "094e74f5b99e0cce211ffed33003b128a2f99fa80366a17e508c999444003826",
+      "code_lines": 45,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/Primes.lean": {
+      "code_sha256": "b4e32fd330f589968a474500cb4c5398625f500a4fa4a1dcc3587b4b2e236d4e",
+      "code_lines": 619,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "mod_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "mod_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          417,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "decl_doc"
+        ],
+        [
+          421,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          557,
+          false,
+          "decl_doc"
+        ],
+        [
+          560,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "decl_doc"
+        ],
+        [
+          584,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          602,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/Sanity.lean": {
+      "code_sha256": "30bb5a6aa034e8dcc5f42e60a4ffa1c2665e9a62295582b9f2d1737ecc03f904",
+      "code_lines": 126,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailAnalytic.lean": {
+      "code_sha256": "63c5b10fbcb5fb595b21121920453f121dff70ecee43d9e2fa59cc750ae6d71c",
+      "code_lines": 723,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "mod_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "mod_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          385,
+          false,
+          "mod_doc"
+        ],
+        [
+          385,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          536,
+          false,
+          "decl_doc"
+        ],
+        [
+          578,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          671,
+          false,
+          "mod_doc"
+        ],
+        [
+          671,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          676,
+          false,
+          "decl_doc"
+        ],
+        [
+          678,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailBounds.lean": {
+      "code_sha256": "419a4b8b7434044726bd2b4df54c29e99d1a950892483ba78effe9a21efa8584",
+      "code_lines": 869,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          551,
+          false,
+          "decl_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "mod_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          820,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          860,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailBoundsEndToEnd.lean": {
+      "code_sha256": "51f991d250f2e4144429f08b7cc946039b3da406cbf51e43afd71fc5a5b77e4f",
+      "code_lines": 107,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailCert.lean": {
+      "code_sha256": "cad27cb0506e6558bc9ba9a3a1d5b837d538fa23d652400dd527169847181e08",
+      "code_lines": 149,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailCertShiftData.lean": {
+      "code_sha256": "801d5cab5cf9a6e1c76d6c3f5f325c2b84e6a4c6b2eaf6fd49901828cfc0013b",
+      "code_lines": 113,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailCertSound.lean": {
+      "code_sha256": "f980a49ba95ae3e4b18e1697a31e3e3ea81e02e431eb38a52c34b2832f7707cb",
+      "code_lines": 455,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "mod_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailCertStackData.lean": {
+      "code_sha256": "0b8d41fefda2f10b89d40f00a5fad4d6eb1fa2b6e3a72670f038248ce98664af",
+      "code_lines": 1584,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          612,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          916,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "decl_doc"
+        ],
+        [
+          1220,
+          false,
+          "decl_doc"
+        ],
+        [
+          1249,
+          false,
+          "decl_doc"
+        ],
+        [
+          1250,
+          false,
+          "decl_doc"
+        ],
+        [
+          1251,
+          false,
+          "decl_doc"
+        ],
+        [
+          1252,
+          false,
+          "decl_doc"
+        ],
+        [
+          1333,
+          false,
+          "decl_doc"
+        ],
+        [
+          1414,
+          false,
+          "decl_doc"
+        ],
+        [
+          1495,
+          false,
+          "decl_doc"
+        ],
+        [
+          1576,
+          false,
+          "decl_doc"
+        ],
+        [
+          1580,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/TailDecide.lean": {
+      "code_sha256": "56a0a9a8d02ac983b7825b3061afb186f51cb276a12e38797b9e0681d2db103d",
+      "code_lines": 27,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/Verify.lean": {
+      "code_sha256": "082e8ae70460c07b8d47b375f46095c9ba74f37d6fbc593c5dd652c28adaae11",
+      "code_lines": 211,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SophieGermainBrun/VerifyDraft1.lean": {
+      "code_sha256": "b516b6af198487b4bed0d2804cc9377caa7888458c2ba8f92d9492a0d61dd067",
+      "code_lines": 264,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "ef000b38d80f89183d49f0ac5e67c4a07d20d243b1b3148cac08af861fbfd68f"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "fidelity_graded": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SophieGermainBrun.isSophieGermain_ground",
+      "SophieGermainBrun.isSophieGermain_mutant",
+      "SophieGermainBrun.sgCount_ground",
+      "SophieGermainBrun.sgCount_mutant",
+      "SophieGermainBrun.sgCount_ground_1000",
+      "SophieGermainBrun.W_ground",
+      "SophieGermainBrun.sumCeil_sub_sumFloor_ground",
+      "SophieGermainBrun.cRV_ground",
+      "SophieGermainBrun.rvRowsQ_length",
+      "SophieGermainBrun.rvRowsQ_head",
+      "SophieGermainBrun.ptF_nonneg",
+      "SophieGermainBrun.rvRows_antecedent_nonvacuous",
+      "SophieGermainBrun.sgCount_ceilExp_24_pos",
+      "SophieGermainBrun.platt_trudgian_antecedent_nonvacuous",
+      "SophieGermainBrun.interval_shape_mutant",
+      "SophieGermainBrunChallenge.fixed_point_enclosure_nonvacuous",
+      "SophieGermainBrunChallenge.isSophieGermain_ground",
+      "SophieGermainBrunChallenge.isSophieGermain_mutant",
+      "SophieGermainBrunChallenge.sgFinset_ground",
+      "SophieGermainBrunChallenge.sgFinset_mutant",
+      "SophieGermainBrunChallenge.sgCount_ground",
+      "SophieGermainBrunChallenge.sgCount_mutant",
+      "SophieGermainBrunChallenge.sgSumR_ground",
+      "SophieGermainBrunChallenge.sgSumR_mutant",
+      "SophieGermainBrunChallenge.sgTerm_ground",
+      "SophieGermainBrunChallenge.sgTerm_mutant",
+      "SophieGermainBrunChallenge.S21_nonneg",
+      "SophieGermainBrunChallenge.S21_mutant",
+      "SophieGermainBrunChallenge.W_ground",
+      "SophieGermainBrunChallenge.W_mutant",
+      "SophieGermainBrunChallenge.sumFloor_ground",
+      "SophieGermainBrunChallenge.sumCeil_ground",
+      "SophieGermainBrunChallenge.sumFloor_sumCeil_mutant",
+      "SophieGermainBrunChallenge.SC14_sub_SF14_ground",
+      "SophieGermainBrunChallenge.SF14_SC14_mutant",
+      "SophieGermainBrunChallenge.cRV_ground",
+      "SophieGermainBrunChallenge.cRV_mutant",
+      "SophieGermainBrunChallenge.rvRowsQ_ground",
+      "SophieGermainBrunChallenge.rvRowsQ_mutant",
+      "SophieGermainBrunChallenge.ptA6_ground",
+      "SophieGermainBrunChallenge.ptA6_mutant",
+      "SophieGermainBrunChallenge.ptA7_ground",
+      "SophieGermainBrunChallenge.ptA7_mutant",
+      "SophieGermainBrunChallenge.ptA8_ground",
+      "SophieGermainBrunChallenge.ptA8_mutant",
+      "SophieGermainBrunChallenge.ptA9_ground",
+      "SophieGermainBrunChallenge.ptA9_mutant",
+      "SophieGermainBrunChallenge.ptF_nonneg",
+      "SophieGermainBrunChallenge.ptF_mutant"
+    ],
+    "nonvacuous_witnesses": 1,
+    "positive_tests": 29,
+    "negative_tests": 19,
+    "errors": []
+  },
+  "blind_spec": null
+}

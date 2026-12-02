@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+title: "Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10^14 (Lean 4 Formalization)"
+abstract: "Pure-kernel Lean 4 (with Mathlib v4.35.0, zero sorry outside Challenge.lean, zero native_decide, standard axioms only) formalization proving the exact 2^96 fixed-point enclosure lemma unconditionally and, from three explicit atomic external hypotheses (the 10^14 bulk sieve sums, Riesel and Vaughan's interval sieve inequality, and conditional Hypothesis H for the stacked bound), deriving pi_{2,1}(10^14) = 132,822,315,652, Pratt primality and maximality of 99,999,999,999,821 up to 10^14, a 22-decimal enclosure of S(10^14), series convergence, 10-decimal tail bounds (0.2919024432 landed, 0.2855498448 Shift-1, 0.2838126177 stacked), and strict enclosures 1.4929175 < S_{2,1} < 1.7784675 (and < 1.7767303 under Hypothesis H). All 9 compared theorems are verified at exact statement fidelity. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+date-released: "2026-12-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/sophie-germain-primes-sieve"
+url: "https://mathdiscoveries.org/results/sophie-germain-primes-sieve"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "theorem proving"
+  - "number theory"
+  - "Sophie Germain primes"
+  - "Brun constant"
+  - "sieve methods"

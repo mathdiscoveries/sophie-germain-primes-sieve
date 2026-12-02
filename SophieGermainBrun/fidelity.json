@@ -1,0 +1,325 @@
+{
+  "schema_version": 2,
+  "target": "SophieGermainBrun",
+  "source_doc": "sources/claims.md",
+  "sources_sha256": "2c03e2b25d7a729cac886836eaf4b45d17a8b45c1c3d5bc63cadc43c9ebc9770",
+  "packet_sha256": "034af4cc6256a5a1ad739f372f1759cfe75e25b6f8826435575a6e5c284faee0",
+  "first_reading_sha256": "7a1ffc8d31074219832e917b94bb439690511078bce908123347c1373f2d82bd",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "claude",
+      "date": "2026-12-01",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "locked_sandbox": true,
+      "first_reading_sha256": "7a1ffc8d31074219832e917b94bb439690511078bce908123347c1373f2d82bd"
+    }
+  ],
+  "scope": "9 compared Lean theorems of SophieGermainBrunChallenge: fixed_point_enclosure (unconditional, N >= 2) and 8 theorems conditional on up to three explicit atomic external hypotheses: CertifiedSieveSums14Hyp (the two 2^96-scaled sieve sums at 10^14), KlyveSieveSegmentsHyp (Riesel-Vaughan (3.20), 22-row table), and the conditional PlattTrudgianHypH (ptF with outward-rounded ptA8 = 2226755/100 = 22267.55), the last quarantined to tail_stacked and enclosure_stacked. All 9 audited at exact statement fidelity.",
+  "external_hypotheses": [
+    {
+      "name": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "declaration": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "class": "external_compute_scale",
+      "atomic": true,
+      "citation": "Companion Draft 1, proof of Proposition 1 and Section 4 (The two sieves, The checks): F_{10^14} = 118281116957155007512238473743 and C_{10^14} = 118281116957155007645060789394, exact 2^96-scaled floor and ceiling accumulator sums over Sophie Germain primes p <= 10^14 from two independent integer C sieves (sieve_a.c and sieve_b.c, 6168 s and 21405 s on 32 vCPUs).",
+      "barrier": "Compute scale: enumerating all 132,822,315,652 Sophie Germain primes p <= 10^14 (sieving p and 2p+1 up to 2*10^14+1) and accumulating 2^96-scaled reciprocals requires ~10^14 operations (~1.7 to 6 hours on 32 cores), many orders of magnitude beyond Lean 4 kernel reduction.",
+      "used_by": [
+        "SophieGermainBrunChallenge.partial_sum_10_14",
+        "SophieGermainBrunChallenge.tail_landed",
+        "SophieGermainBrunChallenge.tail_shift1",
+        "SophieGermainBrunChallenge.tail_stacked",
+        "SophieGermainBrunChallenge.enclosure_landed",
+        "SophieGermainBrunChallenge.enclosure_shift1",
+        "SophieGermainBrunChallenge.enclosure_stacked"
+      ],
+      "notes": "Atomic: exactly two Nat equalities sumFloor(sgFinset(10^14)) = SF14 and sumCeil(sgFinset(10^14)) = SC14, a finite decidable statement. It does not assume the count, the largest prime, the decimal enclosure, summability or any tail; those are conclusions of partial_sum_10_14 and the tail/enclosure theorems. Consistency checked: SC14 - SF14 = 132822315651 = 132822315652 - 1 (fixed_point_enclosure invariant), and SF14/2^96, SC14/2^96 bracket S(10^14) at 22 places."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "H. Riesel and R. C. Vaughan, On sums of primes, Arkiv for Matematik 21 (1983), 45-74, Lemma 5, inequality (3.20) and 22-row table on p. 54, for (a, b) = (2, 1); restated by S. S. Wagstaff Jr., Sum of reciprocals of Germain primes, J. Integer Seq. 24 (2021), Article 21.9.5, Theorem 2.",
+      "barrier": "Explicit-constant Selberg/large-sieve upper bound for prime pairs (p, 2p+1) on arbitrary intervals with the 22 numerically optimized constants B(L) of Riesel-Vaughan p. 54; not formalized in Mathlib.",
+      "used_by": [
+        "SophieGermainBrunChallenge.summable_sgTerm",
+        "SophieGermainBrunChallenge.tail_landed",
+        "SophieGermainBrunChallenge.tail_shift1",
+        "SophieGermainBrunChallenge.tail_stacked",
+        "SophieGermainBrunChallenge.enclosure_landed",
+        "SophieGermainBrunChallenge.enclosure_shift1",
+        "SophieGermainBrunChallenge.enclosure_stacked"
+      ],
+      "notes": "Atomic: one published inequality family, Riesel-Vaughan (3.20) for (2,1), quantified over the 22 table rows (rvRowsQ matches claims.md row for row; L and B strictly increasing), all M and all y with log y >= L. cRV = 16 * 0.66016181584686957393 >= 16 c2 (rounded upward, a weakening). The 2 sqrt(y) term is explicit; no tail, summability or enclosure is assumed. Side condition satisfiable (Sanity rvRows_antecedent_nonvacuous). Note: target-README describes the same inequality via Klyve 2007 Lemma 3.3 / Table 3.3; Challenge.lean and claims.md cite the Riesel-Vaughan p. 54 table."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "Modelled on D. J. Platt and T. S. Trudgian, Improved bounds on Brun's constant, Springer Proc. Math. Stat. 313 (2020), 395-406, arXiv:1803.01925, Lemmas 1, 2, 4 and Section 4.2 (alpha = 2/5, outward-rounded constants A6 = 8.72606, A7 = -8.13199, A8 = 22267.55 >= 22267.5413 from Lemmas 1 & 4 rather than section 4.2's inward-rounded 22267.54, and A9 = 27.6336), transported from twin primes (p, p+2) on [1, x] to (p, 2p+1) on every interval of length y >= e^24 (conditional Hypothesis H).",
+      "barrier": "Unproved conditional hypothesis (transporting Platt-Trudgian's Preissmann-constant sieve lemma to (p, 2p+1) on shifted intervals; neither proved in the paper nor formalized in Mathlib), strictly quarantined to tail_stacked and enclosure_stacked.",
+      "used_by": [
+        "SophieGermainBrunChallenge.tail_stacked",
+        "SophieGermainBrunChallenge.enclosure_stacked"
+      ],
+      "notes": "Atomic, conditional, and honestly labelled unproved: the (3.20) interval inequality with B replaced by ptF(y) for log y >= 24. ptA8 = 2226755/100 = 22267.55 >= 22267.5413 > 22267.54128 (value from Lemmas 1 & 4 as quoted in claims.md), outward-rounded: dF/dA8 = -1/(y^(1/5) log y) < 0, so ptF strictly decreases versus 22267.54 (by 3.43e-6 at log y = 24) and the RHS strictly increases, weakening H. ptF is strictly increasing in log y (A7 < 0, all other derivative terms positive) with minimum 0.7515 > 0 at log y = 24, so the max 0 clamp is inactive. Used only by tail_stacked and enclosure_stacked. The class label external_literature_not_in_mathlib is kept as the brief prescribes, but H itself is the project's transport of Platt-Trudgian's twin-prime lemma to (p, 2p+1) on shifted intervals and is not a published theorem; the bounds it yields are conditional, not implied by Platt-Trudgian Lemmas 1 and 4 alone."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "lem_fixed",
+      "is_main": false,
+      "informal_statement": "Let $N$ be a natural number with $N \\ge 2$, let $W = 2^{96}$, and let $F_N$ and $C_N$ be the sums of $\\lfloor W/p \\rfloor$ and of $\\lceil W/p \\rceil$ over the Sophie Germain primes $p \\le N$. Then $F_N / W \\le S(N) \\le C_N / W$ and $C_N - F_N = \\pi_{2,1}(N) - 1$.",
+      "lean_theorem": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "lean_statement_sha256": "efe97a006b4e900a791ffab95bc75152d72cd2e78e45ea0f2ae6475b36b42e92",
+      "nonvacuous_witness": "SophieGermainBrunChallenge.fixed_point_enclosure_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every N >= 2, sumFloor(sgFinset N)/2^96 <= sgSumR N <= sumCeil(sgFinset N)/2^96 (real casts, real division) and, in Nat, sumCeil - sumFloor = sgCount N - 1. Matches Challenge.lean exactly and claims.md Lemma 1 (F_N/W <= S(N) <= C_N/W, C_N - F_N = pi_{2,1}(N) - 1). Both Nat subtractions are non-truncating for N >= 2 (termwise ceil >= floor; 2 is in sgFinset N so sgCount N >= 1). Hypothesis N >= 2 mirrors the prose; unconditional, witness fixed_point_enclosure_nonvacuous (N = 2)."
+    },
+    {
+      "claim_id": "prop_partial",
+      "is_main": true,
+      "informal_statement": "There are exactly $132{,}822{,}315{,}652$ Sophie Germain primes $p \\le 10^{14}$, the largest of them is $99{,}999{,}999{,}999{,}821$, and $$1.4929175838939786984992 \\le S(10^{14}) \\le 1.4929175838939787001757.$$",
+      "lean_theorem": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "lean_statement_sha256": "b7feaf0288e0eaeae93eb7c1c400605cf7b63d6af842114511b369010ace02b5",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under CertifiedSieveSums14Hyp only, sgCount(10^14) = 132822315652; 99999999999821 and 199999999999643 prime; no Sophie Germain n in (99999999999821, 10^14]; and 14929175838939786984992/10^22 <= sgSumR(10^14) <= 14929175838939787001757/10^22 (non-strict, real). This is exactly claims.md Proposition 1 (count, largest Sophie Germain prime <= 10^14, 22-place enclosure); 'largest' is expressed as membership (both primes, p <= 10^14 numerically) plus emptiness of the gap. The hypothesis assumes only the two scaled sums; count, primality, maximality and decimals are conclusions, so nothing derived is assumed. Checked: SC14 - SF14 = 132822315651 = count - 1; floor(10^22 SF14/2^96) and ceil(10^22 SC14/2^96) equal the two stated numerators."
+    },
+    {
+      "claim_id": "lem_abel_convergence",
+      "is_main": false,
+      "informal_statement": "The series $\\sum 1/p$ over the Sophie Germain primes converges.",
+      "lean_theorem": "SophieGermainBrunChallenge.summable_sgTerm",
+      "lean_statement_sha256": "118d4195721c340a2070a77bc97ac58090683fe4adb8fd6c052675fbc8923238",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under KlyveSieveSegmentsHyp only, Summable sgTerm (unconditional summability in R of 1/p over Sophie Germain primes). Matches claims.md Lemma 3 convergence verbatim in content; it is the theorem that makes S21 (a tsum) the genuine series sum rather than the junk value 0 under the same hypothesis used by every tail/enclosure theorem."
+    },
+    {
+      "claim_id": "tail_landed",
+      "is_main": true,
+      "informal_statement": "From $x_0 = 10^{14}$, the bound (a) alone gives the tail bound $S_{2,1} - S(10^{14}) \\le 0.2919024432$.",
+      "lean_theorem": "SophieGermainBrunChallenge.tail_landed",
+      "lean_statement_sha256": "7a6428fc98e1f8becf29796af2e7e3fe5ffc4c1a4f8d682fdedd7bb8ded21932",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (no PlattTrudgianHypH), S21 - sgSumR(10^14) <= 2919024432/10^10 (real, non-strict). Matches claims.md Section 4 bound (a) tail <= 0.2919024432. The tsum junk value is excluded by summable_sgTerm under the same KlyveSieveSegmentsHyp; claims.md defines S_{2,1} as the series sum, so the readings coincide."
+    },
+    {
+      "claim_id": "lem_tail_unconditional",
+      "is_main": true,
+      "informal_statement": "$S_{2,1} - S(10^{14}) \\le 0.2855498448$.",
+      "lean_theorem": "SophieGermainBrunChallenge.tail_shift1",
+      "lean_statement_sha256": "79d6ad65f6293943cdbaa7ee0d15fc134102c38d2ef1fa7ad7f3de9607f4b91a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (no PlattTrudgianHypH), S21 - sgSumR(10^14) <= 2855498448/10^10, implying tail_landed. Matches claims.md Lemma 4 unconditional tail <= 0.2855498448; 'unconditional' in the prose means without Hypothesis H, and the Lean hypothesis list confirms H is absent."
+    },
+    {
+      "claim_id": "lem_tail_under_H",
+      "is_main": true,
+      "informal_statement": "If Hypothesis H holds (with the outward-rounded constants above, including $A_8 = 22267.55$), then $S_{2,1} - S(10^{14}) \\le 0.2838126177$.",
+      "lean_theorem": "SophieGermainBrunChallenge.tail_stacked",
+      "lean_statement_sha256": "d89091917201e95bc12ed176841ea840bc9464a77331d521c2f089ffe0f96c1a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under all three hypotheses, S21 - sgSumR(10^14) <= 2838126177/10^10. Matches claims.md Lemma 4 conditional tail 'If Hypothesis H holds (... A_8 = 22267.55), then ... <= 0.2838126177'. ptA8 = 2226755/100 = 22267.55 in Challenge.lean matches the prose constant; the hypothesis is the explicit binder PlattTrudgianHypH, so the conditional is stated, not hidden. Reported certified stacked tail 0.2838091197... leaves margin about 3.50e-6."
+    },
+    {
+      "claim_id": "enclosure_landed",
+      "is_main": true,
+      "informal_statement": "$1.4929175 < S_{2,1} < 1.7848201$, and in particular $1.4929 < S_{2,1} < 1.7849$.",
+      "lean_theorem": "SophieGermainBrunChallenge.enclosure_landed",
+      "lean_statement_sha256": "f17ed386fd272afde053b5bc4c52a23ca6e04acb33aba43707de42fb2775e838",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp, (1.4929175 < S21 < 1.7848201) and (1.4929 < S21 < 1.7849), all strict in R. Matches claims.md Section 4 bound (a) enclosure exactly, including the 'in particular' 4-place pair. Margins checked: 1.4929175838939786984992 - 1.4929175 = 8.39e-8; 1.7848201 - (1.4929175838939787001757 + 0.2919024432) = 7.29e-8."
+    },
+    {
+      "claim_id": "thm_main",
+      "is_main": true,
+      "informal_statement": "$1.4929175 < S_{2,1} < 1.7784675$. In particular $1.4929 < S_{2,1} < 1.7785$.",
+      "lean_theorem": "SophieGermainBrunChallenge.enclosure_shift1",
+      "lean_statement_sha256": "d80a07546d380f822f81fa769658dc5051a297dc33fad52ae97e65c3afe4abcb",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (no H), (1.4929175 < S21 < 1.7784675) and (1.4929 < S21 < 1.7785), strict, real. Matches claims.md Theorem 1 exactly. Upper margin 1.7784675 - (1.4929175838939787001757 + 0.2855498448) = 7.13e-8."
+    },
+    {
+      "claim_id": "prop_cond",
+      "is_main": true,
+      "informal_statement": "If Hypothesis H holds (with $A_8 = 22267.55$), then $1.4929175 < S_{2,1} < 1.7767303$, and so $1.4929 < S_{2,1} < 1.7768$.",
+      "lean_theorem": "SophieGermainBrunChallenge.enclosure_stacked",
+      "lean_statement_sha256": "b1263406fe2f949978a333ef6b7658629ccc8935b6911f0b9cb79a6760194aa3",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: under all three hypotheses, (1.4929175 < S21 < 1.7767303) and (1.4929 < S21 < 1.7768), strict, real. Matches claims.md Proposition 2 'If Hypothesis H holds (with A_8 = 22267.55), then ...' exactly; H is the explicit binder PlattTrudgianHypH with ptA8 = 2226755/100. Upper margin 1.7767303 - (1.4929175838939787001757 + 0.2838126177) = 9.84e-8."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "justification": "Kernel shows HDiv.hDiv at Real: (cRV : R) * y / (Real.log y * ((B : R) + Real.log y)). Real division; the antecedent (L : R) <= Real.log y with L >= 24 for every row gives log y >= 24 > 0 and B >= 0.97 > 0, so the denominator is strictly positive and the x/0 = 0 junk value is unreachable."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "justification": "Real.log and Real.sqrt on the cast (y : R) with y : N. Real.log 0 = 0 (junk) but the guard L <= Real.log y with L >= 24 excludes y <= 1; for y >= e^24 log is the true natural log and sqrt of a nonnegative cast is the true root. No junk value is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "justification": "Static-scan false positive: the subtraction (sgCount (M + y) : R) - (sgCount M : R) is between two explicit casts to R (kernel reports no HSub at Nat here), so it is real subtraction and equals the exact number of Sophie Germain primes in (M, M + y] (monotone count); no truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "justification": "Kernel shows HDiv.hDiv at Real: (cRV : R) * y / (Real.log y * (ptF y + Real.log y)). Guard 24 <= Real.log y and ptF >= 0 (max 0) make the denominator >= 24*24 > 0; no division-by-zero junk. ptF itself uses ptA8 = 2226755/100 = 22267.55, outward-rounded above Lemmas 1 & 4's 22267.54128... < 22267.5413."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "justification": "Real.log and Real.sqrt on (y : R), y : N, guarded by 24 <= Real.log y, which excludes y in {0, 1} where Real.log is 0; on y >= e^24 both are the true functions. ptF is applied only at such y, where its own logs/roots/powers are genuine."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "justification": "Static-scan false positive: (sgCount (M + y) : R) - (sgCount M : R) subtracts two R-casts (no HSub at Nat in the kernel term), so it is the exact real count of Sophie Germain primes in (M, M + y]; no Nat truncation."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.S21",
+      "justification": "S21 = tsum sgTerm returns 0 if sgTerm is not summable. Guarded: summable_sgTerm (compared, under KlyveSieveSegmentsHyp) proves summability under the same hypothesis carried by every theorem that mentions S21, and the strict lower bounds 1.4929175 < S21 in all three enclosures independently exclude the junk value 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.cRV",
+      "justification": "Rat division in Q: 16 * (66016181584686957393 / 10^20) = 66016181584686957393/6250000000000000000 = 10.56258905354991318288 exactly (Sanity cRV_ground), >= 16 c2 since c2 = 0.66016181584686957392781... is rounded up at the 20th decimal."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.enclosure_landed",
+      "justification": "Real division of numerals: 14929175/10^7, 17848201/10^7, 14929/10000, 17849/10000 are exact decimals in R (nonzero denominators). Margins: 8.39e-8 below S(10^14) lower bracket; 7.29e-8 above S(10^14) upper bracket + 0.2919024432."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.enclosure_shift1",
+      "justification": "Real division of numerals 14929175/10^7, 17784675/10^7, 14929/10000, 17785/10000 (exact decimals, nonzero denominators). Upper margin 1.7784675 - (1.4929175838939787001757 + 0.2855498448) = 7.13e-8."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.enclosure_stacked",
+      "justification": "Real division of numerals 14929175/10^7, 17767303/10^7, 14929/10000, 17768/10000 (exact decimals). Upper margin 1.7767303 - (1.4929175838939787001757 + 0.2838126177) = 9.84e-8; conditional on PlattTrudgianHypH with ptA8 = 22267.55."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "justification": "Real division (sumFloor ... : R) / (W : R) and (sumCeil ... : R) / (W : R) with W = 2^96 > 0 cast to R; these are the true F_N/W and C_N/W of the prose, no Nat flooring and no zero denominator."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "justification": "Genuine Nat subtractions sumCeil - sumFloor and sgCount N - 1. Neither truncates under the binder N >= 2: termwise (W + p - 1)/p >= W/p so sumCeil >= sumFloor, and 2 is a Sophie Germain prime in sgFinset N so sgCount N >= 1. The Nat equation therefore equals the integer identity C_N - F_N = pi_{2,1}(N) - 1 of the prose."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "justification": "Real division of numerals 14929175838939786984992/10^22 and 14929175838939787001757/10^22 (exact 22-place decimals in R). Verified: floor(10^22 SF14/2^96) and ceil(10^22 SC14/2^96) equal these numerators exactly."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA6",
+      "justification": "Rat division 872606/100000 = 8.72606 exactly in Q (Sanity ptA6_ground); rounded in the direction that lowers F."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA7",
+      "justification": "Rat division -813199/100000 = -8.13199 exactly in Q (unary minus binds the numerator; Sanity ptA7_ground); rounded in the direction that lowers F."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA8",
+      "justification": "Rat division 2226755/100 = 22267.55 exactly in Q (Sanity ptA8_ground; ptA8_mutant rejects 2226754/100). 22267.55 >= 22267.5413 > 22267.54128..., the value of 16 C c(2/5) H(-2/5) rho^(1/5) from Platt-Trudgian Lemmas 1 & 4 as quoted in claims.md: outward rounding, since a larger A8 lowers F (dF/dA8 = -1/(x^(1/5) log x) < 0 for log x > 0) and weakens H."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptA9",
+      "justification": "Rat division 276336/10000 = 27.6336 exactly in Q (Sanity ptA9_ground), above section 4.2's 27.63359, i.e. outward (lowers F). The Phase-1 back-translation misread this decimal as 2.76336; the Lean value and claims.md agree on 27.6336."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.ptF",
+      "justification": "Real division throughout; the exponent is written (1 : R) / 5 in Challenge.lean, so x ^ ((1 : R) / 5) is Real.rpow with exponent 0.2, not Nat 1 / 5 = 0. Denominators x^(1/5) log x and sqrt x log x are positive on log x >= 24 (the only region where ptF is used, via PlattTrudgianHypH)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SophieGermainBrunChallenge.ptF",
+      "justification": "Real.log x, Real.sqrt x and rpow have junk values at x <= 1 (log = 0 makes each quotient 0), but ptF is only evaluated at (y : R) with 24 <= Real.log y. There ptF is strictly increasing in log y with minimum 0.7515 > 0 at log y = 24, so the max 0 clamp is inactive and no junk value enters."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.rvRowsQ",
+      "justification": "Rat division in each B(L) entry (97/100, ..., 845001/100000): exact decimals 0.97, ..., 8.45001 in Q, matching all 22 rows of claims.md; L and B strictly increasing."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sgSumR",
+      "justification": "Real division (1 : R) / p over p in sgFinset N = filter IsSophieGermain (Icc 1 N); p >= 2 (prime), so no 1/0 junk value; this is the true S(N)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sgTerm",
+      "justification": "Real division (1 : R) / (p : R) only in the IsSophieGermain p branch, where p is prime so p >= 2; sgTerm 0 = 0 by the else branch. No division-by-zero junk."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sumCeil",
+      "justification": "Nat floor division (W + p - 1) / p, intended: for p >= 1 it equals ceil(2^96/p). Only primes p >= 2 occur in sgFinset, so the Nat x/0 = 0 case is unreachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SophieGermainBrunChallenge.sumCeil",
+      "justification": "Genuine Nat subtraction W + p - 1 with W = 2^96 >= 1, so W + p >= 1 and the subtraction never truncates; (W + p - 1)/p is exactly ceil(W/p) for p >= 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.sumFloor",
+      "justification": "Nat floor division W / p, intended: floor(2^96/p) for p >= 1; sgFinset contains only primes p >= 2, so the Nat x/0 = 0 case is unreachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.tail_landed",
+      "justification": "Real division 2919024432/10^10 = 0.2919024432 exactly in R; reported certified landed tail 0.2918785382... lies below it."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.tail_shift1",
+      "justification": "Real division 2855498448/10^10 = 0.2855498448 exactly in R; reported certified Shift-1 tail 0.2855248373... lies below it."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SophieGermainBrunChallenge.tail_stacked",
+      "justification": "Real division 2838126177/10^10 = 0.2838126177 exactly in R; reported regenerated stacked certificate 0.2838091197... (with ptA8 = 22267.55) lies below it by about 3.50e-6."
+    }
+  ]
+}

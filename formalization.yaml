@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10^14"
+  description: "Let S_{2,1} = sum 1/p be the Brun-type reciprocal sum over Sophie Germain primes (primes p with 2p+1 prime). Given the exact 2^96-scaled floor and ceiling sums of 1/p over p <= 10^14 reported by an external bulk sieve, Lean 4 derives the exact count pi_{2,1}(10^14) = 132,822,315,652, proves in-kernel via Pratt certificates and gap witnesses that 99,999,999,999,821 is the largest Sophie Germain prime up to 10^14, and establishes a 22-decimal enclosure of S(10^14). Combined with Riesel and Vaughan's interval sieve inequality, kernel-checked rational Abel-summation certificates prove series convergence, 10-decimal tail bounds (0.2919024432 landed, 0.2855498448 Shift-1), and strict enclosures 1.4929175 < S_{2,1} < 1.7784675 (narrowing Wagstaff's [1.4898, 1.8027]). Under a conditional shifted-interval Platt-Trudgian hypothesis H, S_{2,1} - S(10^14) <= 0.2838126177 and S_{2,1} < 1.7767303. All 9 compared statements are verified in pure-kernel Lean 4 with Mathlib under standard axioms from these three explicit external hypotheses. Companion result page: https://mathdiscoveries.org/results/sophie-germain-primes-sieve"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11N05", "11Y35", "11Y60"]
+
+sources:
+  - title: "Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to 10^14"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/sophie-germain-primes-sieve"
+    type: paper
+    location: "https://mathdiscoveries.org/results/sophie-germain-primes-sieve"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper. All 9 compared theorems formalize the paper's fixed-point enclosure lemma, partial sum to 10^14, series convergence, landed/Shift-1/stacked tail bounds, and strict enclosures of S_{2,1} in pure-kernel Lean 4 with Mathlib from three explicit atomic external hypotheses (CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and conditional PlattTrudgianHypH for the stacked bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Sum of reciprocals of Germain primes"
+    authors:
+      - "Samuel S. Wagstaff Jr."
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL24/Wagstaff/wag4.html"
+    type: paper
+    location: "https://cs.uwaterloo.ca/journals/JIS/VOL24/Wagstaff/wag4.html"
+    relationship: background
+    note: "Journal of Integer Sequences 24 (2021), Article 21.9.5 (read in full). Establishes 1.4898 < S_{2,1} < 1.8027 from S(10^13) and Riesel-Vaughan's sieve inequality."
+  - title: "On sums of primes"
+    authors:
+      - "Hans Riesel"
+      - "Robert C. Vaughan"
+    id: "doi:10.1007/BF02384300"
+    type: paper
+    location: "https://doi.org/10.1007/BF02384300"
+    relationship: background
+    note: "Arkiv för Matematik 21 (1983), 45-74. Lemma 5, inequality (3.20), and the 22-row table on p. 54 supply the published interval sieve hypothesis KlyveSieveSegmentsHyp."
+  - title: "Improved bounds on Brun's constant"
+    authors:
+      - "David J. Platt"
+      - "Timothy S. Trudgian"
+    id: "arXiv:1803.01925"
+    type: paper
+    location: "https://arxiv.org/abs/1803.01925"
+    relationship: background
+    note: "In From Analysis to Visualization, Springer Proc. Math. Stat. 313 (2020), 395-406; arXiv:1803.01925 (read in full). Lemmas 1, 2, 4 and Section 4.2 supply the continuous denominator function F(x) and constants A6-A9 used in the conditional shifted-interval hypothesis PlattTrudgianHypH for the stacked bound (with A8 = 22267.55 >= 22267.5413 and A9 = 27.6336 rounded outward in the direction that lowers F)."
+  - title: "Explicit bounds on twin primes and Brun's constant"
+    authors:
+      - "Dominic Klyve"
+    id: "doi:10.1349/ddlp.153"
+    type: paper
+    location: "https://doi.org/10.1349/ddlp.153"
+    relationship: background
+    note: "Ph.D. thesis, Dartmouth College (2007; library record 2014). Background reference on explicit twin-prime bounds and Brun's constant using Riesel-Vaughan's sieve inequality."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4.35.0 with Mathlib v4.35.0 (zero sorry outside Challenge.lean, zero native_decide, standard axioms {propext, Quot.sound, Classical.choice} only). All 9 compared theorems (1 unconditional fixed-point enclosure + 8 conditional on up to three explicit atomic external hypotheses: CertifiedSieveSums14Hyp for the 10^14 bulk sieve sums, KlyveSieveSegmentsHyp for Riesel-Vaughan eq. (3.20), and PlattTrudgianHypH for the conditional stacked bound) are verified at exact statement fidelity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "claude-opus-5-5"
+        - "gemini-4-neon-xhigh"
+      framework: "Ourotrix statement-first Lean 4 formalization pipeline (AI systems)"
+      tool_setup: "Statements fixed before their proofs and checked against the companion paper, independent locked cross-family blind back-translation and statement-fidelity audit (claude-opus-5-5, effort xhigh; plus prior cross-family gemini-4-neon-xhigh audit), pure-kernel Lean 4.35 + Mathlib v4.35 verification, and local Comparator check."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel Lean 4 + Mathlib formalization with kernel-checked rational Abel-summation certificates and explicit atomic external hypothesis structures."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None: all 9 of 9 compared theorems match the companion paper at exact statement fidelity under blind back-translation and audit, parameterized explicitly over the three atomic external hypotheses (CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH for the conditional stacked bound)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via SophieGermainBrun/Verify.lean (209 library declarations including all 9 compared statements) and SophieGermainBrun/Sanity.lean (49 non-vacuity, ground-truth, and mutant witnesses; zero sorry outside Challenge.lean, zero native_decide, standard axioms only), with locked cross-family blind back-translation and statement-fidelity audit (claude-opus-5-5, effort xhigh, PASS with 0 blocking reds; corroborated by prior gemini-4-neon-xhigh audit). Independent mechanical kernel verification is recorded in Palomar's verification report upon submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SophieGermainBrunChallenge"
+  theorems:
+    - name: "fixed_point_enclosure"
+      informal: "Lemma 1 (unconditional): For every N >= 2 and W = 2^96, sumFloor(N)/W <= S(N) <= sumCeil(N)/W and sumCeil(N) - sumFloor(N) = pi_{2,1}(N) - 1"
+    - name: "partial_sum_10_14"
+      informal: "Proposition 1 (given CertifiedSieveSums14Hyp): pi_{2,1}(10^14) = 132,822,315,652, 99,999,999,999,821 is the largest Sophie Germain prime <= 10^14, and 1.4929175838939786984992 <= S(10^14) <= 1.4929175838939787001757"
+    - name: "summable_sgTerm"
+      informal: "Lemma 3 convergence (given KlyveSieveSegmentsHyp): The series sum_{p, 2p+1 prime} 1/p converges"
+    - name: "tail_landed"
+      informal: "Section 4 bound (a) tail (given CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp): S_{2,1} - S(10^14) <= 0.2919024432"
+    - name: "tail_shift1"
+      informal: "Lemma 4 unconditional tail (given CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp): S_{2,1} - S(10^14) <= 0.2855498448"
+    - name: "tail_stacked"
+      informal: "Lemma 4 conditional tail (given CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH): S_{2,1} - S(10^14) <= 0.2838126177"
+    - name: "enclosure_landed"
+      informal: "Section 4 bound (a) enclosure (given CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp): 1.4929175 < S_{2,1} < 1.7848201 and 1.4929 < S_{2,1} < 1.7849"
+    - name: "enclosure_shift1"
+      informal: "Theorem 1 enclosure (given CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp): 1.4929175 < S_{2,1} < 1.7784675 and 1.4929 < S_{2,1} < 1.7785"
+    - name: "enclosure_stacked"
+      informal: "Proposition 2 conditional enclosure (given CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH): 1.4929175 < S_{2,1} < 1.7767303 and 1.4929 < S_{2,1} < 1.7768"

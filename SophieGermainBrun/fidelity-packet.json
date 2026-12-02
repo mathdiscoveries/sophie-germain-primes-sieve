@@ -1,0 +1,462 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "type": "Prop",
+      "value": "SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset (10 ^ 14)) = SophieGermainBrunChallenge.SF14 ∧\n  SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset (10 ^ 14)) = SophieGermainBrunChallenge.SC14"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.IsSophieGermain",
+      "type": "ℕ → Prop",
+      "value": "fun (p : ℕ) => Nat.Prime p ∧ Nat.Prime (2 * p + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ",
+            "Rat.cast : ℚ → ℝ"
+          ],
+          "name": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp.eq_1",
+          "statement": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp = ∀ (L : ℕ) (B : ℚ), (L, B) ∈ SophieGermainBrunChallenge.rvRowsQ → ∀ (M y : ℕ), (↑L : ℝ) ≤ Real.log (↑y : ℝ) → (↑(SophieGermainBrunChallenge.sgCount (M + y)) : ℝ) - (↑(SophieGermainBrunChallenge.sgCount M) : ℝ) ≤ (↑SophieGermainBrunChallenge.cRV : ℝ) * (↑y : ℝ) / (Real.log (↑y : ℝ) * ((↑B : ℝ) + Real.log (↑y : ℝ))) + 2 * √(↑y : ℝ)"
+        }
+      ],
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "type": "Prop",
+      "value": "∀ (L : ℕ) (B : ℚ),\n  (L, B) ∈ SophieGermainBrunChallenge.rvRowsQ →\n    ∀ (M y : ℕ),\n      ↑L ≤ Real.log ↑y →\n        ↑(SophieGermainBrunChallenge.sgCount (M + y)) - ↑(SophieGermainBrunChallenge.sgCount M) ≤\n          ↑SophieGermainBrunChallenge.cRV * ↑y / (Real.log ↑y * (↑B + Real.log ↑y)) + 2 * √↑y",
+      "value_typed": "∀ (L : ℕ) (B : ℚ),\n  (L, B) ∈ SophieGermainBrunChallenge.rvRowsQ →\n    ∀ (M y : ℕ),\n      (↑L : ℝ) ≤ Real.log (↑y : ℝ) →\n        (↑(SophieGermainBrunChallenge.sgCount (M + y)) : ℝ) - (↑(SophieGermainBrunChallenge.sgCount M) : ℝ) ≤\n          (↑SophieGermainBrunChallenge.cRV : ℝ) * (↑y : ℝ) / (Real.log (↑y : ℝ) * ((↑B : ℝ) + Real.log (↑y : ℝ))) +\n            2 * √(↑y : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ",
+            "Rat.cast : ℚ → ℝ"
+          ],
+          "name": "SophieGermainBrunChallenge.PlattTrudgianHypH.eq_1",
+          "statement": "SophieGermainBrunChallenge.PlattTrudgianHypH = ∀ (M y : ℕ), 24 ≤ Real.log (↑y : ℝ) → (↑(SophieGermainBrunChallenge.sgCount (M + y)) : ℝ) - (↑(SophieGermainBrunChallenge.sgCount M) : ℝ) ≤ (↑SophieGermainBrunChallenge.cRV : ℝ) * (↑y : ℝ) / (Real.log (↑y : ℝ) * (SophieGermainBrunChallenge.ptF (↑y : ℝ) + Real.log (↑y : ℝ))) + 2 * √(↑y : ℝ)"
+        }
+      ],
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "type": "Prop",
+      "value": "∀ (M y : ℕ),\n  24 ≤ Real.log ↑y →\n    ↑(SophieGermainBrunChallenge.sgCount (M + y)) - ↑(SophieGermainBrunChallenge.sgCount M) ≤\n      ↑SophieGermainBrunChallenge.cRV * ↑y / (Real.log ↑y * (SophieGermainBrunChallenge.ptF ↑y + Real.log ↑y)) + 2 * √↑y",
+      "value_typed": "∀ (M y : ℕ),\n  24 ≤ Real.log (↑y : ℝ) →\n    (↑(SophieGermainBrunChallenge.sgCount (M + y)) : ℝ) - (↑(SophieGermainBrunChallenge.sgCount M) : ℝ) ≤\n      (↑SophieGermainBrunChallenge.cRV : ℝ) * (↑y : ℝ) /\n          (Real.log (↑y : ℝ) * (SophieGermainBrunChallenge.ptF (↑y : ℝ) + Real.log (↑y : ℝ))) +\n        2 * √(↑y : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.S21",
+      "type": "ℝ",
+      "value": "∑' (p : ℕ), SophieGermainBrunChallenge.sgTerm p"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.SC14",
+      "type": "ℕ",
+      "value": "118281116957155007645060789394"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.SF14",
+      "type": "ℕ",
+      "value": "118281116957155007512238473743"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.W",
+      "type": "ℕ",
+      "value": "2 ^ 96"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.cRV",
+      "type": "ℚ",
+      "value": "16 * (66016181584686957393 / 10 ^ 20)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain.eq_1",
+          "statement": "∀ (p : ℕ), SophieGermainBrunChallenge.instDecidablePredIsSophieGermain p = { decide := decide (Nat.Prime p) && decide (Nat.Prime (2 * p + 1)), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain",
+      "type": "DecidablePred SophieGermainBrunChallenge.IsSophieGermain",
+      "value": "fun (p : ℕ) => { decide := decide (Nat.Prime p) && decide (Nat.Prime (2 * p + 1)), reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.ptA6",
+      "type": "ℚ",
+      "value": "872606 / 100000"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.ptA7",
+      "type": "ℚ",
+      "value": "-813199 / 100000"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.ptA8",
+      "type": "ℚ",
+      "value": "2226755 / 100"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.ptA9",
+      "type": "ℚ",
+      "value": "276336 / 10000"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Rat.cast : ℚ → ℝ"
+          ],
+          "name": "SophieGermainBrunChallenge.ptF.eq_1",
+          "statement": "∀ (x : ℝ), SophieGermainBrunChallenge.ptF x = max 0 ((↑SophieGermainBrunChallenge.ptA6 : ℝ) + (↑SophieGermainBrunChallenge.ptA7 : ℝ) / Real.log x - (↑SophieGermainBrunChallenge.ptA8 : ℝ) / (x ^ (1 / 5) * Real.log x) - (↑SophieGermainBrunChallenge.ptA9 : ℝ) / (√x * Real.log x))"
+        }
+      ],
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.ptF",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) =>\n  max 0\n    (↑SophieGermainBrunChallenge.ptA6 + ↑SophieGermainBrunChallenge.ptA7 / Real.log x -\n        ↑SophieGermainBrunChallenge.ptA8 / (x ^ (1 / 5) * Real.log x) -\n      ↑SophieGermainBrunChallenge.ptA9 / (√x * Real.log x))",
+      "value_typed": "fun (x : ℝ) =>\n  max 0\n    ((↑SophieGermainBrunChallenge.ptA6 : ℝ) + (↑SophieGermainBrunChallenge.ptA7 : ℝ) / Real.log x -\n        (↑SophieGermainBrunChallenge.ptA8 : ℝ) / (x ^ (1 / 5) * Real.log x) -\n      (↑SophieGermainBrunChallenge.ptA9 : ℝ) / (√x * Real.log x))"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.rvRowsQ",
+      "type": "List (ℕ × ℚ)",
+      "value": "[(24, 97 / 100), (25, 231 / 100), (26, 340 / 100), (27, 428 / 100), (28, 500 / 100), (29, 558 / 100), (31, 645 / 100),\n  (34, 724 / 100), (36, 756 / 100), (42, 804 / 100), (44, 811 / 100), (48, 82054 / 10000), (60, 8302 / 1000),\n  (82, 83503 / 10000), (100, 83708 / 10000), (127, 83905 / 10000), (147, 84004 / 10000), (174, 84102 / 10000),\n  (214, 84201 / 10000), (278, 84301 / 10000), (396, 844004 / 100000), (690, 845001 / 100000)]"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.sgCount",
+      "type": "ℕ → ℕ",
+      "value": "fun (N : ℕ) => (SophieGermainBrunChallenge.sgFinset N).card"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.sgFinset",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (N : ℕ) => Finset.filter SophieGermainBrunChallenge.IsSophieGermain (Finset.Icc 1 N)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.sgSumR",
+      "type": "ℕ → ℝ",
+      "value": "fun (N : ℕ) => ∑ p ∈ SophieGermainBrunChallenge.sgFinset N, 1 / ↑p",
+      "value_typed": "fun (N : ℕ) => ∑ p ∈ SophieGermainBrunChallenge.sgFinset N, 1 / (↑p : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.sgTerm",
+      "type": "ℕ → ℝ",
+      "value": "fun (p : ℕ) => if SophieGermainBrunChallenge.IsSophieGermain p then 1 / ↑p else 0",
+      "value_typed": "fun (p : ℕ) => if SophieGermainBrunChallenge.IsSophieGermain p then 1 / (↑p : ℝ) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.sumCeil",
+      "type": "Finset ℕ → ℕ",
+      "value": "fun (S : Finset ℕ) => ∑ p ∈ S, (SophieGermainBrunChallenge.W + p - 1) / p"
+    },
+    {
+      "kind": "def",
+      "name": "SophieGermainBrunChallenge.sumFloor",
+      "type": "Finset ℕ → ℕ",
+      "value": "fun (S : Finset ℕ) => ∑ p ∈ S, SophieGermainBrunChallenge.W / p"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.S21",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.cRV",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.enclosure_landed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.enclosure_shift1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.enclosure_stacked",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.ptA6",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.ptA7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.ptA8",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.ptA9",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.ptF",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.ptF",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.rvRowsQ",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.sgSumR",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.sgTerm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.sumCeil",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.sumCeil",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.sumFloor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.tail_landed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.tail_shift1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SophieGermainBrunChallenge.tail_stacked",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SophieGermainBrunChallenge.enclosure_landed",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → (14929175 / 10 ^ 7 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17848201 / 10 ^ 7) ∧ 14929 / 10000 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17849 / 10000",
+      "statement_sha256": "f17ed386fd272afde053b5bc4c52a23ca6e04acb33aba43707de42fb2775e838"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.enclosure_shift1",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → (14929175 / 10 ^ 7 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17784675 / 10 ^ 7) ∧ 14929 / 10000 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17785 / 10000",
+      "statement_sha256": "d80a07546d380f822f81fa769658dc5051a297dc33fad52ae97e65c3afe4abcb"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.enclosure_stacked",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.PlattTrudgianHypH → (14929175 / 10 ^ 7 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17767303 / 10 ^ 7) ∧ 14929 / 10000 < SophieGermainBrunChallenge.S21 ∧ SophieGermainBrunChallenge.S21 < 17768 / 10000",
+      "statement_sha256": "b1263406fe2f949978a333ef6b7658629ccc8935b6911f0b9cb79a6760194aa3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "statement": "∀ (N : ℕ), 2 ≤ N → ↑(SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N)) / ↑SophieGermainBrunChallenge.W ≤ SophieGermainBrunChallenge.sgSumR N ∧ SophieGermainBrunChallenge.sgSumR N ≤ ↑(SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N)) / ↑SophieGermainBrunChallenge.W ∧ SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N) - SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N) = SophieGermainBrunChallenge.sgCount N - 1",
+      "statement_sha256": "efe97a006b4e900a791ffab95bc75152d72cd2e78e45ea0f2ae6475b36b42e92",
+      "statement_typed": "∀ (N : ℕ), 2 ≤ N → (↑(SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N)) : ℝ) / (↑SophieGermainBrunChallenge.W : ℝ) ≤ SophieGermainBrunChallenge.sgSumR N ∧ SophieGermainBrunChallenge.sgSumR N ≤ (↑(SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N)) : ℝ) / (↑SophieGermainBrunChallenge.W : ℝ) ∧ SophieGermainBrunChallenge.sumCeil (SophieGermainBrunChallenge.sgFinset N) - SophieGermainBrunChallenge.sumFloor (SophieGermainBrunChallenge.sgFinset N) = SophieGermainBrunChallenge.sgCount N - 1"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.sgCount (10 ^ 14) = 132822315652 ∧ (Nat.Prime 99999999999821 ∧ Nat.Prime (2 * 99999999999821 + 1)) ∧ (∀ (n : ℕ), 99999999999821 < n → n ≤ 10 ^ 14 → ¬SophieGermainBrunChallenge.IsSophieGermain n) ∧ 14929175838939786984992 / 10 ^ 22 ≤ SophieGermainBrunChallenge.sgSumR (10 ^ 14) ∧ SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 14929175838939787001757 / 10 ^ 22",
+      "statement_sha256": "b7feaf0288e0eaeae93eb7c1c400605cf7b63d6af842114511b369010ace02b5"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.summable_sgTerm",
+      "statement": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → Summable SophieGermainBrunChallenge.sgTerm",
+      "statement_sha256": "118d4195721c340a2070a77bc97ac58090683fe4adb8fd6c052675fbc8923238"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.tail_landed",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.S21 - SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 2919024432 / 10 ^ 10",
+      "statement_sha256": "7a6428fc98e1f8becf29796af2e7e3fe5ffc4c1a4f8d682fdedd7bb8ded21932"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.tail_shift1",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.S21 - SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 2855498448 / 10 ^ 10",
+      "statement_sha256": "79d6ad65f6293943cdbaa7ee0d15fc134102c38d2ef1fa7ad7f3de9607f4b91a"
+    },
+    {
+      "name": "SophieGermainBrunChallenge.tail_stacked",
+      "statement": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp → SophieGermainBrunChallenge.KlyveSieveSegmentsHyp → SophieGermainBrunChallenge.PlattTrudgianHypH → SophieGermainBrunChallenge.S21 - SophieGermainBrunChallenge.sgSumR (10 ^ 14) ≤ 2838126177 / 10 ^ 10",
+      "statement_sha256": "d89091917201e95bc12ed176841ea840bc9464a77331d521c2f089ffe0f96c1a"
+    }
+  ]
+}

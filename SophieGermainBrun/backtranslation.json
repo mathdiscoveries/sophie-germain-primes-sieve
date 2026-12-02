@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "034af4cc6256a5a1ad739f372f1759cfe75e25b6f8826435575a6e5c284faee0",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "harness": "claude",
+  "definitions": [
+    {
+      "name": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "english": "A closed proposition (type Prop, no binders): sumFloor(sgFinset(10^14)) = SF14 AND sumCeil(sgFinset(10^14)) = SC14, both equalities in N. That is, sum over the Sophie Germain primes p in [1, 10^14] of the Nat floor quotient 2^96 / p equals 118281116957155007512238473743, and the sum of the Nat quotients (2^96 + p - 1) / p (ceiling of 2^96/p for p >= 1) equals 118281116957155007645060789394. It is a finite, in-principle decidable arithmetic statement, taken as a hypothesis, not proved. No real numbers, casts or junk values occur."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.IsSophieGermain",
+      "english": "Predicate on natural numbers (N -> Prop): IsSophieGermain p holds iff Nat.Prime p and Nat.Prime (2*p + 1). Multiplication and addition are in N (no truncation). Holds for p = 2 (5 is prime); fails for p = 0 and p = 1."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "english": "A proposition (Prop, taken as a hypothesis). For every natural L and rational B such that the pair (L, B) is a member of the list rvRowsQ (so for each of the 22 rows), and for all natural numbers M and y with (L : R) <= Real.log (y : R) (Nat.cast N -> R), the real number (sgCount(M + y) : R) - (sgCount M : R) is <= (cRV : R) * (y : R) / (Real.log y * ((B : R) + Real.log y)) + 2 * Real.sqrt (y : R). Casts: Nat.cast N -> R on L, y, both counts; Rat.cast Q -> R on cRV and B. The subtraction is real subtraction of the casts (no Nat truncation); it equals the number of Sophie Germain primes p with M < p <= M + y. Division is real division. Since L >= 24 for every row, the hypothesis forces log y >= 24 > 0, so y >= e^24 (about 2.65e10), y >= 1, and the denominator log y * (B + log y) is strictly positive (B >= 0.97); no Real.log / division-by-zero / Real.sqrt junk value is reachable. The bound is uniform in the start point M (all M >= 0). Rows are separate conjuncts: for a given y every row with L <= log y applies."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "english": "A proposition (Prop, taken as a hypothesis). For all natural numbers M and y with 24 <= Real.log (y : R), the real number (sgCount(M + y) : R) - (sgCount M : R) is <= (cRV : R) * (y : R) / (Real.log y * (ptF (y : R) + Real.log y)) + 2 * Real.sqrt (y : R). Same shape as one KlyveSieveSegmentsHyp row, but with the fixed threshold 24 and the constant B replaced by the y-dependent ptF(y) (>= 0 by its max 0). Casts: Nat.cast N -> R on y and the counts, Rat.cast Q -> R on cRV. Real subtraction (no truncation) and real division; log y >= 24 makes the denominator strictly positive, so no junk value is reachable. Uniform in M."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.S21",
+      "english": "A real number: the unconditional infinite sum tsum over all p in N of sgTerm p, i.e. sum over Sophie Germain primes p of 1/p. Junk-value caveat: Lean tsum returns 0 when the family is not summable, so S21 is the genuine sum only when Summable sgTerm holds; the packet supplies that only conditionally (theorem summable_sgTerm, under KlyveSieveSegmentsHyp)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.SC14",
+      "english": "Natural-number constant SC14 = 118281116957155007645060789394 (type N)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.SF14",
+      "english": "Natural-number constant SF14 = 118281116957155007512238473743 (type N)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.W",
+      "english": "Natural-number constant W = 2^96 (= 79228162514264337593543950336), type N."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.cRV",
+      "english": "Rational constant (type Q) cRV = 16 * (66016181584686957393 / 10^20), with exact Rat division; equals 66016181584686957393/6250000000000000000 = 10.56258905354991318288 exactly."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain",
+      "english": "Instance of DecidablePred IsSophieGermain: for each natural p, decides IsSophieGermain p as decide (Nat.Prime p) && decide (Nat.Prime (2*p + 1)), with the reflection proof elided in the packet. Purely computational; it determines how Finset.filter in sgFinset is evaluated and adds no mathematical content."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA6",
+      "english": "Rational constant ptA6 = 872606 / 100000 = 8.72606 (Rat division, exact)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA7",
+      "english": "Rational constant ptA7 = -813199 / 100000 = -8.13199 (Rat division, exact; negative)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA8",
+      "english": "Rational constant ptA8 = 2226755 / 100 = 22267.55 (Rat division, exact)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA9",
+      "english": "Rational constant ptA9 = 276336 / 10000 = 2.76336 (Rat division, exact)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptF",
+      "english": "Function R -> R: ptF x = max 0 ((ptA6 : R) + (ptA7 : R) / Real.log x - (ptA8 : R) / (x ^ (1 / 5) * Real.log x) - (ptA9 : R) / (Real.sqrt x * Real.log x)), with Rat.cast Q -> R on the four constants, i.e. max(0, 8.72606 - 8.13199/log x - 22267.55/(x^(1/5) log x) - 2.76336/(sqrt(x) log x)). The packet records only \"HDiv.hDiv at Real\" for ptF and no \"HDiv.hDiv at Nat\" (the same detector does report Nat division for sumFloor/sumCeil), so the exponent 1 / 5 is read as the real number 0.2 and x ^ (1/5) as the real power (fifth root for x > 0), not the Nat quotient 1/5 = 0 (which would make x^0 = 1). The pretty-printed term itself carries no type ascription on 1 / 5, so this reading rests on the footgun evidence. Junk values: for log x = 0 (x in {-1, 0, 1}) all three quotients are x/0 = 0 and ptF x = 8.72606; Real.sqrt of negatives is 0 and real powers of negatives follow the Mathlib convention; none of these regions is used, since ptF is only applied at natural y with log y >= 24. Always ptF x >= 0."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.rvRowsQ",
+      "english": "A list of 22 pairs in N x Q, in order (L, B): (24, 97/100 = 0.97), (25, 231/100 = 2.31), (26, 340/100 = 3.40), (27, 428/100 = 4.28), (28, 500/100 = 5.00), (29, 558/100 = 5.58), (31, 645/100 = 6.45), (34, 724/100 = 7.24), (36, 756/100 = 7.56), (42, 804/100 = 8.04), (44, 811/100 = 8.11), (48, 82054/10000 = 8.2054), (60, 8302/1000 = 8.302), (82, 83503/10000 = 8.3503), (100, 83708/10000 = 8.3708), (127, 83905/10000 = 8.3905), (147, 84004/10000 = 8.4004), (174, 84102/10000 = 8.4102), (214, 84201/10000 = 8.4201), (278, 84301/10000 = 8.4301), (396, 844004/100000 = 8.44004), (690, 845001/100000 = 8.45001). All B are exact Rat divisions; L and B are both strictly increasing along the list."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgCount",
+      "english": "Function N -> N: sgCount N = card (sgFinset N), the number of naturals p with 1 <= p <= N such that p and 2p + 1 are both prime."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgFinset",
+      "english": "Function N -> Finset N: sgFinset N = filter IsSophieGermain (Icc 1 N), the finite set of p in the closed interval [1, N] with p and 2p + 1 prime. Empty for N <= 1; contains 2 for every N >= 2."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgSumR",
+      "english": "Function N -> R: sgSumR N = sum over p in sgFinset N of 1 / (p : R) (Nat.cast N -> R, real division). Since 0 is not in sgFinset N, no division by zero occurs; it is the partial sum of 1/p over Sophie Germain primes p <= N."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgTerm",
+      "english": "Function N -> R: sgTerm p = 1 / (p : R) if IsSophieGermain p, else 0 (Nat.cast N -> R, real division). sgTerm 0 = 0 since 0 is not prime, so the 1/0 junk value never arises; all terms are >= 0."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sumCeil",
+      "english": "Function Finset N -> N: sumCeil S = sum over p in S of (W + p - 1) / p in N, with W = 2^96, Nat truncating subtraction and Nat floor division. Because W >= 1, W + p - 1 never truncates, so for p >= 1 each term is exactly ceil(2^96 / p); for p = 0 the term is (W-1)/0 = 0 (Nat division by zero). Equals the floor term when p divides 2^96 (p = 2 among primes) and exceeds it by 1 for odd primes."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sumFloor",
+      "english": "Function Finset N -> N: sumFloor S = sum over p in S of W / p in N, with W = 2^96 and Nat floor division, so each term is floor(2^96 / p) for p >= 1 and 0 for p = 0 (Nat division by zero)."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.enclosure_landed",
+      "english": "Assuming CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (two unnamed hypothesis binders; PlattTrudgianHypH is NOT assumed): (14929175 / 10^7 < S21 and S21 < 17848201 / 10^7) and 14929 / 10000 < S21 and S21 < 17849 / 10000. All four inequalities are strict and in R (real division of the numerals): 1.4929175 < S21 < 1.7848201 and 1.4929 < S21 < 1.7849; the second pair is implied by the first. S21 is the tsum; the strict lower bound > 0 excludes the junk value S21 = 0."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.enclosure_shift1",
+      "english": "Assuming CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (no PlattTrudgianHypH): (1.4929175 = 14929175 / 10^7 < S21 and S21 < 17784675 / 10^7 = 1.7784675) and 1.4929 = 14929 / 10000 < S21 and S21 < 17785 / 10000 = 1.7785. All strict, all in R. Same hypotheses as enclosure_landed with a smaller upper bound, so it implies enclosure_landed."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.enclosure_stacked",
+      "english": "Assuming CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp and PlattTrudgianHypH (three unnamed hypothesis binders; all three external predicates appear): (14929175 / 10^7 < S21 and S21 < 17767303 / 10^7) and 14929 / 10000 < S21 and S21 < 17768 / 10000, i.e. 1.4929175 < S21 < 1.7767303 and 1.4929 < S21 < 1.7768. All strict, all in R."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "english": "Unconditional (none of the three hypothesis predicates appears). For every natural N with 2 <= N: (sumFloor(sgFinset N) : R) / (W : R) <= sgSumR N, and sgSumR N <= (sumCeil(sgFinset N) : R) / (W : R), and, in N, sumCeil(sgFinset N) - sumFloor(sgFinset N) = sgCount N - 1. The two inequalities are non-strict, with Nat.cast N -> R and real division by 2^96. Both subtractions in the last conjunct are Nat truncating subtraction; neither truncates for N >= 2 (sumCeil >= sumFloor termwise, and 2 in sgFinset N gives sgCount N >= 1). Read: the sum of 1/p over Sophie Germain primes p <= N lies between the floor and ceiling fixed-point sums at scale 2^96, whose gap is the number of odd Sophie Germain primes <= N."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "english": "Assuming CertifiedSieveSums14Hyp only (no KlyveSieveSegmentsHyp, no PlattTrudgianHypH): sgCount(10^14) = 132822315652 (equality in N); and Nat.Prime 99999999999821 and Nat.Prime (2 * 99999999999821 + 1) (= 199999999999643); and for every natural n with 99999999999821 < n and n <= 10^14, not IsSophieGermain n; and 14929175838939786984992 / 10^22 <= sgSumR(10^14) and sgSumR(10^14) <= 14929175838939787001757 / 10^22 (non-strict, real division): 1.4929175838939786984992 <= sum of 1/p over Sophie Germain primes p <= 10^14 <= 1.4929175838939787001757. So 99999999999821 is the largest Sophie Germain prime <= 10^14."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.summable_sgTerm",
+      "english": "Assuming KlyveSieveSegmentsHyp only: Summable sgTerm, i.e. the real series sum over all naturals p of sgTerm p (1/p over Sophie Germain primes) converges (unconditional summability in R). This is what makes S21 the genuine sum rather than the tsum junk value 0 under that hypothesis."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.tail_landed",
+      "english": "Assuming CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (no PlattTrudgianHypH): S21 - sgSumR(10^14) <= 2919024432 / 10^10 = 0.2919024432 (real subtraction, real division, non-strict). Read: the tail sum of 1/p over Sophie Germain primes p > 10^14 is at most 0.2919024432. Alone this statement would also hold for the junk value S21 = 0; it is meaningful because summable_sgTerm holds under the same KlyveSieveSegmentsHyp."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.tail_shift1",
+      "english": "Assuming CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (no PlattTrudgianHypH): S21 - sgSumR(10^14) <= 2855498448 / 10^10 = 0.2855498448 (real, non-strict). Same hypotheses as tail_landed with a smaller bound, so it implies tail_landed."
+    },
+    {
+      "lean_theorem": "SophieGermainBrunChallenge.tail_stacked",
+      "english": "Assuming CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp and PlattTrudgianHypH (all three external predicates): S21 - sgSumR(10^14) <= 2838126177 / 10^10 = 0.2838126177 (real, non-strict)."
+    }
+  ]
+}
