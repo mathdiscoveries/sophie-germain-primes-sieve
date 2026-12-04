@@ -44,6 +44,13 @@ lake env lean SophieGermainBrun/Verify.lean
 lake comparator --inadvisably-no-sandbox --config comparator.json
 ```
 
+## Prior Work and Antecedents
+
+- **Samuel S. Wagstaff Jr.**, *"Sum of reciprocals of Germain primes"* (`https://cs.uwaterloo.ca/journals/JIS/VOL24/Wagstaff/wag4.html`) — Journal of Integer Sequences 24 (2021), Article 21.9.5 (read in full). Establishes 1.4898 < S_{2,1} < 1.8027 from S(10^13) and Riesel-Vaughan's sieve inequality.
+- **Hans Riesel and Robert C. Vaughan**, *"On sums of primes"* (`doi:10.1007/BF02384300`) — Arkiv för Matematik 21 (1983), 45-74. Lemma 5, inequality (3.20), and the 22-row table on p. 54 supply the published interval sieve hypothesis KlyveSieveSegmentsHyp.
+- **David J. Platt and Timothy S. Trudgian**, *"Improved bounds on Brun's constant"* (`arXiv:1803.01925`) — In From Analysis to Visualization, Springer Proc. Math. Stat. 313 (2020), 395-406; arXiv:1803.01925 (read in full). Lemmas 1, 2, 4 and Section 4.2 supply the continuous denominator function F(x) and constants A6-A9 used in the conditional shifted-interval...
+- **Dominic Klyve**, *"Explicit bounds on twin primes and Brun's constant"* (`doi:10.1349/ddlp.153`) — Ph.D. thesis, Dartmouth College (2007; library record 2014). Background reference on explicit twin-prime bounds and Brun's constant using Riesel-Vaughan's sieve inequality.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
