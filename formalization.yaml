@@ -113,3 +113,5 @@ alignment:
       informal: "Theorem 1 enclosure (given CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp): 1.4929175 < S_{2,1} < 1.7784675 and 1.4929 < S_{2,1} < 1.7785"
     - name: "enclosure_stacked"
       informal: "Proposition 2 conditional enclosure (given CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH): 1.4929175 < S_{2,1} < 1.7767303 and 1.4929 < S_{2,1} < 1.7768"
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Samuel S. Wagstaff Jr., Hans Riesel, David J. Platt, and Dominic Klyve and cited authors in sources."
