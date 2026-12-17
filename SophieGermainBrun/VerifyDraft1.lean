@@ -9,9 +9,9 @@ Authors: Tyler B. Hughes
 public import SophieGermainBrun.PaperDraft1
 public import SophieGermainBrun.Sanity
 
--- Axiom audit for the Draft 1 paper module: every public theorem of the modules of the
--- finding, in the order of Verify.lean (the nine compared Palomar statements of Compared.lean
--- included), then the three statements of PaperDraft1.
+-- Extended axiom audit: every public theorem of the library, in the order of Verify.lean
+-- (including the nine compared Palomar statements of Compared.lean), followed by the three
+-- standalone summary statements of PaperDraft1.
 -- Definitions and Mathlib declarations are not listed. Each line must report a subset of
 -- [propext, Classical.choice, Quot.sound].
 

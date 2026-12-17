@@ -18,7 +18,7 @@ import Mathlib.Tactic
 Every theorem here takes only the atomic hypotheses of `Hypotheses.lean` as arguments:
 
 * `CertifiedSieveSums14Hyp` (the two scaled sums of the bulk sieve at `10^14`),
-* `KlyveSieveSegmentsHyp` (Riesel–Vaughan (3.20) / Klyve Lemma 3.3 for `(2, 1)`),
+* `KlyveSieveSegmentsHyp` (Riesel–Vaughan (1983, Lemma 5, eq. (3.20), p. 54) / Wagstaff (2021, Theorem 2) for `(2, 1)`),
 * `PlattTrudgianHypH` (Platt–Trudgian's `F` in the same inequality; stacked bound only).
 
 Summability of `∑ 1/p` over Sophie Germain primes `p` (`sgTerm`) and the three tail bounds

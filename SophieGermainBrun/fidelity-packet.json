@@ -405,7 +405,7 @@
       "kind": "division_operator"
     }
   ],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [

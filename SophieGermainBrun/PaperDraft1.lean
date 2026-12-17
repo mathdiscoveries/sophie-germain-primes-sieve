@@ -11,12 +11,11 @@ public import SophieGermainBrun
 import Mathlib.Tactic
 
 /-!
-# Statements behind the governed Draft 1 paper (`SophieGermainBrun.PaperDraft1`)
+# Standalone Summary and Assembly Statements (`SophieGermainBrun.PaperDraft1`)
 
-This file is additive: it changes no declaration of the three modules imported by
-`SophieGermainBrun`. It gathers, each in the form printed as one numbered statement of the
-paper `papers/sophie-germain-primes-sieve/draft1`, the three statements the paper credits to
-Lean:
+This module is additive: it changes no declaration of the core modules imported by
+`SophieGermainBrun`. It packages three standalone summary statements from the fixed-point
+and assembly layers:
 
 * `paper_fixed_point`: the scaled floor and ceiling sums enclose the partial sum `S(N)` and
   differ by `π(N) - 1`, for every `N ≥ 2`;
@@ -25,10 +24,9 @@ Lean:
   22-place enclosure of `S(10 ^ 14)`;
 * `paper_assembly`: the final step from a tail bound `S - S(10 ^ 14) ≤ t` to bounds on `S`.
 
-For Draft 1 the tail bound (the sieve inequality of Riesel and Vaughan and the numerical
-integration) was proved in writing, with a certificate. It is now proved in Lean from the
-atomic hypotheses of `SophieGermainBrun.Hypotheses` (the two scaled sums, Riesel–Vaughan /
-Klyve's sieve inequality, and Platt–Trudgian's `F` for the stacked bound): see
+For the full end-to-end enclosures proved directly from the atomic hypotheses of
+`SophieGermainBrun.Hypotheses` (the two scaled sums, Riesel–Vaughan / Klyve's sieve
+inequality, and Platt–Trudgian's `F` for the stacked bound), see
 `SophieGermainBrun.TailBoundsEndToEnd`, whose master theorems need neither a summability nor a
 tail hypothesis.
 -/

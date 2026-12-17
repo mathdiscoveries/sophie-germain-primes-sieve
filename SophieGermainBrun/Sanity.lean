@@ -119,7 +119,7 @@ end SophieGermainBrun
 
 These test the constants `Challenge.lean` declares (namespace `SophieGermainBrunChallenge`, carried
 by `Compared.lean`), so the kernel binding can tie every compared definition to an affirmative and
-a negative theorem. The nine compared statements need non-vacuity witnesses `∃ binders, True`: the
+a negative theorem. The nine compared statements need hypothesis-satisfiability witnesses `∃ binders, True`: the
 one for `fixed_point_enclosure` is below. The other eight take `CertifiedSieveSums14Hyp`,
 `KlyveSieveSegmentsHyp` or `PlattTrudgianHypH` as binders; those are external results (a sieve
 computation to `10^14` and published sieve inequalities) that Lean cannot prove, so no witness

@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "deposit": true,
+  "deposited": [],
+  "files": {
+    "findings/sophie-germain-primes-sieve/lean/Challenge.lean": {
+      "after_sha256": "ab1bf5aeea4ce9b028ea01b231e159fdd6063c245f104826dbc1f37e097a66f6",
+      "before_sha256": "ab1bf5aeea4ce9b028ea01b231e159fdd6063c245f104826dbc1f37e097a66f6"
+    },
+    "findings/sophie-germain-primes-sieve/lean/comparator.json": {
+      "after_sha256": "80cd364d272efe328458e0c5484807b6421168b2ca8e142929d86489042fb95d",
+      "before_sha256": "80cd364d272efe328458e0c5484807b6421168b2ca8e142929d86489042fb95d"
+    },
+    "findings/sophie-germain-primes-sieve/lean/sources/claims.md": {
+      "after_sha256": "315a03ae27ccd2003c6142f9b97fcddb19ad9f48be051b3b831cf91a877d9d2d",
+      "before_sha256": "315a03ae27ccd2003c6142f9b97fcddb19ad9f48be051b3b831cf91a877d9d2d"
+    }
+  },
+  "finished": "2026-12-09T04:02:13Z",
+  "finished_epoch": 1796788933.27054,
+  "role": "fidelity_auditor",
+  "schema": "seat_provenance/1",
+  "seat_family": "gpt",
+  "started": "2026-12-09T03:58:37Z",
+  "started_epoch": 1796788717.487933,
+  "statement_unchanged": true,
+  "targets": [
+    "findings/sophie-germain-primes-sieve/lean"
+  ],
+  "workdir": "blind-p2"
+}

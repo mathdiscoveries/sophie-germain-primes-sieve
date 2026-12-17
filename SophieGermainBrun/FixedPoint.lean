@@ -12,9 +12,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Exact `2 ^ 96` Fixed-Point Floor/Ceil Reciprocal Enclosure Soundness (`sg_sieve.c`)
+# Exact `2 ^ 96` Fixed-Point Floor/Ceil Reciprocal Enclosure Soundness
 
-Formalizes the exact integer fixed-point arithmetic used by `sg_sieve.c` (`W = 2 ^ 96`) to enclose
+Formalizes the exact integer fixed-point arithmetic (`W = 2 ^ 96`) used to enclose
 `S_{2,1}(N) = ∑_{p ≤ N, p SG} 1 / p` without floating-point error:
 
 - `floorTerm p = 2^96 / p` and `ceilTerm p = (2^96 + p - 1) / p`,
@@ -22,9 +22,9 @@ Formalizes the exact integer fixed-point arithmetic used by `sg_sieve.c` (`W = 2
   `sumFloor S / 2^96 ≤ ∑_{p ∈ S} 1/p ≤ sumCeil S / 2^96`,
 - `ceilTerm_sub_floorTerm`: `ceilTerm p = floorTerm p + if p ∣ 2^96 then 0 else 1`,
 - `sumCeil_sub_sumFloor_sg`: for every `N ≥ 2`, `sumCeil (sgFinset N) - sumFloor (sgFinset N) = sgCount N - 1`
-  (the exact R2/R3/R5 invariant verified across every checkpoint of `results.tsv`),
+  (the exact ceil-minus-floor invariant across every checkpoint `N ≥ 2`),
 - `enclosure_width_bound`: exact width formula `(sgCount N - 1) / 2^96`,
-- Exact hand-case matches against `results.tsv` at `N = 10` and `N = 100`, plus the exact
+- Exact small-scale ground-truth checks at `N = 10` and `N = 100`, plus the exact
   22-decimal-place rational enclosure for the `10^14` checkpoint integers `SF14` and `SC14`.
 -/
 
@@ -32,7 +32,7 @@ Formalizes the exact integer fixed-point arithmetic used by `sg_sieve.c` (`W = 2
 
 namespace SophieGermainBrun
 
-/-- Fixed-point scale `W = 2 ^ 96` used by `sg_sieve.c`. -/
+/-- Fixed-point scale `W = 2 ^ 96`. -/
 def W : ℕ := 2 ^ 96
 
 /-- Scaled floor reciprocal `⌊2 ^ 96 / p⌋`. -/
@@ -156,7 +156,7 @@ theorem sumCeil_eq_sumFloor_add_sg {N : ℕ} (hN : 2 ≤ N) :
     simp [hne]
   rw [hones, Finset.sum_const, smul_eq_mul, mul_one, Finset.card_erase_of_mem h2mem]
 
-/-- Exact R2/R3/R5 invariant: for every `N ≥ 2`, `SC - SF = π_{2,1}(N) - 1`. -/
+/-- Exact ceil-minus-floor invariant: for every `N ≥ 2`, `SC - SF = π_{2,1}(N) - 1`. -/
 theorem sumCeil_sub_sumFloor_sg {N : ℕ} (hN : 2 ≤ N) :
     sumCeil (sgFinset N) - sumFloor (sgFinset N) = sgCount N - 1 := by
   rw [sumCeil_eq_sumFloor_add_sg hN]
@@ -177,50 +177,50 @@ theorem enclosure_width_nat_bound {N : ℕ} (hN : 2 ≤ N) :
       ((sgCount N - 1 : ℕ) : ℝ) / (W : ℝ) := by
   rw [sumCeil_sub_sumFloor_sg hN]
 
-/-! ### Exact Matches to `t2-run/pull/out/results.tsv` -/
+/-! ### Exact Small-Scale Checkpoint Values (`N = 10` and `N = 100`) -/
 
-/-- Exact match to `results.tsv` row `x = 10` (`sum_floor`). -/
+/-- Exact `2^96`-scaled floor sum at `N = 10`. -/
 theorem sumFloor_sgFinset_10 :
     sumFloor (sgFinset 10) = 81869101264739815513328748680 := by
   unfold sumFloor
   rw [sgFinset_10]
   decide
 
-/-- Exact match to `results.tsv` row `x = 10` (`sum_ceil`). -/
+/-- Exact `2^96`-scaled ceiling sum at `N = 10`. -/
 theorem sumCeil_sgFinset_10 :
     sumCeil (sgFinset 10) = 81869101264739815513328748682 := by
   unfold sumCeil
   rw [sgFinset_10]
   decide
 
-/-- Exact match to `results.tsv` row `x = 100` (`sum_floor`). -/
+/-- Exact `2^96`-scaled floor sum at `N = 100`. -/
 theorem sumFloor_sgFinset_100 :
     sumFloor (sgFinset 100) = 100520395261825739275979125783 := by
   unfold sumFloor
   rw [sgFinset_100]
   decide
 
-/-- Exact match to `results.tsv` row `x = 100` (`sum_ceil`). -/
+/-- Exact `2^96`-scaled ceiling sum at `N = 100`. -/
 theorem sumCeil_sgFinset_100 :
     sumCeil (sgFinset 100) = 100520395261825739275979125792 := by
   unfold sumCeil
   rw [sgFinset_100]
   decide
 
-/-- Recorded `10^14` Sophie Germain prime count (`OEIS A092816`, `results.tsv`). -/
+/-- Recorded `10^14` Sophie Germain prime count (`OEIS A092816`). -/
 def COUNT14 : ℕ := 132822315652
 
-/-- Recorded `10^14` `2^96`-scaled floor sum (`t2-run/pull/out/results.tsv`). -/
+/-- Recorded `10^14` `2^96`-scaled floor sum from the companion bulk sieve. -/
 def SF14 : ℕ := 118281116957155007512238473743
 
-/-- Recorded `10^14` `2^96`-scaled ceiling sum (`t2-run/pull/out/results.tsv`). -/
+/-- Recorded `10^14` `2^96`-scaled ceiling sum from the companion bulk sieve. -/
 def SC14 : ℕ := 118281116957155007645060789394
 
-/-- Exact R2/R3/R5 invariant check on the `10^14` checkpoint integers: `SC14 - SF14 = COUNT14 - 1`. -/
+/-- Exact ceil-minus-floor check on the `10^14` checkpoint integers: `SC14 - SF14 = COUNT14 - 1`. -/
 theorem record14_diff_eq : SC14 - SF14 = COUNT14 - 1 := by
   decide
 
-/-- Exact 22-decimal-place outward enclosure of the `10^14` fixed-point fractions (`t2-1-reading.md` §2):
+/-- Exact 22-decimal-place outward enclosure of the `10^14` fixed-point fractions:
 `1.4929175838939786984992 ≤ SF14 / 2^96` and `SC14 / 2^96 ≤ 1.4929175838939787001757`. -/
 theorem record14_decimal_enclosure :
     (14929175838939786984992 : ℝ) / 10 ^ 22 ≤ (SF14 : ℝ) / (W : ℝ) ∧

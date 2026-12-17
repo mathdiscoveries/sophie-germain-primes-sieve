@@ -11,14 +11,15 @@ public import SophieGermainBrun
 /-!
 # Axiom Verification Audit for `SophieGermainBrun`
 
-Prints the Lean 4 kernel axioms used by EVERY public theorem and lemma of the library: the
-umbrella module `SophieGermainBrun` (including the nine compared Palomar statements of
+Prints the Lean 4 kernel axioms used by the 209 explicitly listed public theorems and lemmas of
+the umbrella module `SophieGermainBrun` (including the nine compared Palomar statements of
 `SophieGermainBrun.Compared`, namespace `SophieGermainBrunChallenge`, which `Solution.lean`
-re-exports — 209 / 209 library declarations = 100% coverage; `SophieGermainBrun.Sanity`'s 49
-witnesses are checked independently by `ourotrix check-lean -f`, and the three statements of the
-paper module `PaperDraft1` are audited in `VerifyDraft1.lean`). A clean audit must show ONLY Lean's
-3 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
-`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+re-exports — covering all 209 explicitly listed theorems and lemmas, not the library's public
+definitions, structures, or instances; `SophieGermainBrun.Sanity`'s 49 witnesses are checked
+separately during pure-kernel verification, and the three standalone summary statements of
+`PaperDraft1` are audited in `VerifyDraft1.lean`). A clean audit must show ONLY Lean's 3 standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`,
+or any custom axiom.
 -/
 
 -- Sophie Germain & safe prime structure, modular laws, Löh Cunningham-chain bound,

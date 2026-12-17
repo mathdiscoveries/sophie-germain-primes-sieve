@@ -24,11 +24,11 @@ Unconditional kernel-verified number-theoretic foundations for the Sophie Germai
 `S_{2,1} = ∑_{p SG} 1/p`:
 
 1. Core definitions `IsSophieGermain`, `IsSafePrime`, and their equivalence `isSafePrime_iff`.
-2. Modular arithmetic laws (`known-results.md` Lemmas 1–3):
+2. Elementary modular arithmetic laws:
    - `sg_mod_three`, `sg_mod_six`, `safe_mod_twelve`, `isSafePrime_mod_twelve`,
    - general odd-prime exclusion `sg_general_mod`,
    - base-10 last-digit exclusions `sg_mod_five_eq_two`, `sg_mod_ten_ne_seven`, `sg_mod_ten`.
-3. Löh (1989) / `known-results.md` Lemma 4 — no infinite Cunningham chain of the first kind:
+3. Löh (1989) — no infinite Cunningham chain of the first kind:
    closed form `cunningham p k + 1 = 2 ^ k * (p + 1)`, Fermat's Little Theorem divisibility
    `p ∣ cunningham p (p - 1)`, and termination `cunningham_not_prime_at_pred`,
    `cunningham_chain_bounded`, `cunningham_chain_finite`.
@@ -83,7 +83,7 @@ theorem sg_odd_of_gt_two {p : ℕ} (h : IsSophieGermain p) (hp : 2 < p) : p % 2 
   · exact absurd rfl hne
   · exact hodd
 
-/-! ### 2. Modular Arithmetic Laws (`known-results.md` Lemmas 1–3) -/
+/-! ### 2. Elementary Modular Arithmetic Laws -/
 
 /-- Lemma 1: every Sophie Germain prime `p > 3` satisfies `p ≡ 2 (mod 3)`. -/
 theorem sg_mod_three {p : ℕ} (h : IsSophieGermain p) (hp : 3 < p) : p % 3 = 2 := by
@@ -334,13 +334,13 @@ theorem isSG_2 : IsSophieGermain 2 := by
 theorem isSG_11 : IsSophieGermain 11 := by
   exact ⟨by decide, by decide⟩
 
-/-- Hand-check false variant (`charter.md`): `7` is not a Sophie Germain prime (`15 = 3 * 5`). -/
+/-- Small non-example: `7` is not a Sophie Germain prime (`15 = 3 * 5`). -/
 theorem not_sg_7 : ¬ IsSophieGermain 7 := by
   intro h
   have h15 : ¬ Nat.Prime 15 := by decide
   exact h15 h.2
 
-/-- Hand-check false variant (`charter.md`): `13` is not a Sophie Germain prime (`27 = 3^3`). -/
+/-- Small non-example: `13` is not a Sophie Germain prime (`27 = 3^3`). -/
 theorem not_sg_13 : ¬ IsSophieGermain 13 := by
   intro h
   have h27 : ¬ Nat.Prime 27 := by decide
@@ -551,24 +551,24 @@ theorem sgCount_10 : sgCount 10 = 3 := by
   rw [← sgCountPow2Le_eq_sgCount (k := 4) (by decide)]
   decide
 
-/-- Exact Sophie Germain primes `≤ 100` (`charter.md` Plant P1). -/
+/-- Exact Sophie Germain primes `≤ 100`. -/
 theorem sgFinset_100 : sgFinset 100 = {2, 3, 5, 11, 23, 29, 41, 53, 83, 89} := by
   rw [sgFinset_eq_toFinset_sgListFast]
   decide
 
-/-- Exact count `π_{2,1}(100) = 10` (`charter.md` Plant P1). -/
+/-- Exact count `π_{2,1}(100) = 10`. -/
 theorem sgCount_100 : sgCount 100 = 10 := by
   rw [← sgCountPow2Le_eq_sgCount (k := 7) (by decide)]
   decide
 
-/-- Exact rational enclosure of `S_{2,1}(100)` matching `closeout.md` (`1.26874575999...`). -/
+/-- Exact rational enclosure of `S_{2,1}(100)` (`1.26874575999...`). -/
 theorem sgSumQ_100_enclosure :
     (126874575999 : ℚ) / 10 ^ 11 < sgSumQ 100 ∧ sgSumQ 100 < (126874576000 : ℚ) / 10 ^ 11 := by
   unfold sgSumQ
   rw [sgFinset_100]
   norm_num
 
-/-- Exact count `π_{2,1}(1000) = 37` (`charter.md` Plant P2, pure kernel, zero `native_decide`). -/
+/-- Exact count `π_{2,1}(1000) = 37` (pure kernel, zero `native_decide`). -/
 theorem sgCount_1000 : sgCount 1000 = 37 := by
   rw [← sgCountPow2Le_eq_sgCount (k := 10) (by decide)]
   decide
@@ -752,7 +752,7 @@ theorem prime_199999999999643 : Nat.Prime 199999999999643 := by
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl <;> decide
 
-/-- Unconditional certification of the `10^14` record checkpoint (`t2-1-reading.md` §2):
+/-- Unconditional certification of the `10^14` record checkpoint:
 `99,999,999,999,821` is a Sophie Germain prime `≤ 10 ^ 14`. -/
 theorem isSophieGermain_99999999999821 :
     IsSophieGermain 99999999999821 ∧ 99999999999821 ≤ 10 ^ 14 :=
@@ -812,7 +812,7 @@ theorem checkGapList_sound (base : ℕ) :
       have hidx : base + 6 * (i + 1 + j' + 1) = base + 6 * (i + (j' + 1) + 1) := by omega
       rwa [hidx] at hrec
 
-/-- Unconditional gap closure (`t2-1-reading.md` §2): no integer strictly between
+/-- Unconditional gap closure: no integer strictly between
 `99,999,999,999,821` and `10 ^ 14` is a Sophie Germain prime. Thus `99,999,999,999,821` is
 the exact largest Sophie Germain prime `≤ 10 ^ 14`. -/
 theorem largest_sg_le_10_pow_14 :

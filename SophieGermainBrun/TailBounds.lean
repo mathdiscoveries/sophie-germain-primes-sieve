@@ -21,8 +21,7 @@ import Mathlib.Tactic
 # Abel Summation, Exact Analytic Tail Integrals, Shift-1 Improvement, and `S_{2,1}` Enclosures
 
 Formalizes the analytic tail-bound machinery underlying Wagstaff (2021), Klyve (2007),
-Platt–Trudgian (2018), and the Sophie Germain pod's `t2_tail.py`, `t3_shift.py`, `t3_pt.py`,
-and `t3_stack.py`:
+Platt–Trudgian (2020; arXiv:1803.01925), and the companion archive tail certificates:
 
 1. Infinite Sophie Germain Brun constant `S21 = ∑' p, if IsSophieGermain p then 1 / p else 0`,
    monotonicity `sgSumR_le_S21`, and summability from uniform partial-sum bounds
@@ -200,7 +199,7 @@ theorem shift1_tail_le_of_pointwise_bound {X Y : ℕ} (hX : 1 ≤ X) (hXY : X �
     exact inv_sub_inv_succ_nonneg (le_trans hX hXk)
   · exact hg k (Finset.mem_Ico.mp hk).1 (Finset.mem_Ico.mp hk).2
 
-/-- Soundness of one upper-sum grid piece `[a, b)` in `t3_shift.py` / `t3_stack.py`:
+/-- Soundness of one upper-sum grid piece `[a, b)` for Shift-1 and stacked tail certificates:
 if `π(k) - π(X) ≤ G` on `[a, b)`, then the Abel contribution over `[a, b)` is at most
 `G * (1 / a - 1 / b)`. -/
 theorem shift1_monotone_grid_step {X a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) (G : ℝ)
@@ -289,7 +288,7 @@ theorem integral_inv_mul_log_sq {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
   simp only [one_div]
   ring
 
-/-- Exact FTC integral for one Klyve / Wagstaff Table-5 / Platt–Trudgian segment (`t2_tail.py`):
+/-- Exact FTC integral for one Klyve / Wagstaff Table-5 / Platt–Trudgian tail segment:
 `∫_a^b dt / (t * log t * (D + log t)) = (1/D) * log((log b * (log a + D)) / (log a * (log b + D)))`. -/
 theorem integral_klyve_segment {a b D : ℝ} (ha : 1 < a) (hab : a ≤ b) (hD : 0 < D) :
     ∫ t in a..b, (1 : ℝ) / (t * Real.log t * (D + Real.log t)) =
@@ -360,7 +359,7 @@ theorem klyve_segment_le_tail {a b D : ℝ} (ha : 1 < a) (hab : a ≤ b) (hD : 0
   nlinarith
 
 /-- Exact FTC integral for the `+ 2 √t` short-interval term in Riesel–Vaughan / Platt–Trudgian
-(`t3_pt.py`, `t3_stack.py`): `∫_a^b (2 √t / t^2) dt = 4 / √a - 4 / √b`. -/
+tail bounds: `∫_a^b (2 √t / t^2) dt = 4 / √a - 4 / √b`. -/
 theorem integral_two_sqrt_div_sq {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∫ t in a..b, (2 * Real.sqrt t) / t ^ 2 = 4 / Real.sqrt a - 4 / Real.sqrt b := by
   have hderiv : ∀ t ∈ Set.uIcc a b,
@@ -688,7 +687,7 @@ theorem fin_sum_sub_telescope :
     simp only [Fin.castSucc_zero, Fin.succ_last]
     ring
 
-/-- Multi-segment Klyve / Wagstaff Table-5 theorem (`t2_tail.py` general form):
+/-- Multi-segment Klyve / Wagstaff Table-5 tail-bound theorem (general form):
 for cutpoints `8 ≤ a 0 ≤ a 1 ≤ … ≤ a m` and positive `D 0, …, D m`, if `π_{2,1}(n)` obeys the
 Klyve bound with `D i` on `[a i, a (i + 1))` and `D m` on `[a m, ∞)`, then `S_{2,1}` is bounded
 above by `S(a 0) - π(a 0) / a 0` plus the exact sum of the `m` finite segment integrals and the
@@ -757,7 +756,7 @@ theorem sgBrun_le_of_klyve_segments {m : ℕ} (a : Fin (m + 1) → ℕ) (D : Fin
   linarith [htail_res.2]
 
 /-- Whole-sum ceiling with the Riesel–Vaughan / Platt–Trudgian `+ 2 √n` short-interval term
-(`t3_pt.py` line 23: `4 / √X`):
+(contributing `+ 4 / √X` to the tail):
 if `π_{2,1}(n) ≤ C * n / (log n * (D + log n)) + 2 * √n` for all `n ≥ X ≥ 8`, then `S_{2,1}`
 converges and `S_{2,1} ≤ S(X) - π(X)/X + (C / D) * log ((log X + D) / log X) + 4 / √X`. -/
 theorem sgBrun_le_of_platt_trudgian_single_segment {X : ℕ} {C D : ℝ}
@@ -919,9 +918,9 @@ theorem sgBrun_le_of_platt_trudgian_single_segment {X : ℕ} {C D : ℝ}
 
 /-! ### 5. Parameterized `10^14` Enclosures and Wagstaff (2021) Gap Comparison -/
 
-/-- Parameterized Landed Enclosure (`t2-1-reading.md` / `t2_tail.py`, Klyve Table 5):
-given summability of `S_{2,1}`, the `10^14` `sg_sieve.c` fixed-point sums `SF14, SC14`, and
-the `t2_tail.py` tail bound `S_{2,1} - S(10^14) ≤ 0.2919025`, proves both the 7-place enclosure
+/-- Parameterized Landed Enclosure (Riesel–Vaughan / Klyve Table-5 tail):
+given summability of `S_{2,1}`, the `10^14` bulk-sieve fixed-point sums `SF14, SC14`, and
+the landed tail bound `S_{2,1} - S(10^14) ≤ 0.2919025`, proves both the 7-place enclosure
 `1.4929175 < S_{2,1} < 1.7848201` and the 4-place enclosure `1.4929 < S_{2,1} < 1.7849`. -/
 theorem sophie_germain_enclosure_landed
     (hsum : Summable sgTerm)
@@ -944,8 +943,8 @@ theorem sophie_germain_enclosure_landed
     lt_of_lt_of_le hlo7 (le_trans hdec1 (le_trans hfp1 hlo))
   refine ⟨⟨hS_lo7, by linarith⟩, ⟨lt_of_le_of_lt hlo4 hS_lo7, by linarith⟩⟩
 
-/-- Parameterized Non-Shifted Platt–Trudgian Enclosure (`t3_pt.py`):
-given summability, the `10^14` fixed-point sums, and the `t3_pt.py` tail bound
+/-- Parameterized Non-Shifted Platt–Trudgian Enclosure:
+given summability, the `10^14` fixed-point sums, and the non-shifted Platt–Trudgian tail bound
 `S_{2,1} - S(10^14) ≤ 0.2899754`, proves `1.4929175 < S_{2,1} < 1.7828930` and
 `1.4929 < S_{2,1} < 1.7829`. -/
 theorem sophie_germain_enclosure_pt_nonshifted
@@ -969,9 +968,9 @@ theorem sophie_germain_enclosure_pt_nonshifted
     lt_of_lt_of_le hlo7 (le_trans hdec1 (le_trans hfp1 hlo))
   refine ⟨⟨hS_lo7, by linarith⟩, ⟨lt_of_le_of_lt hlo4 hS_lo7, by linarith⟩⟩
 
-/-- Parameterized Shift-1 Enclosure (`t3-shift-1.md` / `t3_shift.py`, Klyve Lemma 3.3 intervals):
-given summability, the `10^14` fixed-point sums, and the `t3_shift.py` tail bound
-`S_{2,1} - S(10^14) ≤ 0.2855499`, proves `1.4929175 < S_{2,1} < 1.7784675` and
+/-- Parameterized Shift-1 Enclosure (Riesel–Vaughan (1983, Lemma 5, eq. (3.20), p. 54) /
+Wagstaff (2021, Theorem 2) intervals): given summability, the `10^14` fixed-point sums, and the
+Shift-1 tail bound `S_{2,1} - S(10^14) ≤ 0.2855499`, proves `1.4929175 < S_{2,1} < 1.7784675` and
 `1.4929 < S_{2,1} < 1.7785`. -/
 theorem sophie_germain_enclosure_shift1
     (hsum : Summable sgTerm)
@@ -994,9 +993,9 @@ theorem sophie_germain_enclosure_shift1
     lt_of_lt_of_le hlo7 (le_trans hdec1 (le_trans hfp1 hlo))
   refine ⟨⟨hS_lo7, by linarith⟩, ⟨lt_of_le_of_lt hlo4 hS_lo7, by linarith⟩⟩
 
-/-- Parameterized Headline Stacked Enclosure (`closeout.md` §5 / `t3_stack.py`, Shift-1 +
+/-- Parameterized Headline Stacked Enclosure (Shift-1 +
 Riesel–Vaughan (3.20) in Platt–Trudgian form):
-given summability, the `10^14` fixed-point sums, and the `t3_stack.py` tail bound
+given summability, the `10^14` fixed-point sums, and the stacked tail bound
 `S_{2,1} - S(10^14) ≤ 0.2838127`, proves `1.4929175 < S_{2,1} < 1.7767303` and
 `1.4929 < S_{2,1} < 1.7768`. -/
 theorem sophie_germain_enclosure_pt
