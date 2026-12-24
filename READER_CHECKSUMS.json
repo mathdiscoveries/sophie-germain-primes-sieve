@@ -1291,14 +1291,6 @@
       "reader_sha256": "96008335dbdc458b32f157f3cb3a1f11bc46ea3d8b5fe7b14e5acf4fa12b3dd4",
       "reader_lines": 117,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "seat-receipts/blind-p2-20261209T035837Z.json",
-      "source_sha256": "bb027a3cf60c752a93ee19e83d0be2b66aa3d8a1c5e315693c95a39e5aff3db8",
-      "source_lines": 35,
-      "reader_sha256": "6e90d90b26e1a06cdd4281d2d05fc55cf685e51c6cd45625a9a5d456db937956",
-      "reader_lines": 31,
-      "summary": "standalone reader metadata export; relative paths normalized"
     }
   ]
 }
