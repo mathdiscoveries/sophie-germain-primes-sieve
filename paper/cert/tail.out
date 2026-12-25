@@ -1,0 +1,13 @@
+check A (absorption): 22 rows, least ratio right/left 1.0400: holds
+known answer at 10^13: upper 1.802636689 against the printed 1.8026367: passes
+false variant (D from the key above): upper 1.802394731: fails, as it must
+x0 = 100000000000000, pi(x0) = 132822315652
+S(x0) in [1.4929175838939786984992, 1.4929175838939787001757]
+tail, direct closed form from x0: 0.2919024432
+upper end, direct closed form: 1.7848201
+grid: step 1e-4, 793110 pieces, closed form from t = 55405392168118208386976052506749723 (log t >= 79.9999)
+grid check: direct upper sum 0.2919103165 >= closed form 0.2919024432: holds
+unconditional (direct and interval): tail <= 0.2855498448; S < 1.7784675 (7 places), S < 1.7785 (4 places)
+under hypothesis H: tail <= 0.2838126180; S < 1.7767303 (7 places), S < 1.7768 (4 places)
+lower end: S > 1.4929175 (7 places), S > 1.4929 (4 places)
+TAIL CHECK: PASS

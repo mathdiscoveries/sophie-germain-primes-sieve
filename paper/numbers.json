@@ -1,0 +1,817 @@
+{
+  "checks": [
+    {
+      "detail": "count=1171",
+      "name": "box1_matches_independent",
+      "ok": true
+    },
+    {
+      "detail": "16 common rows",
+      "name": "sieve_tables_consistent",
+      "ok": true
+    },
+    {
+      "detail": "16 checkpoints verified",
+      "name": "pratt_and_gap_certs_valid",
+      "ok": true
+    },
+    {
+      "detail": "A=16 B=24 LA=12 LB=10 gap=29",
+      "name": "table_row_counts_exact",
+      "ok": true
+    },
+    {
+      "detail": "1.476946485124 == 1.476946485124",
+      "name": "checkpoint_12dp_det_1e10",
+      "ok": true
+    },
+    {
+      "detail": "1.482013752317 == 1.482013752317",
+      "name": "checkpoint_12dp_det_1e11",
+      "ok": true
+    },
+    {
+      "detail": "1.486246658751 == 1.486246658751",
+      "name": "checkpoint_12dp_det_1e12",
+      "ok": true
+    },
+    {
+      "detail": "1.489835792404 == 1.489835792404",
+      "name": "checkpoint_12dp_det_1e13",
+      "ok": true
+    },
+    {
+      "detail": "1.492917583893 == 1.492917583893",
+      "name": "checkpoint_12dp_det_1e14",
+      "ok": true
+    },
+    {
+      "detail": "12/14 exact 9dp matches with Wagstaff Table 1",
+      "name": "wagstaff_9dp_comparison",
+      "ok": true
+    },
+    {
+      "detail": "Challenge.SF14 == Table A SF14",
+      "name": "lean_sf14_matches",
+      "ok": true
+    },
+    {
+      "detail": "Challenge.SC14 == Table A SC14",
+      "name": "lean_sc14_matches",
+      "ok": true
+    },
+    {
+      "detail": "<= 0.2919024432",
+      "name": "lean_landed_tail_rational",
+      "ok": true
+    },
+    {
+      "detail": "<= 0.2855498448",
+      "name": "lean_shift1_tail_rational",
+      "ok": true
+    },
+    {
+      "detail": "<= 0.2838126177",
+      "name": "lean_stacked_tail_rational",
+      "ok": true
+    },
+    {
+      "detail": "22 == 22",
+      "name": "rv_rows_count_22",
+      "ok": true
+    },
+    {
+      "detail": "S(10^14) > 1.4929175 > 1.4929",
+      "name": "strict_lower_7_4",
+      "ok": true
+    },
+    {
+      "detail": "landed < 1.7848201 < 1.7849",
+      "name": "strict_upper_landed",
+      "ok": true
+    },
+    {
+      "detail": "shift1 < 1.7784675 < 1.7785",
+      "name": "strict_upper_shift1",
+      "ok": true
+    },
+    {
+      "detail": "stacked < 1.7767303 < 1.7768",
+      "name": "strict_upper_stacked",
+      "ok": true
+    },
+    {
+      "detail": "py=0.2838126180 vs lean=0.2838126177",
+      "name": "py_lean_stacked_tail_close",
+      "ok": true
+    },
+    {
+      "detail": "log y \u2248 84.10",
+      "name": "rv_crossover_beyond_e80",
+      "ok": true
+    },
+    {
+      "detail": "22267.541275",
+      "name": "pt_a8_formula_lt_upper",
+      "ok": true
+    },
+    {
+      "detail": "27.6335977422",
+      "name": "pt_a9_formula_gt_printed",
+      "ok": true
+    },
+    {
+      "detail": "shift_ub=6.025e-10, margin=3.498e-06",
+      "name": "pt_a8_tail_shift_lt_1e9",
+      "ok": true
+    },
+    {
+      "detail": "bad_lines=0",
+      "name": "axioms_standard_only",
+      "ok": true
+    },
+    {
+      "detail": "209 == receipt",
+      "name": "lean_verify_count_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": "3/3",
+      "name": "lean_main_all_verified",
+      "ok": true
+    },
+    {
+      "detail": "gain=1.493938062",
+      "name": "oeis_gain_gt_1493938",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "oeis_a15",
+      "note": "input_param: OEIS A092816 uncertified a(15)",
+      "raw": "1153300805211"
+    },
+    {
+      "key": "pt_a9pre_cited",
+      "note": "input_param: Platt-Trudgian (2018) Section 4.2 A9 base constant 24.09391",
+      "raw": "24.09391"
+    },
+    {
+      "key": "pt_c25_cited",
+      "note": "input_param: Platt-Trudgian (2018) Lemma 1 bound c(2/5) < 1.0503",
+      "raw": "1.0503"
+    },
+    {
+      "key": "pt_hm25_cited",
+      "note": "input_param: Platt-Trudgian (2018) Lemma 4 bound H(-2/5) < 950.05",
+      "raw": "950.05"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "checkpoint_table": "$10^{10}$ & $26{,}569{,}515$ & $1.476946485124$ \\\\\n$10^{11}$ & $218{,}116{,}524$ & $1.482013752317$ \\\\\n$10^{12}$ & $1{,}822{,}848{,}478$ & $1.486246658751$ \\\\\n$10^{13}$ & $15{,}462{,}601{,}989$ & $1.489835792404$ \\\\\n$10^{14}$ & $132{,}822{,}315{,}652$ & $1.492917583893$ \\\\",
+    "rv_table": "24 & 0.97 & 48 & 8.2054 \\\\\n25 & 2.31 & 60 & 8.302 \\\\\n26 & 3.40 & 82 & 8.3503 \\\\\n27 & 4.28 & 100 & 8.3708 \\\\\n28 & 5.00 & 127 & 8.3905 \\\\\n29 & 5.58 & 147 & 8.4004 \\\\\n31 & 6.45 & 174 & 8.4102 \\\\\n34 & 7.24 & 214 & 8.4201 \\\\\n36 & 7.56 & 278 & 8.4301 \\\\\n42 & 8.04 & 396 & 8.44004 \\\\\n44 & 8.11 & 690 & 8.45001 \\\\"
+  },
+  "values": {
+    "absorb_min_ratio": {
+      "auxiliary": false,
+      "key": "absorb_min_ratio",
+      "note": "Minimum Riesel-Vaughan vs D(L) absorption ratio",
+      "ratio": null,
+      "raw": "1.0400",
+      "tex": "1.0400",
+      "word": null
+    },
+    "box_count": {
+      "auxiliary": false,
+      "key": "box_count",
+      "note": "SG prime count up to 10^5 from Box 1",
+      "ratio": null,
+      "raw": "1171",
+      "tex": "1171",
+      "word": "one thousand one hundred seventy-one"
+    },
+    "box_diff_ok": {
+      "auxiliary": true,
+      "key": "box_diff_ok",
+      "note": "Box 1 C_N - F_N == pi(N) - 1",
+      "ratio": null,
+      "raw": "True",
+      "tex": "True",
+      "word": null
+    },
+    "box_prefix_10": {
+      "auxiliary": false,
+      "key": "box_prefix_10",
+      "note": "floor(10^10 * S(10^5)) from Box 1",
+      "ratio": null,
+      "raw": "14222430215",
+      "tex": "14{,}222{,}430{,}215",
+      "word": null
+    },
+    "common_checkpoints": {
+      "auxiliary": true,
+      "key": "common_checkpoints",
+      "note": "Common checkpoints in both sieve tables",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "cond_width": {
+      "auxiliary": false,
+      "key": "cond_width",
+      "note": "Width of Proposition 3 4-place interval",
+      "ratio": null,
+      "raw": "0.2839",
+      "tex": "0.2839",
+      "word": null
+    },
+    "crossover_log_y": {
+      "auxiliary": false,
+      "key": "crossover_log_y",
+      "note": "Logarithmic crossover where shifted RV reaches landed RV",
+      "ratio": null,
+      "raw": "84.1",
+      "tex": "84.1",
+      "word": null
+    },
+    "crossover_y_tex": {
+      "auxiliary": false,
+      "key": "crossover_y_tex",
+      "note": "Approximate y = exp(crossover_log_y) crossover",
+      "ratio": null,
+      "raw": "3.3 \\times 10^{36}",
+      "tex": "3.3 \\times 10^{36}",
+      "word": null
+    },
+    "encl_landed_hi_4": {
+      "auxiliary": false,
+      "key": "encl_landed_hi_4",
+      "note": "4-place landed upper bound",
+      "ratio": null,
+      "raw": "1.7849",
+      "tex": "1.7849",
+      "word": null
+    },
+    "encl_landed_hi_7": {
+      "auxiliary": false,
+      "key": "encl_landed_hi_7",
+      "note": "7-place landed upper bound",
+      "ratio": null,
+      "raw": "1.7848201",
+      "tex": "1.7848201",
+      "word": null
+    },
+    "encl_lo_4": {
+      "auxiliary": false,
+      "key": "encl_lo_4",
+      "note": "4-place strict lower bound on S_{2,1}",
+      "ratio": null,
+      "raw": "1.4929",
+      "tex": "1.4929",
+      "word": null
+    },
+    "encl_lo_7": {
+      "auxiliary": false,
+      "key": "encl_lo_7",
+      "note": "7-place strict lower bound on S_{2,1}",
+      "ratio": null,
+      "raw": "1.4929175",
+      "tex": "1.4929175",
+      "word": null
+    },
+    "encl_shift1_hi_4": {
+      "auxiliary": false,
+      "key": "encl_shift1_hi_4",
+      "note": "4-place Shift-1 upper bound",
+      "ratio": null,
+      "raw": "1.7785",
+      "tex": "1.7785",
+      "word": null
+    },
+    "encl_shift1_hi_7": {
+      "auxiliary": false,
+      "key": "encl_shift1_hi_7",
+      "note": "7-place Shift-1 upper bound",
+      "ratio": null,
+      "raw": "1.7784675",
+      "tex": "1.7784675",
+      "word": null
+    },
+    "encl_stacked_hi_4": {
+      "auxiliary": false,
+      "key": "encl_stacked_hi_4",
+      "note": "4-place stacked upper bound under H",
+      "ratio": null,
+      "raw": "1.7768",
+      "tex": "1.7768",
+      "word": null
+    },
+    "encl_stacked_hi_7": {
+      "auxiliary": false,
+      "key": "encl_stacked_hi_7",
+      "note": "7-place stacked upper bound under H",
+      "ratio": null,
+      "raw": "1.7767303",
+      "tex": "1.7767303",
+      "word": null
+    },
+    "gap_witnesses_14": {
+      "auxiliary": true,
+      "key": "gap_witnesses_14",
+      "note": "5-mod-6 gap witnesses above largest SG prime <= 10^14",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "h_seg_count": {
+      "auxiliary": false,
+      "key": "h_seg_count",
+      "note": "Region III Hypothesis H segment count in Lean",
+      "ratio": null,
+      "raw": "324",
+      "tex": "324",
+      "word": "three hundred twenty-four"
+    },
+    "largest_safe_14": {
+      "auxiliary": false,
+      "key": "largest_safe_14",
+      "note": "Matching safe prime 2p+1",
+      "ratio": null,
+      "raw": "199999999999643",
+      "tex": "199{,}999{,}999{,}999{,}643",
+      "word": null
+    },
+    "largest_sg_14": {
+      "auxiliary": false,
+      "key": "largest_sg_14",
+      "note": "Largest SG prime <= 10^14",
+      "ratio": null,
+      "raw": "99999999999821",
+      "tex": "99{,}999{,}999{,}999{,}821",
+      "word": null
+    },
+    "lean_compared_ratio": {
+      "auxiliary": false,
+      "key": "lean_compared_ratio",
+      "note": "Compared Palomar theorems verified in Lean",
+      "ratio": "9/9",
+      "raw": "9/9",
+      "tex": "9/9",
+      "word": null
+    },
+    "lean_pt_a8": {
+      "auxiliary": false,
+      "key": "lean_pt_a8",
+      "note": "Value of ptA8 in TailCert.lean",
+      "ratio": null,
+      "raw": "22267.55",
+      "tex": "22267.55",
+      "word": null
+    },
+    "lean_pt_a9": {
+      "auxiliary": false,
+      "key": "lean_pt_a9",
+      "note": "Value of ptA9 in TailCert.lean",
+      "ratio": null,
+      "raw": "27.6336",
+      "tex": "27.6336",
+      "word": null
+    },
+    "lean_sanity_decls": {
+      "auxiliary": false,
+      "key": "lean_sanity_decls",
+      "note": "Sanity checks in Sanity.lean",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "lean_verified_decls": {
+      "auxiliary": false,
+      "key": "lean_verified_decls",
+      "note": "Verified theorems in axioms.out",
+      "ratio": null,
+      "raw": "209",
+      "tex": "209",
+      "word": "two hundred nine"
+    },
+    "local_a_rows": {
+      "auxiliary": true,
+      "key": "local_a_rows",
+      "note": "Local replay A rows (to 10^12)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "local_b_rows": {
+      "auxiliary": true,
+      "key": "local_b_rows",
+      "note": "Local replay B rows (to 10^10)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "oeis_a15": {
+      "auxiliary": true,
+      "key": "oeis_a15",
+      "note": "input_param: OEIS A092816 uncertified a(15)",
+      "ratio": null,
+      "raw": "1153300805211",
+      "tex": "1{,}153{,}300{,}805{,}211",
+      "word": null
+    },
+    "oeis_excess_14_15": {
+      "auxiliary": false,
+      "key": "oeis_excess_14_15",
+      "note": "Reported SG primes in (10^14, 10^15] from OEIS A092816",
+      "ratio": null,
+      "raw": "1020478489559",
+      "tex": "1{,}020{,}478{,}489{,}559",
+      "word": null
+    },
+    "oeis_gain_lo_6": {
+      "auxiliary": false,
+      "key": "oeis_gain_lo_6",
+      "note": "6-place count-only lower bound if OEIS A092816 a(15) is assumed",
+      "ratio": null,
+      "raw": "1.493938",
+      "tex": "1.493938",
+      "word": null
+    },
+    "our_1e13_9dp": {
+      "auxiliary": false,
+      "key": "our_1e13_9dp",
+      "note": "Our 9-place S(10^13)",
+      "ratio": null,
+      "raw": "1.489835792",
+      "tex": "1.489835792",
+      "word": null
+    },
+    "our_1e3_9dp": {
+      "auxiliary": false,
+      "key": "our_1e3_9dp",
+      "note": "Our 9-place S(10^3)",
+      "ratio": null,
+      "raw": "1.350207372",
+      "tex": "1.350207372",
+      "word": null
+    },
+    "pi_10_14": {
+      "auxiliary": false,
+      "key": "pi_10_14",
+      "note": "Verified SG prime count up to 10^14",
+      "ratio": null,
+      "raw": "132822315652",
+      "tex": "132{,}822{,}315{,}652",
+      "word": null
+    },
+    "pratt_certs_count": {
+      "auxiliary": true,
+      "key": "pratt_certs_count",
+      "note": "Pratt + gap checkpoint certificates",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "pt_a8_formula": {
+      "auxiliary": false,
+      "key": "pt_a8_formula",
+      "note": "Upward 4-place upper bound on 16 C c(2/5) H(-2/5) rho^(1/5)",
+      "ratio": null,
+      "raw": "22267.5413",
+      "tex": "22267.5413",
+      "word": null
+    },
+    "pt_a9_formula": {
+      "auxiliary": false,
+      "key": "pt_a9_formula",
+      "note": "Upward 7-place upper bound on 24.09391 rho^(1/2)",
+      "ratio": null,
+      "raw": "27.6335978",
+      "tex": "27.6335978",
+      "word": null
+    },
+    "pt_a9pre_cited": {
+      "auxiliary": true,
+      "key": "pt_a9pre_cited",
+      "note": "input_param: Platt-Trudgian (2018) Section 4.2 A9 base constant 24.09391",
+      "ratio": null,
+      "raw": "24.09391",
+      "tex": "24.09391",
+      "word": null
+    },
+    "pt_c25_cited": {
+      "auxiliary": true,
+      "key": "pt_c25_cited",
+      "note": "input_param: Platt-Trudgian (2018) Lemma 1 bound c(2/5) < 1.0503",
+      "ratio": null,
+      "raw": "1.0503",
+      "tex": "1.0503",
+      "word": null
+    },
+    "pt_df_e24_tex": {
+      "auxiliary": false,
+      "key": "pt_df_e24_tex",
+      "note": "Delta F(e^24) when A8 increases by 0.01",
+      "ratio": null,
+      "raw": "3.43 \\times 10^{-6}",
+      "tex": "3.43 \\times 10^{-6}",
+      "word": null
+    },
+    "pt_df_x0_tex": {
+      "auxiliary": false,
+      "key": "pt_df_x0_tex",
+      "note": "Delta F(10^14) when A8 increases by 0.01",
+      "ratio": null,
+      "raw": "4.92 \\times 10^{-7}",
+      "tex": "4.92 \\times 10^{-7}",
+      "word": null
+    },
+    "pt_f_e24": {
+      "auxiliary": false,
+      "key": "pt_f_e24",
+      "note": "Platt-Trudgian F(e^24)",
+      "ratio": null,
+      "raw": "0.7515",
+      "tex": "0.7515",
+      "word": null
+    },
+    "pt_f_x0": {
+      "auxiliary": false,
+      "key": "pt_f_x0",
+      "note": "Platt-Trudgian F(10^14)",
+      "ratio": null,
+      "raw": "7.379",
+      "tex": "7.379",
+      "word": null
+    },
+    "pt_hm25_cited": {
+      "auxiliary": true,
+      "key": "pt_hm25_cited",
+      "note": "input_param: Platt-Trudgian (2018) Lemma 4 bound H(-2/5) < 950.05",
+      "ratio": null,
+      "raw": "950.05",
+      "tex": "950.05",
+      "word": null
+    },
+    "pt_tail_shift_ub_tex": {
+      "auxiliary": false,
+      "key": "pt_tail_shift_ub_tex",
+      "note": "Rigorous Riemann-majorant upper bound on integrated tail shift for 0.01 A8 bump",
+      "ratio": null,
+      "raw": "6.03 \\times 10^{-10}",
+      "tex": "6.03 \\times 10^{-10}",
+      "word": null
+    },
+    "py_grid_pieces": {
+      "auxiliary": false,
+      "key": "py_grid_pieces",
+      "note": "Python cert/tail.py geometric grid pieces",
+      "ratio": null,
+      "raw": "793110",
+      "tex": "793{,}110",
+      "word": "seven hundred ninety-three thousand one hundred ten"
+    },
+    "py_tail_stacked_val": {
+      "auxiliary": false,
+      "key": "py_tail_stacked_val",
+      "note": "Python D(L) stacked tail upper bound under H (outward A8)",
+      "ratio": null,
+      "raw": "0.2838126180",
+      "tex": "0.2838126180",
+      "word": null
+    },
+    "rv_rows_count": {
+      "auxiliary": true,
+      "key": "rv_rows_count",
+      "note": "Row count in Riesel-Vaughan p. 54 table",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "s14_b_hi_22": {
+      "auxiliary": false,
+      "key": "s14_b_hi_22",
+      "note": "22-place upper bound on S(10^14) from Table B",
+      "ratio": null,
+      "raw": "1.4929175838939786994039",
+      "tex": "1.4929175838939786994039",
+      "word": null
+    },
+    "s14_b_lo_22": {
+      "auxiliary": false,
+      "key": "s14_b_lo_22",
+      "note": "22-place lower bound on S(10^14) from Table B",
+      "ratio": null,
+      "raw": "1.4929175838939786992710",
+      "tex": "1.4929175838939786992710",
+      "word": null
+    },
+    "s14_hi_22": {
+      "auxiliary": false,
+      "key": "s14_hi_22",
+      "note": "22-place upper bound on S(10^14) from Table A",
+      "ratio": null,
+      "raw": "1.4929175838939787001757",
+      "tex": "1.4929175838939787001757",
+      "word": null
+    },
+    "s14_lo_22": {
+      "auxiliary": false,
+      "key": "s14_lo_22",
+      "note": "22-place lower bound on S(10^14) from Table A",
+      "ratio": null,
+      "raw": "1.4929175838939786984992",
+      "tex": "1.4929175838939786984992",
+      "word": null
+    },
+    "sc14": {
+      "auxiliary": false,
+      "key": "sc14",
+      "note": "Table A scaled ceil sum C_{10^14}",
+      "ratio": null,
+      "raw": "118281116957155007645060789394",
+      "tex": "118281116957155007645060789394",
+      "word": null
+    },
+    "sf14": {
+      "auxiliary": false,
+      "key": "sf14",
+      "note": "Table A scaled floor sum F_{10^14}",
+      "ratio": null,
+      "raw": "118281116957155007512238473743",
+      "tex": "118281116957155007512238473743",
+      "word": null
+    },
+    "shift1_width": {
+      "auxiliary": false,
+      "key": "shift1_width",
+      "note": "Width of Theorem 1 4-place interval",
+      "ratio": null,
+      "raw": "0.2856",
+      "tex": "0.2856",
+      "word": null
+    },
+    "shift_pieces_count": {
+      "auxiliary": false,
+      "key": "shift_pieces_count",
+      "note": "Lean Shift-1 Abel certificate piece count",
+      "ratio": null,
+      "raw": "101",
+      "tex": "101",
+      "word": "one hundred one"
+    },
+    "shift_y_max_tex": {
+      "auxiliary": false,
+      "key": "shift_y_max_tex",
+      "note": "End offset of Shift-1 piece certificate",
+      "ratio": null,
+      "raw": "1.29 \\times 10^{19}",
+      "tex": "1.29 \\times 10^{19}",
+      "word": null
+    },
+    "sieve_a_secs": {
+      "auxiliary": false,
+      "key": "sieve_a_secs",
+      "note": "Recorded Table A 10^14 elapsed seconds",
+      "ratio": null,
+      "raw": "6168.414",
+      "tex": "6168.414",
+      "word": null
+    },
+    "sieve_b_secs": {
+      "auxiliary": false,
+      "key": "sieve_b_secs",
+      "note": "Recorded Table B 10^14 elapsed seconds",
+      "ratio": null,
+      "raw": "21405.549",
+      "tex": "21405.549",
+      "word": null
+    },
+    "stack_margin_tex": {
+      "auxiliary": false,
+      "key": "stack_margin_tex",
+      "note": "Outward floor lower bound on margin between Lean stacked certificate sum and 0.2838126177",
+      "ratio": null,
+      "raw": "3.49 \\times 10^{-6}",
+      "tex": "3.49 \\times 10^{-6}",
+      "word": null
+    },
+    "stack_pieces_count": {
+      "auxiliary": false,
+      "key": "stack_pieces_count",
+      "note": "Lean Stacked Abel certificate piece count",
+      "ratio": null,
+      "raw": "1227",
+      "tex": "1227",
+      "word": "one thousand two hundred twenty-seven"
+    },
+    "stack_t_max_tex": {
+      "auxiliary": false,
+      "key": "stack_t_max_tex",
+      "note": "Region III threshold T for stacked certificate",
+      "ratio": null,
+      "raw": "5.54 \\times 10^{34}",
+      "tex": "5.54 \\times 10^{34}",
+      "word": null
+    },
+    "table_a_rows": {
+      "auxiliary": true,
+      "key": "table_a_rows",
+      "note": "Table A checkpoint row count",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "table_b_rows": {
+      "auxiliary": true,
+      "key": "table_b_rows",
+      "note": "Table B checkpoint row count",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "tail_landed_val": {
+      "auxiliary": false,
+      "key": "tail_landed_val",
+      "note": "Landed tail upper bound",
+      "ratio": null,
+      "raw": "0.2919024432",
+      "tex": "0.2919024432",
+      "word": null
+    },
+    "tail_shift1_val": {
+      "auxiliary": false,
+      "key": "tail_shift1_val",
+      "note": "Shift-1 tail upper bound",
+      "ratio": null,
+      "raw": "0.2855498448",
+      "tex": "0.2855498448",
+      "word": null
+    },
+    "tail_stacked_val": {
+      "auxiliary": false,
+      "key": "tail_stacked_val",
+      "note": "Lean stacked tail upper bound under H",
+      "ratio": null,
+      "raw": "0.2838126177",
+      "tex": "0.2838126177",
+      "word": null
+    },
+    "wagstaff_false_var": {
+      "auxiliary": false,
+      "key": "wagstaff_false_var",
+      "note": "Invalid D-from-next-row variant",
+      "ratio": null,
+      "raw": "1.802394731",
+      "tex": "1.802394731",
+      "word": null
+    },
+    "wagstaff_matches": {
+      "auxiliary": false,
+      "key": "wagstaff_matches",
+      "note": "Exact 9-place matches out of 14 Wagstaff Table 1 entries",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "wagstaff_repro_hi": {
+      "auxiliary": false,
+      "key": "wagstaff_repro_hi",
+      "note": "Reproduced Wagstaff 10^13 upper end",
+      "ratio": null,
+      "raw": "1.802636689",
+      "tex": "1.802636689",
+      "word": null
+    },
+    "wagstaff_total": {
+      "auxiliary": false,
+      "key": "wagstaff_total",
+      "note": "Total Wagstaff Table 1 comparison points",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "wagstaff_width": {
+      "auxiliary": false,
+      "key": "wagstaff_width",
+      "note": "Width of Wagstaff 4-place interval",
+      "ratio": null,
+      "raw": "0.3129",
+      "tex": "0.3129",
+      "word": null
+    }
+  }
+}

@@ -1,0 +1,3322 @@
+{
+  "schema_version": 2,
+  "paper_title": "Bounds on the Sum of Reciprocals of Sophie Germain Primes from a Partial Sum to \\texorpdfstring{$10^{14}$}{10\\textasciicircum 14}",
+  "human_referee_status": "pending",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "SophieGermainBrun",
+    "root_module": "SophieGermainBrun",
+    "verify_file": "SophieGermainBrun/Verify.lean",
+    "axioms_out": "SophieGermainBrun/axioms.out",
+    "receipt_json": "SophieGermainBrun/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "SophieGermainBrun.lean": "2fee7a430a77d153ea49fe13417e7f4a2d33921ebc7e26016336255cca1eb81c",
+      "SophieGermainBrun/Compared.lean": "20e8322b131c8b72e91ee47e11a1a561413b4f0386dcb16476b44ef18e95d6cd",
+      "SophieGermainBrun/FixedPoint.lean": "a23a2e0f272e8905ebbcbdd95be56264259f53b57c4eaa2251ea3757ea68313c",
+      "SophieGermainBrun/Hypotheses.lean": "fbd31f6517876a270e9b3fc82c31a002ef704d97f9381252727dec0709937181",
+      "SophieGermainBrun/Primes.lean": "790ceb6fa6c9c0367a6ae3cf51fef6d7e4d82e5a7e4f761831ec328b32d9eecf",
+      "SophieGermainBrun/TailAnalytic.lean": "fd959ff992a09b57eae02c928212a1de80299d97ed99f97ea22b55b951c99cdb",
+      "SophieGermainBrun/TailBounds.lean": "c4ec139db3268bc1eccdfa64af9b6854d782bb07ee417b460f75f7067631b2cb",
+      "SophieGermainBrun/TailBoundsEndToEnd.lean": "7de9e8ae35f80e565987a35b894907b94337e3bf5b9946709f720b60421e039d",
+      "SophieGermainBrun/TailCert.lean": "e8b0b1ae2b0c56e2d2d0668bb7963a05a3b2169c1aff7674ceb7c622a81f5ee7",
+      "SophieGermainBrun/TailCertShiftData.lean": "3620655c7a79b25a86223b29ccedc2d87d6c1aca94a13cae392f023c343a1d59",
+      "SophieGermainBrun/TailCertSound.lean": "2d1b0b2f4e50f07db1ae8ce9df2ffafa777f09df86b8ae70828aa4a8a030f4b0",
+      "SophieGermainBrun/TailCertStackData.lean": "eb58f136e9394bc110845e75a4e3d803c862e789616deb4944c7d0d8ee2b35d0",
+      "SophieGermainBrun/TailDecide.lean": "80554186c0e2d9977cc1972ed24b66d28d68ffc25a671e86fbf8a4924a3f201f"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "lakefile_stanzas": "f37aa0047a03d9049cbf675f4741478e3cd6b8e1886d92e0ea6e03d58e572aef"
+    },
+    "closure_code_signatures": {
+      "SophieGermainBrun.lean": {
+        "code_sha256": "2f434735803e7d1f6beaf3d4c7f8a189070205e66ebee6b6163d1af1aafdd89a",
+        "code_lines": 13,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/Compared.lean": {
+        "code_sha256": "e51023b92587cacce2b10c7423a4a32e517abace2e2568405218087a3ad9ad6f",
+        "code_lines": 93,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            42,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            72,
+            false,
+            "decl_doc"
+          ],
+          [
+            75,
+            false,
+            "decl_doc"
+          ],
+          [
+            79,
+            false,
+            "decl_doc"
+          ],
+          [
+            83,
+            false,
+            "decl_doc"
+          ],
+          [
+            87,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/FixedPoint.lean": {
+        "code_sha256": "1ef1f7e31ed330e3ae6b21c875ad8be628e5d1ef0e0b53d356b0fec220a116e6",
+        "code_lines": 150,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            104,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            115,
+            false,
+            "mod_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            120,
+            false,
+            "decl_doc"
+          ],
+          [
+            125,
+            false,
+            "decl_doc"
+          ],
+          [
+            130,
+            false,
+            "decl_doc"
+          ],
+          [
+            135,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            138,
+            false,
+            "decl_doc"
+          ],
+          [
+            140,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/Hypotheses.lean": {
+        "code_sha256": "599adcb879abd92bd71b4f1f4edeec8b3f07e00bc314dbaad096a270f3377795",
+        "code_lines": 23,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/Primes.lean": {
+        "code_sha256": "b4e32fd330f589968a474500cb4c5398625f500a4fa4a1dcc3587b4b2e236d4e",
+        "code_lines": 619,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            28,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "mod_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            58,
+            false,
+            "decl_doc"
+          ],
+          [
+            72,
+            false,
+            "decl_doc"
+          ],
+          [
+            75,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ],
+          [
+            90,
+            false,
+            "mod_doc"
+          ],
+          [
+            90,
+            false,
+            "decl_doc"
+          ],
+          [
+            93,
+            false,
+            "decl_doc"
+          ],
+          [
+            99,
+            false,
+            "decl_doc"
+          ],
+          [
+            105,
+            false,
+            "decl_doc"
+          ],
+          [
+            122,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "decl_doc"
+          ],
+          [
+            147,
+            false,
+            "mod_doc"
+          ],
+          [
+            147,
+            false,
+            "decl_doc"
+          ],
+          [
+            149,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "decl_doc"
+          ],
+          [
+            153,
+            false,
+            "decl_doc"
+          ],
+          [
+            155,
+            false,
+            "decl_doc"
+          ],
+          [
+            162,
+            false,
+            "decl_doc"
+          ],
+          [
+            166,
+            false,
+            "decl_doc"
+          ],
+          [
+            168,
+            false,
+            "decl_doc"
+          ],
+          [
+            191,
+            false,
+            "decl_doc"
+          ],
+          [
+            201,
+            false,
+            "decl_doc"
+          ],
+          [
+            212,
+            false,
+            "decl_doc"
+          ],
+          [
+            216,
+            false,
+            "decl_doc"
+          ],
+          [
+            218,
+            false,
+            "decl_doc"
+          ],
+          [
+            220,
+            false,
+            "decl_doc"
+          ],
+          [
+            224,
+            false,
+            "decl_doc"
+          ],
+          [
+            228,
+            false,
+            "decl_doc"
+          ],
+          [
+            231,
+            false,
+            "decl_doc"
+          ],
+          [
+            233,
+            false,
+            "mod_doc"
+          ],
+          [
+            233,
+            false,
+            "decl_doc"
+          ],
+          [
+            239,
+            false,
+            "decl_doc"
+          ],
+          [
+            244,
+            false,
+            "decl_doc"
+          ],
+          [
+            272,
+            false,
+            "decl_doc"
+          ],
+          [
+            318,
+            false,
+            "decl_doc"
+          ],
+          [
+            320,
+            false,
+            "decl_doc"
+          ],
+          [
+            322,
+            false,
+            "decl_doc"
+          ],
+          [
+            325,
+            false,
+            "decl_doc"
+          ],
+          [
+            355,
+            false,
+            "decl_doc"
+          ],
+          [
+            367,
+            false,
+            "decl_doc"
+          ],
+          [
+            370,
+            false,
+            "decl_doc"
+          ],
+          [
+            387,
+            false,
+            "decl_doc"
+          ],
+          [
+            390,
+            false,
+            "decl_doc"
+          ],
+          [
+            393,
+            false,
+            "decl_doc"
+          ],
+          [
+            396,
+            false,
+            "decl_doc"
+          ],
+          [
+            399,
+            false,
+            "decl_doc"
+          ],
+          [
+            402,
+            false,
+            "decl_doc"
+          ],
+          [
+            407,
+            false,
+            "decl_doc"
+          ],
+          [
+            410,
+            false,
+            "mod_doc"
+          ],
+          [
+            410,
+            false,
+            "decl_doc"
+          ],
+          [
+            417,
+            false,
+            "decl_doc"
+          ],
+          [
+            419,
+            false,
+            "decl_doc"
+          ],
+          [
+            421,
+            false,
+            "decl_doc"
+          ],
+          [
+            465,
+            false,
+            "decl_doc"
+          ],
+          [
+            469,
+            false,
+            "decl_doc"
+          ],
+          [
+            472,
+            false,
+            "decl_doc"
+          ],
+          [
+            474,
+            false,
+            "decl_doc"
+          ],
+          [
+            480,
+            false,
+            "decl_doc"
+          ],
+          [
+            495,
+            false,
+            "decl_doc"
+          ],
+          [
+            511,
+            false,
+            "decl_doc"
+          ],
+          [
+            521,
+            false,
+            "decl_doc"
+          ],
+          [
+            531,
+            false,
+            "decl_doc"
+          ],
+          [
+            546,
+            false,
+            "decl_doc"
+          ],
+          [
+            557,
+            false,
+            "decl_doc"
+          ],
+          [
+            560,
+            false,
+            "decl_doc"
+          ],
+          [
+            563,
+            false,
+            "decl_doc"
+          ],
+          [
+            577,
+            false,
+            "decl_doc"
+          ],
+          [
+            584,
+            false,
+            "decl_doc"
+          ],
+          [
+            588,
+            false,
+            "decl_doc"
+          ],
+          [
+            602,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailAnalytic.lean": {
+        "code_sha256": "63c5b10fbcb5fb595b21121920453f121dff70ecee43d9e2fa59cc750ae6d71c",
+        "code_lines": 723,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            62,
+            false,
+            "decl_doc"
+          ],
+          [
+            75,
+            false,
+            "decl_doc"
+          ],
+          [
+            81,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            150,
+            false,
+            "mod_doc"
+          ],
+          [
+            150,
+            false,
+            "decl_doc"
+          ],
+          [
+            204,
+            false,
+            "mod_doc"
+          ],
+          [
+            204,
+            false,
+            "decl_doc"
+          ],
+          [
+            205,
+            false,
+            "decl_doc"
+          ],
+          [
+            206,
+            false,
+            "decl_doc"
+          ],
+          [
+            207,
+            false,
+            "decl_doc"
+          ],
+          [
+            211,
+            false,
+            "decl_doc"
+          ],
+          [
+            215,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "decl_doc"
+          ],
+          [
+            238,
+            false,
+            "decl_doc"
+          ],
+          [
+            248,
+            false,
+            "decl_doc"
+          ],
+          [
+            270,
+            false,
+            "decl_doc"
+          ],
+          [
+            275,
+            false,
+            "decl_doc"
+          ],
+          [
+            310,
+            false,
+            "decl_doc"
+          ],
+          [
+            334,
+            false,
+            "decl_doc"
+          ],
+          [
+            339,
+            false,
+            "decl_doc"
+          ],
+          [
+            347,
+            false,
+            "mod_doc"
+          ],
+          [
+            347,
+            false,
+            "decl_doc"
+          ],
+          [
+            363,
+            false,
+            "decl_doc"
+          ],
+          [
+            385,
+            false,
+            "mod_doc"
+          ],
+          [
+            385,
+            false,
+            "decl_doc"
+          ],
+          [
+            390,
+            false,
+            "decl_doc"
+          ],
+          [
+            396,
+            false,
+            "decl_doc"
+          ],
+          [
+            407,
+            false,
+            "decl_doc"
+          ],
+          [
+            415,
+            false,
+            "decl_doc"
+          ],
+          [
+            430,
+            false,
+            "decl_doc"
+          ],
+          [
+            454,
+            false,
+            "decl_doc"
+          ],
+          [
+            536,
+            false,
+            "decl_doc"
+          ],
+          [
+            578,
+            false,
+            "decl_doc"
+          ],
+          [
+            611,
+            false,
+            "decl_doc"
+          ],
+          [
+            671,
+            false,
+            "mod_doc"
+          ],
+          [
+            671,
+            false,
+            "decl_doc"
+          ],
+          [
+            672,
+            false,
+            "decl_doc"
+          ],
+          [
+            676,
+            false,
+            "decl_doc"
+          ],
+          [
+            678,
+            false,
+            "decl_doc"
+          ],
+          [
+            686,
+            false,
+            "decl_doc"
+          ],
+          [
+            701,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailBounds.lean": {
+        "code_sha256": "419a4b8b7434044726bd2b4df54c29e99d1a950892483ba78effe9a21efa8584",
+        "code_lines": 869,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "mod_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            68,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            102,
+            false,
+            "decl_doc"
+          ],
+          [
+            110,
+            false,
+            "decl_doc"
+          ],
+          [
+            116,
+            false,
+            "decl_doc"
+          ],
+          [
+            126,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            150,
+            false,
+            "decl_doc"
+          ],
+          [
+            152,
+            false,
+            "mod_doc"
+          ],
+          [
+            152,
+            false,
+            "decl_doc"
+          ],
+          [
+            170,
+            false,
+            "decl_doc"
+          ],
+          [
+            200,
+            false,
+            "decl_doc"
+          ],
+          [
+            252,
+            false,
+            "decl_doc"
+          ],
+          [
+            264,
+            false,
+            "decl_doc"
+          ],
+          [
+            297,
+            false,
+            "mod_doc"
+          ],
+          [
+            297,
+            false,
+            "decl_doc"
+          ],
+          [
+            306,
+            false,
+            "decl_doc"
+          ],
+          [
+            347,
+            false,
+            "decl_doc"
+          ],
+          [
+            414,
+            false,
+            "decl_doc"
+          ],
+          [
+            426,
+            false,
+            "decl_doc"
+          ],
+          [
+            475,
+            false,
+            "decl_doc"
+          ],
+          [
+            480,
+            false,
+            "decl_doc"
+          ],
+          [
+            485,
+            false,
+            "decl_doc"
+          ],
+          [
+            551,
+            false,
+            "decl_doc"
+          ],
+          [
+            562,
+            false,
+            "decl_doc"
+          ],
+          [
+            624,
+            false,
+            "decl_doc"
+          ],
+          [
+            780,
+            false,
+            "mod_doc"
+          ],
+          [
+            780,
+            false,
+            "decl_doc"
+          ],
+          [
+            800,
+            false,
+            "decl_doc"
+          ],
+          [
+            820,
+            false,
+            "decl_doc"
+          ],
+          [
+            840,
+            false,
+            "decl_doc"
+          ],
+          [
+            860,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailBoundsEndToEnd.lean": {
+        "code_sha256": "51f991d250f2e4144429f08b7cc946039b3da406cbf51e43afd71fc5a5b77e4f",
+        "code_lines": 107,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            28,
+            false,
+            "decl_doc"
+          ],
+          [
+            32,
+            false,
+            "decl_doc"
+          ],
+          [
+            42,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            65,
+            false,
+            "decl_doc"
+          ],
+          [
+            75,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            92,
+            false,
+            "decl_doc"
+          ],
+          [
+            99,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailCert.lean": {
+        "code_sha256": "cad27cb0506e6558bc9ba9a3a1d5b837d538fa23d652400dd527169847181e08",
+        "code_lines": 149,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            32,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            42,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            54,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            56,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            61,
+            false,
+            "decl_doc"
+          ],
+          [
+            62,
+            false,
+            "decl_doc"
+          ],
+          [
+            65,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ],
+          [
+            83,
+            false,
+            "decl_doc"
+          ],
+          [
+            86,
+            false,
+            "decl_doc"
+          ],
+          [
+            89,
+            false,
+            "decl_doc"
+          ],
+          [
+            91,
+            false,
+            "mod_doc"
+          ],
+          [
+            91,
+            false,
+            "decl_doc"
+          ],
+          [
+            92,
+            false,
+            "decl_doc"
+          ],
+          [
+            93,
+            false,
+            "decl_doc"
+          ],
+          [
+            94,
+            false,
+            "decl_doc"
+          ],
+          [
+            95,
+            false,
+            "decl_doc"
+          ],
+          [
+            96,
+            false,
+            "decl_doc"
+          ],
+          [
+            99,
+            false,
+            "decl_doc"
+          ],
+          [
+            105,
+            false,
+            "decl_doc"
+          ],
+          [
+            108,
+            false,
+            "decl_doc"
+          ],
+          [
+            110,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            112,
+            false,
+            "decl_doc"
+          ],
+          [
+            113,
+            false,
+            "decl_doc"
+          ],
+          [
+            114,
+            false,
+            "decl_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            116,
+            false,
+            "decl_doc"
+          ],
+          [
+            117,
+            false,
+            "decl_doc"
+          ],
+          [
+            118,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            126,
+            false,
+            "decl_doc"
+          ],
+          [
+            128,
+            false,
+            "decl_doc"
+          ],
+          [
+            129,
+            false,
+            "decl_doc"
+          ],
+          [
+            130,
+            false,
+            "decl_doc"
+          ],
+          [
+            131,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            133,
+            false,
+            "decl_doc"
+          ],
+          [
+            134,
+            false,
+            "decl_doc"
+          ],
+          [
+            135,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            138,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            147,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailCertShiftData.lean": {
+        "code_sha256": "801d5cab5cf9a6e1c76d6c3f5f325c2b84e6a4c6b2eaf6fd49901828cfc0013b",
+        "code_lines": 113,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            108,
+            false,
+            "decl_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ],
+          [
+            110,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailCertSound.lean": {
+        "code_sha256": "f980a49ba95ae3e4b18e1697a31e3e3ea81e02e431eb38a52c34b2832f7707cb",
+        "code_lines": 455,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "mod_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            117,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            201,
+            false,
+            "mod_doc"
+          ],
+          [
+            201,
+            false,
+            "decl_doc"
+          ],
+          [
+            203,
+            false,
+            "decl_doc"
+          ],
+          [
+            219,
+            false,
+            "decl_doc"
+          ],
+          [
+            275,
+            false,
+            "decl_doc"
+          ],
+          [
+            285,
+            false,
+            "decl_doc"
+          ],
+          [
+            296,
+            false,
+            "decl_doc"
+          ],
+          [
+            330,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ],
+          [
+            357,
+            false,
+            "decl_doc"
+          ],
+          [
+            391,
+            false,
+            "decl_doc"
+          ],
+          [
+            442,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailCertStackData.lean": {
+        "code_sha256": "0b8d41fefda2f10b89d40f00a5fad4d6eb1fa2b6e3a72670f038248ce98664af",
+        "code_lines": 1584,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            156,
+            false,
+            "decl_doc"
+          ],
+          [
+            308,
+            false,
+            "decl_doc"
+          ],
+          [
+            460,
+            false,
+            "decl_doc"
+          ],
+          [
+            612,
+            false,
+            "decl_doc"
+          ],
+          [
+            764,
+            false,
+            "decl_doc"
+          ],
+          [
+            916,
+            false,
+            "decl_doc"
+          ],
+          [
+            1068,
+            false,
+            "decl_doc"
+          ],
+          [
+            1220,
+            false,
+            "decl_doc"
+          ],
+          [
+            1249,
+            false,
+            "decl_doc"
+          ],
+          [
+            1250,
+            false,
+            "decl_doc"
+          ],
+          [
+            1251,
+            false,
+            "decl_doc"
+          ],
+          [
+            1252,
+            false,
+            "decl_doc"
+          ],
+          [
+            1333,
+            false,
+            "decl_doc"
+          ],
+          [
+            1414,
+            false,
+            "decl_doc"
+          ],
+          [
+            1495,
+            false,
+            "decl_doc"
+          ],
+          [
+            1576,
+            false,
+            "decl_doc"
+          ],
+          [
+            1580,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SophieGermainBrun/TailDecide.lean": {
+        "code_sha256": "56a0a9a8d02ac983b7825b3061afb186f51cb276a12e38797b9e0681d2db103d",
+        "code_lines": 27,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "SophieGermainBrun.CertifiedSieveSums14Hyp",
+      "role": "core",
+      "prose_ref": "Section 2 (Table A 10^14 sieve totals)",
+      "note": "Matches sumFloor and sumCeil of sgFinset (10^14) against SF14 and SC14."
+    },
+    {
+      "name": "SophieGermainBrun.IsSophieGermain",
+      "role": "core",
+      "prose_ref": "Section 1 (definition of Sophie Germain prime)",
+      "note": "Nat.Prime p and Nat.Prime (2p + 1)."
+    },
+    {
+      "name": "SophieGermainBrun.KlyveSieveSegmentsHyp",
+      "role": "core",
+      "prose_ref": "Section 2 (Riesel-Vaughan 1983 explicit bound)",
+      "note": "Short-interval and initial-segment upper bound using the 22 Riesel-Vaughan rows."
+    },
+    {
+      "name": "SophieGermainBrun.PlattTrudgianHypH",
+      "role": "core",
+      "prose_ref": "Section 2 (conditional Hypothesis H)",
+      "note": "Shifted-interval Platt-Trudgian bound on intervals of length at least e^24."
+    },
+    {
+      "name": "SophieGermainBrun.S21",
+      "role": "core",
+      "prose_ref": "Section 1 (Brun constant S_{2,1})",
+      "note": "Infinite sum (tsum) of sgTerm over N."
+    },
+    {
+      "name": "SophieGermainBrun.SC14",
+      "role": "core",
+      "prose_ref": "Section 2 (certified Table A ceiling sum)",
+      "note": "Table A ceiling sum C_{10^14} at scale 2^96."
+    },
+    {
+      "name": "SophieGermainBrun.SF14",
+      "role": "core",
+      "prose_ref": "Section 2 (certified Table A floor sum)",
+      "note": "Table A floor sum F_{10^14} at scale 2^96."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.c2Up",
+      "role": "core",
+      "prose_ref": "Section 2 (twin-prime constant upper bound)",
+      "note": "Upper bound 66016181584686957393 / 10^20 on c_2."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.cRV",
+      "role": "core",
+      "prose_ref": "Section 2 (Riesel-Vaughan leading constant)",
+      "note": "16 * c2Up rounding 16 * c_2 strictly upward."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.ptA6",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_6)",
+      "note": "7.89506 from Platt-Trudgian (2018) after absorbing 16 C."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.ptA7",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_7)",
+      "note": "13.21928 from Platt-Trudgian (2018) after absorbing 16 C."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.ptA8",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_8)",
+      "note": "22267.55 (2226755/100) outward upper bound from Platt-Trudgian (2018) negative x^(-1/5) correction."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.ptA9",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_9)",
+      "note": "27.6336 from Platt-Trudgian (2018) negative x^(-1/2) correction."
+    },
+    {
+      "name": "SophieGermainBrun.TailCert.rvRowsQ",
+      "role": "core",
+      "prose_ref": "Section 2 (Riesel-Vaughan Table p. 54)",
+      "note": "22 exact rational (L, B(L)) pairs from Riesel-Vaughan (1983)."
+    },
+    {
+      "name": "SophieGermainBrun.W",
+      "role": "core",
+      "prose_ref": "Section 2 (fixed-point scale)",
+      "note": "2^96 fixed-point denominator."
+    },
+    {
+      "name": "SophieGermainBrun.ceilTerm",
+      "role": "core",
+      "prose_ref": "Section 2 (integer ceiling term)",
+      "note": "Natural-number ceil(2^96 / p) = (2^96 + p - 1) / p."
+    },
+    {
+      "name": "SophieGermainBrun.floorTerm",
+      "role": "core",
+      "prose_ref": "Section 2 (integer floor term)",
+      "note": "Natural-number floor(2^96 / p)."
+    },
+    {
+      "name": "SophieGermainBrun.ptF",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian weight F(x))",
+      "note": "Explicit rational/logarithmic function F(x) entering Hypothesis H."
+    },
+    {
+      "name": "SophieGermainBrun.sgCount",
+      "role": "core",
+      "prose_ref": "Section 1 (pi_{2,1}(N))",
+      "note": "Cardinality of sgFinset N."
+    },
+    {
+      "name": "SophieGermainBrun.sgFinset",
+      "role": "core",
+      "prose_ref": "Section 2 (finite prefix finset)",
+      "note": "Finset of Sophie Germain primes in [0, N]."
+    },
+    {
+      "name": "SophieGermainBrun.sgSumR",
+      "role": "core",
+      "prose_ref": "Section 1 (partial reciprocal sum S(N))",
+      "note": "Real sum of 1/p over p in sgFinset N."
+    },
+    {
+      "name": "SophieGermainBrun.sgTerm",
+      "role": "core",
+      "prose_ref": "Section 1 (series summand)",
+      "note": "1/p when IsSophieGermain p holds, otherwise 0."
+    },
+    {
+      "name": "SophieGermainBrun.sumCeil",
+      "role": "core",
+      "prose_ref": "Section 2 (scaled ceiling sum C_N)",
+      "note": "Sum of ceilTerm over a finite set of primes."
+    },
+    {
+      "name": "SophieGermainBrun.sumFloor",
+      "role": "core",
+      "prose_ref": "Section 2 (scaled floor sum F_N)",
+      "note": "Sum of floorTerm over a finite set of primes."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.CertifiedSieveSums14Hyp",
+      "role": "core",
+      "prose_ref": "Section 2 (Table A 10^14 sieve totals)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.CertifiedSieveSums14Hyp: Matches sumFloor and sumCeil of sgFinset (10^14) against SF14 and SC14."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.IsSophieGermain",
+      "role": "core",
+      "prose_ref": "Section 1 (definition of Sophie Germain prime)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.IsSophieGermain: Nat.Prime p and Nat.Prime (2p + 1)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "role": "core",
+      "prose_ref": "Section 2 (Riesel-Vaughan 1983 explicit bound)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.KlyveSieveSegmentsHyp: Short-interval and initial-segment upper bound using the 22 Riesel-Vaughan rows."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "role": "core",
+      "prose_ref": "Section 2 (conditional Hypothesis H)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.PlattTrudgianHypH: Shifted-interval Platt-Trudgian bound on intervals of length at least e^24."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.S21",
+      "role": "core",
+      "prose_ref": "Section 1 (Brun constant S_{2,1})",
+      "note": "Palomar challenge mirror of SophieGermainBrun.S21: Infinite sum (tsum) of sgTerm over N."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.SC14",
+      "role": "core",
+      "prose_ref": "Section 2 (certified Table A ceiling sum)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.SC14: Table A ceiling sum C_{10^14} at scale 2^96."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.SF14",
+      "role": "core",
+      "prose_ref": "Section 2 (certified Table A floor sum)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.SF14: Table A floor sum F_{10^14} at scale 2^96."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.W",
+      "role": "core",
+      "prose_ref": "Section 2 (fixed-point scale)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.W: 2^96 fixed-point denominator."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.cRV",
+      "role": "core",
+      "prose_ref": "Section 2 (Riesel-Vaughan leading constant)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.cRV: 16 * c2Up rounding 16 * c_2 strictly upward."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA6",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_6)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.ptA6: 7.89506 from Platt-Trudgian (2018) after absorbing 16 C."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA7",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_7)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.ptA7: 13.21928 from Platt-Trudgian (2018) after absorbing 16 C."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA8",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_8)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.ptA8: 22267.55 (2226755/100) outward upper bound from Platt-Trudgian (2018) negative x^(-1/5) correction."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptA9",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian coefficient A_9)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.ptA9: 27.6336 from Platt-Trudgian (2018) negative x^(-1/2) correction."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.ptF",
+      "role": "core",
+      "prose_ref": "Section 2 (Platt-Trudgian weight F(x))",
+      "note": "Palomar challenge mirror of SophieGermainBrun.ptF: Explicit rational/logarithmic function F(x) entering Hypothesis H."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.rvRowsQ",
+      "role": "core",
+      "prose_ref": "Section 2 (Riesel-Vaughan Table p. 54)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.rvRowsQ: 22 exact rational (L, B(L)) pairs from Riesel-Vaughan (1983)."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgCount",
+      "role": "core",
+      "prose_ref": "Section 1 (pi_{2,1}(N))",
+      "note": "Palomar challenge mirror of SophieGermainBrun.sgCount: Cardinality of sgFinset N."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgFinset",
+      "role": "core",
+      "prose_ref": "Section 2 (finite prefix finset)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.sgFinset: Finset of Sophie Germain primes in [0, N]."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgSumR",
+      "role": "core",
+      "prose_ref": "Section 1 (partial reciprocal sum S(N))",
+      "note": "Palomar challenge mirror of SophieGermainBrun.sgSumR: Real sum of 1/p over p in sgFinset N."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sgTerm",
+      "role": "core",
+      "prose_ref": "Section 1 (series summand)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.sgTerm: 1/p when IsSophieGermain p holds, otherwise 0."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sumCeil",
+      "role": "core",
+      "prose_ref": "Section 2 (scaled ceiling sum C_N)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.sumCeil: Sum of ceilTerm over a finite set of primes."
+    },
+    {
+      "name": "SophieGermainBrunChallenge.sumFloor",
+      "role": "core",
+      "prose_ref": "Section 2 (scaled floor sum F_N)",
+      "note": "Palomar challenge mirror of SophieGermainBrun.sumFloor: Sum of floorTerm over a finite set of primes."
+    }
+  ],
+  "sanity_witnesses": [],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_main",
+      "decl": "SophieGermainBrunChallenge.enclosure_shift1",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp and hK : KlyveSieveSegmentsHyp.",
+      "witness_status": "pending_replay",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_partial",
+      "decl": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp.",
+      "witness_status": "pending_replay",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_cond",
+      "decl": "SophieGermainBrunChallenge.enclosure_stacked",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp, hK : KlyveSieveSegmentsHyp, and hH : PlattTrudgianHypH.",
+      "witness_status": "pending_replay",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "enclosure_landed",
+      "decl": "SophieGermainBrunChallenge.enclosure_landed",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp and hK : KlyveSieveSegmentsHyp.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_fixed",
+      "decl": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "applicability": "instantiable",
+      "assumptions_plain": "N : Nat with 2 <= N (no external hypotheses).",
+      "witness_status": "pending_replay",
+      "witness_decl": "SophieGermainBrunChallenge.fixed_point_enclosure_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_abel_convergence",
+      "decl": "SophieGermainBrunChallenge.summable_sgTerm",
+      "applicability": "instantiable",
+      "assumptions_plain": "hK : KlyveSieveSegmentsHyp.",
+      "witness_status": "pending_replay",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "tail_landed",
+      "decl": "SophieGermainBrunChallenge.tail_landed",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp and hK : KlyveSieveSegmentsHyp.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_tail_unconditional",
+      "decl": "SophieGermainBrunChallenge.tail_shift1",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp and hK : KlyveSieveSegmentsHyp.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_tail_under_H",
+      "decl": "SophieGermainBrunChallenge.tail_stacked",
+      "applicability": "instantiable",
+      "assumptions_plain": "hC : CertifiedSieveSums14Hyp, hK : KlyveSieveSegmentsHyp, and hH : PlattTrudgianHypH.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "SophieGermainBrun.KlyveSieveSegmentsHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "L <= log y with L >= 24; log y > 0 strictly positive",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.log is evaluated exclusively on integers y >= exp(L) (L >= 24), keeping log y strictly positive and away from zero or negative junk values."
+    },
+    {
+      "decl": "SophieGermainBrun.KlyveSieveSegmentsHyp",
+      "trap": "real_div",
+      "operand_key": "(Real.log y * ((B : ℝ) + Real.log y))",
+      "guarded_obligation": "L <= log y and B > 0 in rvRowsQ",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator log y * (B + log y) over rvRowsQ (B > 0, log y >= 24) is strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrun.KlyveSieveSegmentsHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "guarded_obligation": "y : N implies (y : R) >= 0 inside Real.sqrt",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Argument y is coerced from Nat, so y >= 0 everywhere Real.sqrt y appears; no negative radicand junk value is reached."
+    },
+    {
+      "decl": "SophieGermainBrun.PlattTrudgianHypH",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "y >= e^24 > 1 (HypH) or e^L <= log y (RV); log y > 0 strictly positive",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.log is evaluated exclusively on integers y >= exp(24) or y >= exp(L), keeping log y strictly positive and away from zero or negative junk values."
+    },
+    {
+      "decl": "SophieGermainBrun.PlattTrudgianHypH",
+      "trap": "real_div",
+      "operand_key": "(Real.log y * (ptF y + Real.log y))",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrun.PlattTrudgianHypH",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "guarded_obligation": "y : N implies (y : R) >= 0 inside Real.sqrt",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Argument y is coerced from Nat, so y >= 0 everywhere Real.sqrt y appears; no negative radicand junk value is reached."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.c2Up",
+      "trap": "nat_div",
+      "operand_key": "/ 10",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.ptA6",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.ptA7",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.ptA8",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.ptA9",
+      "trap": "nat_div",
+      "operand_key": "/ 10000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 10000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 1000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.TailCert.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrun.ceilTerm",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "p >= 2 or N >= 2 implies operand >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Hypotheses ensure p >= 2 and N >= 2, so 2^96 + p >= 1 and sgCount N >= 1; Nat subtraction never truncates."
+    },
+    {
+      "decl": "SophieGermainBrun.ceilTerm",
+      "trap": "nat_div",
+      "operand_key": "/ p",
+      "guarded_obligation": "p >= 2; integer floor/ceiling by design",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Nat division encodes exact floor(2^96/p) and ceil(2^96/p) = (2^96 + p - 1)/p over Sophie Germain primes p >= 2."
+    },
+    {
+      "decl": "SophieGermainBrun.floorTerm",
+      "trap": "nat_div",
+      "operand_key": "/ p",
+      "guarded_obligation": "p >= 2; integer floor/ceiling by design",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Nat division encodes exact floor(2^96/p) and ceil(2^96/p) = (2^96 + p - 1)/p over Sophie Germain primes p >= 2."
+    },
+    {
+      "decl": "SophieGermainBrun.ptF",
+      "trap": "real_div",
+      "operand_key": "Real.log",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrun.ptF",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "y >= e^24 > 1 (HypH) or e^L <= log y (RV); log y > 0 strictly positive",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.log is evaluated exclusively on integers y >= exp(24) or y >= exp(L), keeping log y strictly positive and away from zero or negative junk values."
+    },
+    {
+      "decl": "SophieGermainBrun.ptF",
+      "trap": "real_div",
+      "operand_key": "(x ^ ((1 : ℝ) / 5) * Real.log x)",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrun.ptF",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℝ) / 5)",
+      "guarded_obligation": "x >= exp(24) > 0 in ptF x",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.rpow base x satisfies x >= exp(24) > 0 whenever ptF is used in Hypothesis H, avoiding non-positive base branches."
+    },
+    {
+      "decl": "SophieGermainBrun.ptF",
+      "trap": "real_div",
+      "operand_key": "(Real.sqrt x * Real.log x)",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrun.ptF",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "guarded_obligation": "y : N implies (y : R) >= 0 inside Real.sqrt",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Argument y is coerced from Nat, so y >= 0 everywhere Real.sqrt y appears; no negative radicand junk value is reached."
+    },
+    {
+      "decl": "SophieGermainBrun.sgSumR",
+      "trap": "real_div",
+      "operand_key": "p",
+      "guarded_obligation": "p >= 2 for every Sophie Germain prime",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Terms 1/p are formed only over p in sgFinset or where IsSophieGermain p holds, so p >= 2 and zero-division never occurs."
+    },
+    {
+      "decl": "SophieGermainBrun.sgTerm",
+      "trap": "real_div",
+      "operand_key": "(p : ℝ)",
+      "guarded_obligation": "p >= 2 for every Sophie Germain prime",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Terms 1/p are formed only over p in sgFinset or where IsSophieGermain p holds, so p >= 2 and zero-division never occurs."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "L <= log y with L >= 24; log y > 0 strictly positive",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.log is evaluated exclusively on integers y >= exp(L) (L >= 24), keeping log y strictly positive and away from zero or negative junk values."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "trap": "real_div",
+      "operand_key": "(Real.log y * ((B : ℝ) + Real.log y))",
+      "guarded_obligation": "L <= log y and B > 0 in rvRowsQ",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator log y * (B + log y) over rvRowsQ (B > 0, log y >= 24) is strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.KlyveSieveSegmentsHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "guarded_obligation": "y : N implies (y : R) >= 0 inside Real.sqrt",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Argument y is coerced from Nat, so y >= 0 everywhere Real.sqrt y appears; no negative radicand junk value is reached."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "y >= e^24 > 1 (HypH) or e^L <= log y (RV); log y > 0 strictly positive",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.log is evaluated exclusively on integers y >= exp(24) or y >= exp(L), keeping log y strictly positive and away from zero or negative junk values."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "trap": "real_div",
+      "operand_key": "(Real.log y * (ptF y + Real.log y))",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.PlattTrudgianHypH",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "guarded_obligation": "y : N implies (y : R) >= 0 inside Real.sqrt",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Argument y is coerced from Nat, so y >= 0 everywhere Real.sqrt y appears; no negative radicand junk value is reached."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.cRV",
+      "trap": "nat_div",
+      "operand_key": "/ 10",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "trap": "real_div",
+      "operand_key": "(W : ℝ)",
+      "guarded_obligation": "W = 2^96 > 0 (W_pos)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fixed-point scale W = 2^96 is strictly positive (W_pos), so division by W is exact over R."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "trap": "nat_sub",
+      "operand_key": "- sumFloor",
+      "guarded_obligation": "sumFloor <= sumCeil (floorTerm <= ceilTerm termwise)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "floorTerm p <= ceilTerm p holds for every prime p >= 2, so sumFloor <= sumCeil and Nat subtraction never truncates."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "p >= 2 or N >= 2 implies operand >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Hypotheses ensure p >= 2 and N >= 2, so 2^96 + p >= 1 and sgCount N >= 1; Nat subtraction never truncates."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptA6",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptA7",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptA8",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptA9",
+      "trap": "nat_div",
+      "operand_key": "/ 10000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptF",
+      "trap": "real_div",
+      "operand_key": "Real.log",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptF",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "y >= e^24 > 1 (HypH) or e^L <= log y (RV); log y > 0 strictly positive",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.log is evaluated exclusively on integers y >= exp(24) or y >= exp(L), keeping log y strictly positive and away from zero or negative junk values."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptF",
+      "trap": "real_div",
+      "operand_key": "(x ^ ((1 : ℝ) / 5) * Real.log x)",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptF",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℝ) / 5)",
+      "guarded_obligation": "x >= exp(24) > 0 in ptF x",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real.rpow base x satisfies x >= exp(24) > 0 whenever ptF is used in Hypothesis H, avoiding non-positive base branches."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptF",
+      "trap": "real_div",
+      "operand_key": "(Real.sqrt x * Real.log x)",
+      "guarded_obligation": "x >= exp(24) > 1 or L <= log y and B > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every real denominator x^(1/5)*log x, sqrt(x)*log x, log y * (B + log y), and log y * (ptF y + log y) is proved strictly positive on the quantified range."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.ptF",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "guarded_obligation": "y : N implies (y : R) >= 0 inside Real.sqrt",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Argument y is coerced from Nat, so y >= 0 everywhere Real.sqrt y appears; no negative radicand junk value is reached."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 10000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 1000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.rvRowsQ",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "guarded_obligation": "explicit positive power-of-ten denominator casting into Q",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Rational decimal literals in Lean syntax (c2Up, rvRowsQ, ptA6..ptA9) normalize via HDiv into nonzero power-of-ten denominators in Q."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.sgSumR",
+      "trap": "real_div",
+      "operand_key": "p",
+      "guarded_obligation": "p >= 2 for every Sophie Germain prime",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Terms 1/p are formed only over p in sgFinset or where IsSophieGermain p holds, so p >= 2 and zero-division never occurs."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.sgTerm",
+      "trap": "real_div",
+      "operand_key": "(p : ℝ)",
+      "guarded_obligation": "p >= 2 for every Sophie Germain prime",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Terms 1/p are formed only over p in sgFinset or where IsSophieGermain p holds, so p >= 2 and zero-division never occurs."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.sumCeil",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "p >= 2 or N >= 2 implies operand >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Hypotheses ensure p >= 2 and N >= 2, so 2^96 + p >= 1 and sgCount N >= 1; Nat subtraction never truncates."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.sumCeil",
+      "trap": "nat_div",
+      "operand_key": "/ p",
+      "guarded_obligation": "p >= 2; integer floor/ceiling by design",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Nat division encodes exact floor(2^96/p) and ceil(2^96/p) = (2^96 + p - 1)/p over Sophie Germain primes p >= 2."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.sumFloor",
+      "trap": "nat_div",
+      "operand_key": "/ p",
+      "guarded_obligation": "p >= 2; integer floor/ceiling by design",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Nat division encodes exact floor(2^96/p) and ceil(2^96/p) = (2^96 + p - 1)/p over Sophie Germain primes p >= 2."
+    },
+    {
+      "decl": "SophieGermainBrunChallenge.instDecidablePredIsSophieGermain",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidablePredIsSophieGermain",
+      "guarded_obligation": "decidable instance agrees extensionally with SophieGermainBrunChallenge.IsSophieGermain",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Computable decidability instance mirrors SophieGermainBrun.instDecidablePredIsSophieGermain without changing the mathematical predicate IsSophieGermain p."
+    }
+  ],
+  "external_artifacts": [
+    {
+      "id": "sieves",
+      "path": "cert/tables.py",
+      "sha256": "04afd945df73130ce23906a80f659c1aead06653e02145ad09f27e6461141c8f",
+      "input_files": [
+        {
+          "path": "cert/data/sieve-a-results.tsv",
+          "sha256": "966fc798d5b0a968b7aaf225d334d459d8683626a6e5ed8e39cb2dccf3422c21"
+        },
+        {
+          "path": "cert/data/sieve-b-results.tsv",
+          "sha256": "83542fb91cccb858b0b047c0575efe5dfe7f60270665de56d35d0610982992aa"
+        },
+        {
+          "path": "cert/data/sieve-a-certs.json",
+          "sha256": "a6c47bd46a5b4af6be61b38d1e74b51160e8016d01a4aa812f1c6f5a30e8291c"
+        },
+        {
+          "path": "cert/data/local-a-1e12.tsv",
+          "sha256": "f85c9448ff2e1e37a4b8f92866d8cdb0aa3961dac2d5e9bb1fd8462c4f014f93"
+        },
+        {
+          "path": "cert/data/local-b-1e10.tsv",
+          "sha256": "4961f2b2ba0a50bbb447eae05b429611f4677d58173387effa1f3a19816b246d"
+        },
+        {
+          "path": "cert/data/sieve_a.c",
+          "sha256": "8fc8cb279688bf9b1f4539598a0145a3b907dac8cd16ee4b0d42a39f5197276a"
+        },
+        {
+          "path": "cert/data/sieve_b.c",
+          "sha256": "78d617d4dfe71f06ef04d41d22263074febd4cd6e10b0b578c385cb6e99f83a7"
+        }
+      ],
+      "discharged_hypothesis": "Supplies CertifiedSieveSums14Hyp (SF14 and SC14 over Sophie Germain primes p <= 10^14), verified across 16 common checkpoints against Table B, Pratt + gap certificates, and local replays to 10^12 and 10^10.",
+      "acceptance_predicate": "Script exits 0 and deterministic stdout matches SHA-256 ending with TABLES CHECK: PASS.",
+      "archive_status": "archived_replayable",
+      "checker_cmd": "python3 cert/tables.py -l a:cert/data/local-a-1e12.tsv b:cert/data/local-b-1e10.tsv",
+      "checker_stdout_path": "cert/tables.out",
+      "checker_stdout_sha256": "dcd6ddc2073344b74dcf1e3d142e0c8178743341dcbb1985d35a5ebf5d72cda1",
+      "success_pattern": "TABLES CHECK: PASS",
+      "execution_mode": "pending_replay"
+    },
+    {
+      "id": "tail",
+      "role": "793,110-piece directed-rounding D(L) cross-check of the tail bounds",
+      "path": "cert/tail.py",
+      "sha256": "e44d044a6c64b411bb8bfec11c83bb3bc61daa591a8877a95dbd75565f93cf7a",
+      "input_files": [
+        {
+          "path": "cert/tables.py",
+          "sha256": "04afd945df73130ce23906a80f659c1aead06653e02145ad09f27e6461141c8f"
+        },
+        {
+          "path": "cert/data/sieve-a-results.tsv",
+          "sha256": "966fc798d5b0a968b7aaf225d334d459d8683626a6e5ed8e39cb2dccf3422c21"
+        },
+        {
+          "path": "cert/data/sieve-b-results.tsv",
+          "sha256": "83542fb91cccb858b0b047c0575efe5dfe7f60270665de56d35d0610982992aa"
+        }
+      ],
+      "discharged_hypothesis": "Independent Python cross-check verifying that Wagstaff's absorbed D(L) form reproduces the same 10-decimal tail bounds as Lean's discrete Abel certificate.",
+      "acceptance_predicate": "Script exits 0 and deterministic stdout matches SHA-256 ending with TAIL CHECK: PASS.",
+      "archive_status": "regenerable_deterministic",
+      "checker_cmd": "python3 cert/tail.py -g 1e-4 -j 16",
+      "checker_stdout_path": "cert/tail.out",
+      "checker_stdout_sha256": "d2b9faf84ba676522e4cee34956151fd633bfb306dd55be6665eabbe511fc630",
+      "success_pattern": "TAIL CHECK: PASS",
+      "execution_mode": "pending_replay"
+    }
+  ],
+  "claims": [
+    {
+      "id": "thm_main",
+      "tex_label": "thm:main",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Theorem 1: Unconditional enclosure 1.4929175 < S_{2,1} < 1.7784675 (and 1.4929 < S_{2,1} < 1.7785)",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.enclosure_shift1",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14), Riesel-Vaughan",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Depends on CertifiedSieveSums14Hyp (10^14 sieve totals) and KlyveSieveSegmentsHyp (Riesel-Vaughan 1983 explicit bound eq. (3.20) from Lemma 5 and p. 54 table, absent from Mathlib); all discrete-Abel tail summation and enclosure algebra are proved in pure-kernel Lean 4.",
+      "assumptions": "Pure-kernel Lean 4 theorem conditional only on CertifiedSieveSums14Hyp (sieve totals to 10^14) and KlyveSieveSegmentsHyp (Riesel-Vaughan 1983 Lemma 5 and p. 54 table).",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_partial",
+      "tex_label": "prop:partial",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Proposition 2: Exactly 132,822,315,652 Sophie Germain primes <= 10^14, largest 99,999,999,999,821, and 22-place S(10^14) interval",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.partial_sum_10_14",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14)",
+      "outside_lean_class": "external_compute_scale",
+      "assumptions": "Pure-kernel Lean 4 derivation from CertifiedSieveSums14Hyp (Table A scaled floor/ceiling totals SF14, SC14); largest prime, safe companion, and 29 trailing gap witnesses verified by Lean Pratt + gap decidable checkers.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_cond",
+      "tex_label": "prop:cond",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Proposition 3: Conditional enclosure S_{2,1} < 1.7767303 (and S_{2,1} < 1.7768) under Hypothesis H",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.enclosure_stacked",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14), Riesel-Vaughan, Platt-Trudgian Hyp H",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Depends on CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH (shifted-interval Hypothesis H modeled on Platt-Trudgian 2018, unproved and absent from Mathlib); all 1,227-piece stacked Abel verification is pure-kernel Lean 4.",
+      "assumptions": "Pure-kernel Lean 4 theorem conditional on CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH (shifted-interval Platt-Trudgian 2018 Hypothesis H).",
+      "artifact_ids": []
+    },
+    {
+      "id": "enclosure_landed",
+      "tex_label": "prop:encl-landed",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Proposition 4: Direct landed-interval baseline S_{2,1} < 1.7848201 (and < 1.7849)",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.enclosure_landed",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14), Riesel-Vaughan",
+      "assumptions": "Pure-kernel Lean 4 theorem conditional on CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp (without the shifted-interval bound).",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_fixed",
+      "tex_label": "lem:fixed",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lemma 5: For N >= 2 and W = 2^96, F_N/W <= S(N) <= C_N/W and C_N - F_N = pi_{2,1}(N) - 1",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.fixed_point_enclosure",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional pure-kernel Lean 4 theorem (zero external hypotheses).",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_abel_convergence",
+      "tex_label": "lem:abel",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "Lemma 6: Convergence of S_{2,1} = sum 1/p over Sophie Germain primes",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.summable_sgTerm",
+      "partial_lean_decl": "",
+      "external_hypothesis": "Riesel-Vaughan",
+      "assumptions": "Pure-kernel Lean 4 theorem conditional on KlyveSieveSegmentsHyp (Riesel-Vaughan 1983 asymptotic sieve bound).",
+      "artifact_ids": []
+    },
+    {
+      "id": "tail_landed",
+      "tex_label": "lem:tail-landed",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lemma 7: Unshifted landed-interval tail bound S_{2,1} - S(10^14) <= 0.2919024432",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.tail_landed",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14), Riesel-Vaughan",
+      "assumptions": "Pure-kernel Lean 4 discrete-Abel proof conditional on CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_tail_unconditional",
+      "tex_label": "lem:tail-shift1",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lemma 8: Unconditional shifted-interval tail bound S_{2,1} - S(10^14) <= 0.2855498448 (101 pieces + RV tail)",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.tail_shift1",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14), Riesel-Vaughan",
+      "assumptions": "Pure-kernel Lean 4 discrete-Abel proof conditional on CertifiedSieveSums14Hyp and KlyveSieveSegmentsHyp; independently cross-checked by cert/tail.py.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_tail_under_H",
+      "tex_label": "lem:tail-stacked",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lemma 9: Conditional stacked tail bound S_{2,1} - S(10^14) <= 0.2838126177 under Hypothesis H (1,227 pieces + H region)",
+      "tier": "lean_kernel",
+      "lean_decl": "SophieGermainBrunChallenge.tail_stacked",
+      "partial_lean_decl": "",
+      "external_hypothesis": "sieve sums (10^14), Riesel-Vaughan, Platt-Trudgian Hyp H",
+      "assumptions": "Pure-kernel Lean 4 discrete-Abel proof conditional on CertifiedSieveSums14Hyp, KlyveSieveSegmentsHyp, and PlattTrudgianHypH; cross-checked by cert/tail.py.",
+      "artifact_ids": []
+    }
+  ]
+}

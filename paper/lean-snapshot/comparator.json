@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SophieGermainBrunChallenge.fixed_point_enclosure",
+    "SophieGermainBrunChallenge.partial_sum_10_14",
+    "SophieGermainBrunChallenge.summable_sgTerm",
+    "SophieGermainBrunChallenge.tail_landed",
+    "SophieGermainBrunChallenge.tail_shift1",
+    "SophieGermainBrunChallenge.tail_stacked",
+    "SophieGermainBrunChallenge.enclosure_landed",
+    "SophieGermainBrunChallenge.enclosure_shift1",
+    "SophieGermainBrunChallenge.enclosure_stacked"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
